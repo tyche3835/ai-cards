@@ -13,6 +13,7 @@ index.html                     목차 페이지 (네이비·골드 톤)
   index.html                   카드 넘기는 페이지 (og:url / og:image 는 GitHub Pages 주소 사용)
   og-thumb.png                 카카오톡·SNS 미리보기 이미지 (1200×630)
   card_01.png ~ card_05.png    카드 이미지 5장
+2026-12-05-dots/               카드뉴스 2편 (챗GPT 닷츠(Dots))
 ```
 
 ## 배포 방식 (중요)
