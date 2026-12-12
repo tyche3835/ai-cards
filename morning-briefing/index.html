@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>아침 브리핑 프롬프트</title>
+<style>
+  :root {
+    --bg: #faf7f0;
+    --surface: #ffffff;
+    --surface-soft: #f4efe4;
+    --border: #e4dccb;
+    --text: #1e1c18;
+    --text-muted: #5c564b;
+    --accent: #d97706;
+    --accent-soft: #fef3c7;
+    --accent-text: #92400e;
+    --success: #15803d;
+    --shadow: 0 2px 10px rgba(30, 28, 24, 0.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161411;
+      --surface: #211e19;
+      --surface-soft: #2a2620;
+      --border: #3a342b;
+      --text: #f3efe6;
+      --text-muted: #b8b0a2;
+      --accent: #f59e0b;
+      --accent-soft: #3d2c0f;
+      --accent-text: #fcd34d;
+      --success: #4ade80;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-text);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 26px;
+    line-height: 1.3;
+    margin: 0 0 10px;
+    font-weight: 400;
+  }
+
+  .guide {
+    margin: 0;
+    font-size: 16px;
+    color: var(--text-muted);
+  }
+
+  .guide strong {
+    color: var(--text);
+  }
+
+  .quick-fill {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .quick-fill-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 0 0 10px;
+  }
+
+  .quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 480px) {
+    .quick-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .field input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 16px;
+    font-family: inherit;
+  }
+
+  .field input:focus {
+    outline: 2px solid var(--accent);
+    border-color: transparent;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .prompt-box {
+    background: var(--surface-soft);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 16px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: keep-all;
+    margin-bottom: 14px;
+    user-select: text;
+  }
+
+  .copy-btn {
+    width: 100%;
+    min-height: 52px;
+    border: none;
+    border-radius: 12px;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.08s ease, background-color 0.15s ease;
+  }
+
+  .copy-btn:active {
+    transform: scale(0.98);
+  }
+
+  .copy-btn.copied {
+    background: var(--success);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: var(--bg);
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 200;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 460px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .modal-title {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .modal-desc {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .modal-textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    font-size: 15px;
+    font-family: inherit;
+    line-height: 1.55;
+    resize: vertical;
+    margin-bottom: 12px;
+  }
+
+  .modal-close {
+    width: 100%;
+    min-height: 44px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="hero-badge">정주쌤 디지털 클래스</span>
+      <h1>☀️ 매일 아침 브리핑 프롬프트</h1>
+      <p class="guide">
+        아래에서 <strong>시간과 동네</strong>를 수정한 다음, 맨 아래 <strong>주황색 [복사하기]</strong> 버튼을 눌러 <strong>피클</strong> 채팅창에 붙여넣기 하세요.<br>
+        붙여넣기 한 뒤 피클에게 수정하고 싶은 부분이나 추가 설정을 말씀하셔도 됩니다.
+      </p>
+    </section>
+
+    <section class="quick-fill" aria-label="시간과 동네 입력">
+      <p class="quick-fill-title">✏️ 시간과 동네를 입력하면 아래 문장이 바로 바뀝니다</p>
+      <div class="quick-grid">
+        <div class="field">
+          <label for="timeInput">브리핑 받을 시간</label>
+          <input id="timeInput" type="text" placeholder="예: 아침 7시" value="아침 7시">
+        </div>
+        <div class="field">
+          <label for="placeInput">동네</label>
+          <input id="placeInput" type="text" placeholder="예: 별내동" value="별내동">
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="prompt1" class="prompt-box"></div>
+      <button type="button" class="copy-btn" data-target="prompt1">📋 복사하기</button>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">복사했어요! 피클에 붙여넣기 하세요</div>
+
+  <div id="copyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle" class="modal-title">전체 선택되었어요</h3>
+      <p class="modal-desc">아래 상자 안의 글자를 꾹 눌러 <strong>복사</strong>를 눌러 주세요.</p>
+      <textarea id="modalText" class="modal-textarea" readonly></textarea>
+      <button type="button" id="modalClose" class="modal-close">닫기</button>
+    </div>
+  </div>
+
+  <script>
+    const timeInput = document.getElementById("timeInput");
+    const placeInput = document.getElementById("placeInput");
+    const prompt1El = document.getElementById("prompt1");
+    const toastEl = document.getElementById("toast");
+    const copyModal = document.getElementById("copyModal");
+    const modalText = document.getElementById("modalText");
+    const modalClose = document.getElementById("modalClose");
+
+    let toastTimer = null;
+
+    function renderPrompts() {
+      const time = (timeInput.value || "").trim() || "아침 7시";
+      const place = (placeInput.value || "").trim() || "별내동";
+
+      prompt1El.textContent =
+        "매일 " + time + "에 오늘 브리핑을 보내줘.\n" +
+        "1. " + place + " 오늘 날씨 (어제와 기온 비교, 비·눈, 미세먼지)\n" +
+        "2. 오늘 내 일정과 꼭 챙겨야 할 일\n" +
+        "3. 다가오는 중요한 약속이나 마감\n" +
+        "4. 오늘의 주요 뉴스 5가지 (짧은 요약)\n" +
+        "전체적으로 한눈에 보기 쉽게 정리해서 알려줘.";
+    }
+
+    function legacyCopy(text) {
+      try {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.top = "-9999px";
+        area.style.left = "-9999px";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        area.setSelectionRange(0, text.length);
+        const ok = document.execCommand && document.execCommand("copy");
+        document.body.removeChild(area);
+        return !!ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function openSelectModal(text) {
+      modalText.value = text;
+      copyModal.classList.add("open");
+      setTimeout(() => {
+        modalText.focus();
+        try {
+          modalText.setSelectionRange(0, text.length);
+        } catch (e) {}
+      }, 40);
+    }
+
+    function showCopied(btn) {
+      if (!btn.dataset.originalLabel) {
+        btn.dataset.originalLabel = btn.textContent;
+      }
+      btn.classList.add("copied");
+      btn.textContent = "✓ 복사 완료! 피클에 붙여넣기 하세요";
+      showToast("복사했어요! 피클에 붙여넣기 하세요");
+      setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.textContent = btn.dataset.originalLabel;
+      }, 2000);
+    }
+
+    function fallbackCopy(text, btn) {
+      if (legacyCopy(text)) {
+        showCopied(btn);
+      } else {
+        openSelectModal(text);
+      }
+    }
+
+    function copyText(text, btn) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showCopied(btn),
+          () => fallbackCopy(text, btn)
+        );
+      } else {
+        fallbackCopy(text, btn);
+      }
+    }
+
+    modalClose.addEventListener("click", () => {
+      copyModal.classList.remove("open");
+    });
+
+    copyModal.addEventListener("click", (e) => {
+      if (e.target === copyModal) {
+        copyModal.classList.remove("open");
+      }
+    });
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    timeInput.addEventListener("input", renderPrompts);
+    placeInput.addEventListener("input", renderPrompts);
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-target");
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+        copyText(targetEl.textContent, btn);
+      });
+    });
+
+    renderPrompts();
+  </script>
+</body>
+</html>
