@@ -14,6 +14,11 @@ index.html                     목차 페이지 (네이비·골드 톤)
   og-thumb.png                 카카오톡·SNS 미리보기 이미지 (1200×630)
   card_01.png ~ card_05.png    카드 이미지 5장
 2026-12-05-dots/               카드뉴스 2편 (챗GPT 닷츠(Dots))
+2026-12-15-modu-ai-ppt/        '모두의 AI 사용법' 어르신 수업용 14장 PPT
+  index.html                   슬라이드 페이지 (og:title/og:image 는 GitHub Pages 주소 사용)
+  og-cover.png                 카톡·SNS 미리보기 이미지 (1200×630)
+modu-ai/                       '모두의 AI' 어르신 수업 안내 (1장 요약 페이지)
+morning-briefing/              아침 브리핑 프롬프트 페이지 (수강생 공유용)
 ```
 
 ## 배포 방식 (중요)
