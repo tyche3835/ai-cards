@@ -42,7 +42,7 @@
     --kk:#B98600;
     --kk-soft:#FBF0D2;
     --fs:1;
-    --base:clamp(18px, min(0.82vw + 13.4px, 1.85vh + 7.2px), 30px);
+    --base:clamp(17.5px, min(0.78vw + 13px, 1.68vh + 6.6px), 28px);
   }
   html{box-sizing:border-box;-webkit-text-size-adjust:100%;}
   *,*::before,*::after{box-sizing:inherit;}
@@ -214,7 +214,7 @@
   .stats{display:grid;gap:.55em;margin:0 0 .68em;}
   @media (min-width:660px){ .stats{grid-template-columns:repeat(3,minmax(0,1fr));} }
   .stat{background:linear-gradient(155deg,#17335C,var(--navy));color:#fff;border-radius:.85rem;padding:.85em .95em;}
-  .stat .num{display:block;font-size:1.75em;line-height:1.12;color:#F7E4B7;font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.01em;}
+  .stat .num{display:block;font-size:1.58em;white-space:nowrap;line-height:1.12;color:#F7E4B7;font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.01em;}
   .stat .lbl{display:block;font-size:.84em;line-height:1.5;color:#D8E2F0;margin-top:.22em;}
 
   /* ---------- feature list ---------- */
@@ -294,9 +294,9 @@
   .pair-col.new .pc-role{background:var(--gold-soft);color:#6B4B08;}
   .pair-col.new h3{color:#5B420C;}
   .pair-col.new p b{color:#6B4B08;}
-  .pc-list{list-style:none;margin:0;padding:0;display:grid;gap:.3em;font-size:.9em;line-height:1.5;color:#33415A;}
-  .pc-list li{display:grid;grid-template-columns:1.2em minmax(0,1fr);gap:.4em;}
-  .pc-list li::before{content:"·";color:var(--gold);font-weight:900;}
+  .pc-list{list-style:none;margin:0;padding:0;display:grid;gap:.28em;font-size:.92em;line-height:1.5;color:#33415A;}
+  .pc-list li{position:relative;padding-left:1.05em;}
+  .pc-list li::before{content:"·";position:absolute;left:.1em;top:0;color:var(--gold);font-weight:900;}
 
   /* ---------- risk ---------- */
   .risk{display:flex;gap:.75em;align-items:flex-start;background:#FEF7F6;border:1px solid #F0DAD7;border-left:.36em solid var(--kt);border-radius:.4rem .85rem .85rem .4rem;padding:.66em .9em;margin:0 0 .5em;}
@@ -354,7 +354,7 @@
   .pager{display:none;}
   @media (min-width:900px){
     .stage{padding-top:.5rem;padding-bottom:.55rem;}
-    .sheet{padding:1.3rem 1.7rem;}
+    .sheet{padding:1.05rem 1.55rem;}
     .pager{display:flex;gap:.26rem;flex:none;align-items:center;}
     .navbtn{flex:0 0 auto;min-width:10.5rem;min-height:3rem;padding:.55rem .6rem;}
     .bottomnav{padding-top:.35rem;padding-bottom:calc(.35rem + env(safe-area-inset-bottom));}
@@ -535,10 +535,9 @@
           <p><b>국산 AI·반도체</b>가 함께 자랍니다.</p>
         </div>
       </div>
-      <div class="timeline">
-        <div class="tl-step"><span class="tl-when">2024. 7</span><span class="tl-what">공모 시작</span></div>
-        <div class="tl-step"><span class="tl-when">2024. 8</span><span class="tl-what">사업자 선정</span></div>
-        <div class="tl-step now"><span class="tl-when">2026. 12. 15</span><span class="tl-what">정식 출시 · 지원 최소 2030년까지</span></div>
+      <div class="note">
+        <span class="ni" aria-hidden="true">🗓️</span>
+        <span><b>추진 경과</b> — 2024. 7 공모 시작 → 2024. 8 사업자 선정 → <b>2026. 12. 15 정식 출시</b> (정부 지원 최소 2030년까지)</span>
       </div>
       <p class="tl-foot">국산 모델 50% 이상 + 다른 국내 기업 모델 30% · 정부 GPU 지원 · 해외 AI 대비 90% 안팎 성능 · 공식 누리집 ai4all.go.kr</p>
     </div>
