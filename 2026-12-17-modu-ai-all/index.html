@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>모두의 AI · 어르신 수업 통합본</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2fa;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --accent-2: #0f766e;
+      --accent-2-soft: #ccfbf1;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --purple: #6d28d9;
+      --purple-soft: #ede9fe;
+      --border: #e5e7eb;
+      --shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f9fafb;
+      --text-muted: #cbd5e1;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --accent-2: #2dd4bf;
+      --accent-2-soft: rgba(45, 212, 191, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --purple: #c4b5fd;
+      --purple-soft: rgba(139, 92, 246, 0.18);
+      --border: #1f2937;
+      --shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      max-width: 1280px;
+      margin: 0 auto;
+      gap: 10px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+
+    .stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      position: relative;
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: clamp(20px, 3.6vw, 42px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      gap: 16px;
+    }
+
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: clamp(12px, 1.5vw, 15px);
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .slide-title {
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: clamp(24px, 3.8vw, 42px);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(14px, 1.8vw, 19px);
+      line-height: 1.48;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(10px, 1.8vh, 16px);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: clamp(10px, 1.8vw, 16px);
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: clamp(14px, 2vw, 22px);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .card.accent { background: var(--accent-soft); border-color: transparent; }
+    .card.teal { background: var(--accent-2-soft); border-color: transparent; }
+    .card.warn { background: var(--warn-soft); border-color: transparent; }
+    .card.danger { background: var(--danger-soft); border-color: transparent; }
+    .card.purple { background: var(--purple-soft); border-color: transparent; }
+
+    .card-badge {
+      font-size: clamp(12px, 1.4vw, 14px);
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .card.teal .card-badge { color: var(--accent-2); }
+    .card.warn .card-badge { color: var(--warn); }
+    .card.danger .card-badge { color: var(--danger); }
+    .card.purple .card-badge { color: var(--purple); }
+
+    .card-title {
+      font-size: clamp(17px, 2vw, 22px);
+      font-weight: 800;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .card-desc {
+      font-size: clamp(14px, 1.55vw, 17px);
+      line-height: 1.55;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+    .card-desc strong { color: var(--text); }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.4vh, 12px);
+    }
+
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: clamp(12px, 1.6vw, 16px);
+      border: 1px solid var(--border);
+    }
+
+    .bullet-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .bullet-item.teal .bullet-num { background: var(--accent-2); }
+    .bullet-item.warn .bullet-num { background: var(--warn); }
+    .bullet-item.danger .bullet-num { background: var(--danger); }
+
+    .bullet-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: clamp(14px, 1.65vw, 18px);
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .bullet-text strong { font-size: clamp(15px, 1.85vw, 20px); color: var(--text); }
+    .bullet-text span { color: var(--text-muted); }
+
+    .quote-box {
+      background: var(--accent-soft);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: clamp(14px, 2vw, 20px);
+      font-size: clamp(15px, 1.8vw, 19px);
+      line-height: 1.6;
+      color: var(--text);
+      word-break: keep-all;
+    }
+    .quote-box.warn {
+      background: var(--warn-soft);
+      border-left-color: var(--warn);
+    }
+    .quote-box.teal {
+      background: var(--accent-2-soft);
+      border-left-color: var(--accent-2);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: clamp(24px, 3vw, 34px);
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: clamp(13px, 1.4vw, 15px);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .compare-table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    table.compare {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(13px, 1.45vw, 16px);
+      min-width: 540px;
+    }
+    table.compare th, table.compare td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+    table.compare th {
+      background: var(--surface-alt);
+      font-weight: 800;
+      color: var(--text);
+    }
+    table.compare tr:last-child td { border-bottom: none; }
+
+    .slide-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: clamp(12px, 1.35vw, 14px);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 96px;
+      justify-content: center;
+    }
+    .nav-btn.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .nav-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .progress-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .progress-bar {
+      width: 100%;
+      max-width: 380px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: 100%;
+      max-width: 720px;
+      max-height: 80dvh;
+      background: var(--surface);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-title { font-size: 17px; font-weight: 800; }
+    .drawer-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .drawer-item {
+      text-align: left;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .drawer-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">🎓 정주쌤 디지털 클래스 · 모두의 AI 통합본</div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnIndex" type="button">📑 목차</button>
+        <button class="icon-btn" id="btnTheme" type="button">🌙 화면</button>
+      </div>
+    </header>
+
+    <main class="stage" id="stage">
+      <article class="slide" id="slideBox"></article>
+    </main>
+
+    <footer class="controls">
+      <button class="nav-btn" id="btnPrev" type="button">◀ 이전</button>
+      <div class="progress-wrap">
+        <div class="progress-label" id="progressLabel">1 / 22</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <button class="nav-btn primary" id="btnNext" type="button">다음 ▶</button>
+    </footer>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div class="drawer-title">전체 슬라이드 목차 (22장)</div>
+        <button class="icon-btn" id="btnCloseDrawer" type="button">닫기 ✕</button>
+      </div>
+      <div class="drawer-list" id="drawerList"></div>
+    </div>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        kicker: "01 · 오늘의 주제",
+        title: "내 손안의 무료 AI 비서, ‘모두의 AI’ (모두아이)",
+        subtitle: "2026년 12월 15일 화요일 오전 10시 정식 출시 · 앱 설치도, 영어 메뉴도, 결제도 필요 없습니다",
+        body: `
+          <div class="quote-box">
+            컴퓨터나 AI를 잘 몰라도 괜찮습니다.<br/>
+            평소 쓰시는 <strong>전화 · 문자 · 카카오톡 · 거실 TV</strong>로 우리말 AI를 부릅니다.<br/>
+            애칭은 <strong>‘모두아이’</strong> — 아이를 키우듯 국민과 함께 키워 가는 우리말 AI입니다.
+          </div>
+          <div class="cards-grid">
+            <div class="card accent">
+              <div class="card-badge">SKT</div>
+              <div class="card-title">📞 에이닷올 (A.ll)</div>
+              <div class="card-desc">전화·문자(1532-1000)로 부르는 실행형 AI</div>
+            </div>
+            <div class="card teal">
+              <div class="card-badge">KT</div>
+              <div class="card-title">📺 이음큐브</div>
+              <div class="card-desc">지니TV · 무료 전화 100번 · 다음 포털</div>
+            </div>
+            <div class="card warn">
+              <div class="card-badge">KAKAO</div>
+              <div class="card-title">💬 톡톡박사</div>
+              <div class="card-desc">매일 쓰는 카카오톡에서 바로 쓰는 생활형 AI</div>
+            </div>
+          </div>
+        `,
+        footer: "돈 안 내고 쓰는 우리말 AI · 개념부터 3사 실전 사용법까지 한 번에 정리했습니다"
+      },
+      {
+        kicker: "02 · PART 1 · 개념과 일정",
+        title: "‘모두의 AI’란 무엇이고, 언제쯤 자리를 잡나요?",
+        subtitle: "정부(과기정통부)가 최소 2030년까지 지원하고 국내 3사(SKT·KT·카카오)가 개발했습니다",
+        body: `
+          <div class="cards-grid">
+            <div class="card accent">
+              <div class="card-badge">무료 범위 ①</div>
+              <div class="card-title">기본 질문·답변 챗봇</div>
+              <div class="card-desc">연말정산 서류, 어려운 단어 뜻 등 궁금한 점을 묻는 기본 챗봇은 <strong>제한 없이 무료</strong></div>
+            </div>
+            <div class="card teal">
+              <div class="card-badge">무료 범위 ②</div>
+              <div class="card-title">공공 AI 에이전트</div>
+              <div class="card-desc">복지 혜택 찾기, 증명서 발급, KTX 예매, 국민연금 조회까지 <strong>무료</strong> (따로 가입 불필요)</div>
+            </div>
+            <div class="card">
+              <div class="card-badge">무료 범위 ③</div>
+              <div class="card-title">기업 특화 서비스</div>
+              <div class="card-desc">각 사의 특화 기능도 <strong>현재 무료</strong> (나중에 아주 전문적인 기능만 일부 유료화될 수 있음)</div>
+            </div>
+          </div>
+          <div class="quote-box teal">
+            <strong>언제 완전히 편해질까요?</strong> 지금은 시범·출발 단계이지만 일상 질문·행정은 충분합니다. <strong>12월 15~30일 국민체험단</strong> 의견을 모아 고쳐 나가면 <strong>내년 하반기~연말</strong>에는 의료·복지까지 막힘없이 연결될 전망입니다.
+          </div>
+        `,
+        footer: "처음부터 완벽하기보다, 국민이 함께 쓰면서 다듬어 가는 서비스입니다"
+      },
+      {
+        kicker: "03 · PART 1 · 배경과 3가지 목표",
+        title: "왜 만들었을까요? 숫자와 3가지 목표",
+        subtitle: "20대(75.3%)와 70대 이상(4.9%)의 AI 경험 15배 격차를 줄이기 위해 시작했습니다",
+        body: `
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-num">2,800만 명</div>
+              <div class="stat-label">국민 약 55%가 생성형 AI를 거의 써 보지 못함 (60대 14.3% · 70대+ 4.9%)</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">1조 3,000억</div>
+              <div class="stat-label">올해 3분기까지 해외 AI 구독료로 빠져나간 돈</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">국산 50%+</div>
+              <div class="stat-label">국산 모델 50%+·타 국내 모델 30% · 정부 GPU 지원 · 해외 대비 90% 안팎 성능</div>
+            </div>
+          </div>
+          <ul class="bullet-list">
+            <li class="bullet-item"><span class="bullet-num">1</span><div class="bullet-text"><strong>모두가 AI를 쓰게 한다</strong><span>전화·문자·TV로 쓰고, 동네 ‘AI 교육센터’에서도 배울 수 있어요</span></div></li>
+            <li class="bullet-item"><span class="bullet-num">2</span><div class="bullet-text"><strong>모두가 AI의 혜택을 본다</strong><span>주민센터·복지·의료 같은 필수 생활 서비스가 내 손안으로 들어옵니다</span></div></li>
+            <li class="bullet-item"><span class="bullet-num">3</span><div class="bullet-text"><strong>우리나라 기술이 함께 자란다</strong><span>국산 AI와 반도체가 함께 크고, 2024.7 공모→2024.8 선정→2026.12.15 정식 출시(ai4all.go.kr)</span></div></li>
+          </ul>
+        `,
+        footer: "누구도 디지털 세상에서 뒤처지지 않게 만드는 것이 목표입니다"
+      },
+      {
+        kicker: "04 · PART 1 · 가장 중요한 비유",
+        title: "일반 AI가 ‘과학자’라면, 모두의 AI는 ‘공무원 비서’",
+        subtitle: "우리가 매일 필요한 건 어려운 이론이 아니라 내 일을 직접 도와줄 비서예요",
+        body: `
+          <div class="cards-grid">
+            <div class="card">
+              <div class="card-badge">기존 외국 AI (챗GPT 등)</div>
+              <div class="card-title">🔬 똑똑한 ‘과학자’</div>
+              <div class="card-desc">세상 지식은 아주 많지만, 우리 동네 주민센터 서류나 한국 공공기관 예약을 직접 대신해 주지는 못합니다</div>
+            </div>
+            <div class="card accent">
+              <div class="card-badge">모두의 AI</div>
+              <div class="card-title">💼 친절한 ‘공무원 비서’</div>
+              <div class="card-desc">주민센터·행안부·코레일과 직접 연결되어 있어서, <strong>“이건 저쪽 창구 가세요”</strong> 하며 헤매지 않게 내 옆에서 일처리를 도와줍니다</div>
+            </div>
+          </div>
+          <div class="quote-box">
+            예전에는 인터넷 화면에서 AI가 스스로 버튼을 찾아 눌렀다면, 모두의 AI는 <strong>기관끼리 미리 공식 연결</strong>이 되어 있어 훨씬 정확하고 책임 있게 일을 처리합니다.
+          </div>
+        `,
+        footer: "내 손끝에 친절한 담당 공무원이 한 분 계신 것과 같습니다"
+      },
+      {
+        kicker: "05 · PART 1 · 설치 부담 제로",
+        title: "새 앱을 굳이 깔지 않아도 쓰는 3가지 통로",
+        subtitle: "어르신들이 평소에 쓰시는 익숙한 도구 그대로 시작할 수 있습니다",
+        body: `
+          <div class="cards-grid">
+            <div class="card accent">
+              <div class="card-badge">통로 1</div>
+              <div class="card-title">📞 전화 · 문자</div>
+              <div class="card-desc">타자 치기 불편하실 때는 전화나 문자로 말하듯 물어보면 바로 답해 줍니다 (소리로 듣는 음성 기능 지원)</div>
+            </div>
+            <div class="card teal">
+              <div class="card-badge">통로 2</div>
+              <div class="card-title">💬 카카오톡</div>
+              <div class="card-desc">매일 쓰는 카카오톡 안에서 친구와 대화하듯 묻고, 받은 답을 가족에게 바로 공유해 이어서 물어볼 수 있어요</div>
+            </div>
+            <div class="card warn">
+              <div class="card-badge">통로 3</div>
+              <div class="card-title">📺 거실 TV</div>
+              <div class="card-desc">TV를 보다가 궁금한 점을 리모컨에 말로 묻고, 화면에 뜨는 QR코드로 휴대폰에서 이어 볼 수 있어요</div>
+            </div>
+          </div>
+        `,
+        footer: "타자 대신 말로 물어보고, 소리로 듣는 음성 기능도 지원합니다"
+      },
+      {
+        kicker: "06 · PART 1 · 생활 속 4가지 기능",
+        title: "일상에서 바로 쓸 수 있는 4가지 기능",
+        subtitle: "물어보는 것에서 끝나지 않고, 실제 예약과 서류 발급까지 연결됩니다",
+        body: `
+          <ul class="bullet-list">
+            <li class="bullet-item"><span class="bullet-num">1</span><div class="bullet-text"><strong>KTX 기차표 조회와 예매</strong><span>“내일 아침 대전 가는 KTX 표 알아봐 줘”라고 말하면 열차 조회부터 예매까지 이어집니다</span></div></li>
+            <li class="bullet-item"><span class="bullet-num">2</span><div class="bullet-text"><strong>주민등록등본 등 1,000여 종 증명서</strong><span>주민센터에 가지 않아도 본인 확인 후 필요한 공공 서류를 손쉽게 발급받을 수 있습니다</span></div></li>
+            <li class="bullet-item"><span class="bullet-num">3</span><div class="bullet-text"><strong>공공시설 예약 · 지원금 · 공공 입찰 코치</strong><span>동네 회의실·체육시설 예약, 놓치기 쉬운 복지 혜택, 처음 해 보는 공공 입찰 자격까지 코치처럼 알려 줍니다</span></div></li>
+            <li class="bullet-item"><span class="bullet-num">4</span><div class="bullet-text"><strong>식당 예약·문의 전화 대신 걸어주기</strong><span>내가 확인하고 허락하면 AI가 대신 전화를 걸어 예약이나 주차 여부를 확인해 줍니다</span></div></li>
+          </ul>
+        `,
+        footer: "섬이나 시골처럼 병원·교육이 부족한 지역을 돕는 필수 서비스로도 확대됩니다"
+      },
+      {
+        kicker: "07 · PART 1 · 쉬운 예시 ①",
+        title: "예시 ① 동네 작은 반찬가게를 연다면?",
+        subtitle: "여기저기 서류 들고 왔다 갔다 하던 수고가 이렇게 줄어듭니다",
+        body: `
+          <div class="cards-grid">
+            <div class="card">
+              <div class="card-badge">예전에는</div>
+              <div class="card-title">6~7곳을 오가며 헷갈리던 절차</div>
+              <div class="card-desc">세무서, 구청, 보건소, 지원센터… 어디부터 가야 할지, 뭘 먼저 떼야 할지 헷갈려 몇 번씩 헛걸음하기 일쑤였습니다</div>
+            </div>
+            <div class="card teal">
+              <div class="card-badge">앞으로는</div>
+              <div class="card-title">순서·동선 정리 + ‘열람 동의’ 한 번</div>
+              <div class="card-desc">• <strong>한꺼번에 처리할 일</strong>과 <strong>앞의 일이 끝나야 할 일</strong>을 구분해 안내<br/>• <strong>“주민센터부터 가세요”</strong> 동선 추천<br/>• 서류 떼러 갈 필요 없이 <strong>열람 동의 한 번</strong>으로 기관끼리 바로 확인</div>
+            </div>
+          </div>
+        `,
+        footer: "복잡한 관공서 규정을 AI가 미리 다 알고 순서를 잡아 줍니다"
+      },
+      {
+        kicker: "08 · PART 1 · 쉬운 예시 ②",
+        title: "예시 ② 병원·약국, 명절 기차표, 복지 신청",
+        subtitle: "어르신들 일상에서 가장 자주 마주치는 순간들",
+        body: `
+          <ul class="bullet-list">
+            <li class="bullet-item teal"><span class="bullet-num">예</span><div class="bullet-text"><strong>처방전 약 복용법이 헷갈릴 때</strong><span>약 봉투나 처방전을 사진으로 찍어 올리면 어떤 약인지, 같이 먹으면 안 되는 음식·주의사항을 쉽게 풀어 줍니다</span></div></li>
+            <li class="bullet-item teal"><span class="bullet-num">예</span><div class="bullet-text"><strong>명절·여행 KTX 표나 가족 선물 고를 때</strong><span>말로 출발지·날짜를 알려 주면 알맞은 열차를 찾아 주고, 부모님·손주 선물 추천부터 결제 확인까지 도와줍니다</span></div></li>
+            <li class="bullet-item teal"><span class="bullet-num">예</span><div class="bullet-text"><strong>내가 받을 수 있는 노령연금·지원금 찾을 때</strong><span>어려운 공고문을 읽지 않아도 내 나이와 조건에 맞는 혜택이 있는지 물어보면 쉽게 정리해 줍니다</span></div></li>
+          </ul>
+        `,
+        footer: "우리나라가 세계 1위 전자정부(정부24 등) 기반을 갖춘 덕분에 가능한 일입니다"
+      },
+      {
+        kicker: "09 · PART 2 · 꼭 알아야 할 위험",
+        title: "편리한 만큼, 어떤 위험이 있을까요?",
+        subtitle: "AI가 내 대신 움직일 수 있게 되면 나쁜 사람들도 AI를 노립니다",
+        body: `
+          <ul class="bullet-list">
+            <li class="bullet-item danger"><span class="bullet-num">!</span><div class="bullet-text"><strong>누구나 해킹을 시도할 수 있는 시대</strong><span>예전엔 전문 해커만 하던 해킹을, 이제는 나쁜 마음먹은 사람이 AI 도구를 시켜 <strong>하루 수백만 번씩</strong> 공격합니다</span></div></li>
+            <li class="bullet-item danger"><span class="bullet-num">!</span><div class="bullet-text"><strong>내 PC·휴대폰이 뚫리면 대신 결제·발급할 위험</strong><span>내 기기가 악성코드에 감염되면 해커가 내 AI 비서를 조종해 내 이름으로 증명서를 떼거나 결제를 시도할 수 있습니다</span></div></li>
+            <li class="bullet-item danger"><span class="bullet-num">!</span><div class="bullet-text"><strong>은행·병원·냉장 유통망까지 위협 (‘사이버 팬데믹’)</strong><span>전염병처럼 해킹이 번지면 은행 전산이 멈추거나, 병원 약·음식을 차갑게 보관하는 냉장 유통망(콜드체인)이 멈춰 큰 혼란이 올 수 있습니다</span></div></li>
+          </ul>
+        `,
+        footer: "AI가 시키는 일만 하려다 선을 넘거나 속아서 오작동하는 문제도 함께 연구 중입니다"
+      },
+      {
+        kicker: "10 · PART 2 · 보안 대책",
+        title: "“뚫리는 걸 막을 뿐만 아니라, 빨리 되살리는 힘”",
+        subtitle: "집 앞 모래주머니 하나로는 부족해서, 보안도 처음부터 다시 설계합니다",
+        body: `
+          <div class="cards-grid">
+            <div class="card accent">
+              <div class="card-badge">1. 여러 겹 방어 + 복원력</div>
+              <div class="card-title">한 겹이 뚫려도 다음 겹이 막기</div>
+              <div class="card-desc">큰 홍수에 모래주머니만 쌓으면 무너지듯, 담장을 <strong>여러 겹(다층 방어)</strong>으로 쌓고 물이 들어와도 빨리 퍼내는 <strong>복원력(되살리는 힘)</strong>을 키우고 있습니다</div>
+            </div>
+            <div class="card teal">
+              <div class="card-badge">2. AI 공격은 AI로 막기</div>
+              <div class="card-title">보안 수준을 95점 이상으로</div>
+              <div class="card-desc">사람만으로는 24시간 쏟아지는 공격을 못 막아 <strong>방어용 AI</strong>가 먼저 걸러 내고, 국산 AI 보안 수준을 95점 이상으로 끌어올리는 작업을 함께 진행합니다</div>
+            </div>
+            <div class="card warn">
+              <div class="card-badge">3. 안전 규칙 세우기</div>
+              <div class="card-title">도로에 ‘신호등·횡단보도’ 놓기</div>
+              <div class="card-desc">공공기관에서 AI가 사고를 치지 않도록 “여기선 꼭 사람 확인을 받아라” 같은 안전 규칙과 책임 기준을 하나씩 만들어 가고 있습니다</div>
+            </div>
+          </div>
+        `,
+        footer: "해킹 사실을 숨기지 않고 자진 신고해 함께 막도록 제도도 바꾸는 중입니다"
+      },
+      {
+        kicker: "11 · PART 2 · 내 돈과 개인정보 보호",
+        title: "쓰기 전에 꼭! 어르신 안전 수칙 4가지",
+        subtitle: "이 네 가지만 기억하시면 훨씬 안전하게 쓰실 수 있습니다",
+        body: `
+          <div class="cards-grid">
+            <div class="card accent">
+              <div class="card-badge">수칙 1</div>
+              <div class="card-title">AI는 틀릴 수 있습니다</div>
+              <div class="card-desc">AI는 확률로 답해 사실과 다를 수 있습니다. 복지·의료·세금처럼 중요한 내용은 <strong>주민센터·병원·공단</strong>에서 꼭 다시 확인하세요</div>
+            </div>
+            <div class="card warn">
+              <div class="card-badge">수칙 2</div>
+              <div class="card-title">승인·확인창 천천히 읽기</div>
+              <div class="card-desc">기차표 결제, 증명서 발급, 전화 대신 걸기 전에는 AI가 보여 주는 확인 화면을 읽어 보고 ‘확인’을 눌러 주세요</div>
+            </div>
+            <div class="card warn">
+              <div class="card-badge">수칙 3</div>
+              <div class="card-title">주민번호·계좌·비번 입력 금지</div>
+              <div class="card-desc">아무리 AI가 물어도 채팅창에 적지 마세요. 진짜 기관은 묻지 않으며, 공식 본인인증(PASS 등) 창이 뜰 때만 진행합니다</div>
+            </div>
+            <div class="card danger">
+              <div class="card-badge">수칙 4</div>
+              <div class="card-title">돈 요구·낯선 링크 100% 사기</div>
+              <div class="card-desc">지원금·당첨 링크나 돈 요구는 무조건 스미싱입니다. 저장할 공식 번호는 <strong>1532-1000</strong>뿐이며 기본 기능은 무료입니다</div>
+            </div>
+          </div>
+        `,
+        footer: "공식 번호 1532-1000만 저장 · 기본 기능 무료 · 의심되면 끊고 자녀나 교육센터에 확인!"
+      },
+      {
+        kicker: "12 · PART 2 · 왜 국산 AI인가요?",
+        title: "우리 기술과 데이터가 모여 ‘사회 안전망’이 됩니다",
+        subtitle: "외국 AI만 쓰면 우리 생활 기록이 모두 해외로 빠져나갑니다",
+        body: `
+          <ul class="bullet-list">
+            <li class="bullet-item"><span class="bullet-num">1</span><div class="bullet-text"><strong>우리나라에 꼭 맞는 안전장치(가드레일)</strong><span>우리가 국산 AI를 많이 쓸수록 우리나라 사람들의 질문과 경험이 쌓여, 한국 실정에 딱 맞는 안전장치를 만들 수 있습니다</span></div></li>
+            <li class="bullet-item"><span class="bullet-num">2</span><div class="bullet-text"><strong>AI 시대의 든든한 ‘사회 안전망’</strong><span>AI로 세상이 빠르게 바뀌어 불안해질 때도, 모든 국민이 기본적인 복지·의료·행정 도움을 받으며 버틸 수 있는 힘을 키워 줍니다</span></div></li>
+            <li class="bullet-item"><span class="bullet-num">3</span><div class="bullet-text"><strong>전자정부+AI 세계 수출 모델</strong><span>우리나라의 탄탄한 전자정부와 AI가 결합한 이 방식이 성공하면, 다른 나라들에도 수출할 수 있는 좋은 본보기가 됩니다</span></div></li>
+          </ul>
+        `,
+        footer: "국민 한 분 한 분이 써 보시는 것이 우리 AI를 더 안전하고 똑똑하게 만듭니다"
+      },
+      {
+        kicker: "13 · PART 3 · SKT 에이닷올(A.ll) ①",
+        title: "전화·문자로 부르는 AI, SKT 에이닷올",
+        subtitle: "전화번호에 1532-1000 저장만 하세요 — 앱 설치도 회원가입도 로그인도 없습니다",
+        body: `
+          <div class="cards-grid">
+            <div class="card accent">
+              <div class="card-badge">전화는 누구나</div>
+              <div class="card-title">📞 1532-1000 전화하기</div>
+              <div class="card-desc"><strong>통신사와 상관없이 누구나</strong> 1532-1000으로 전화해 말로 질문할 수 있습니다 (옛날 ‘114 안내’의 AI 비서 버전)</div>
+            </div>
+            <div class="card teal">
+              <div class="card-badge">문자는 조건 확인</div>
+              <div class="card-title">💬 문자로 질문하기</div>
+              <div class="card-desc"><strong>SKT 고객</strong>이거나 <strong>RCS(채팅+)를 지원하는 단말</strong>에서 문자로 질문할 수 있습니다</div>
+            </div>
+          </div>
+          <div class="quote-box">
+            <strong>이런 질문을 해 보세요:</strong> “내일 서울역 가는 KTX 시간표 알려 줘” · “기초연금 어떻게 신청해?” · “고지서에 적힌 이 말이 무슨 뜻이야?”
+          </div>
+        `,
+        footer: "1532-1000 번호 하나만 저장해 두면 계속 쓸 수 있습니다"
+      },
+      {
+        kicker: "14 · PART 3 · SKT 에이닷올(A.ll) ②",
+        title: "에이닷올 앱: 전화 대신 걸기부터 증명서 79종까지",
+        subtitle: "앱(all.adot.ai)을 설치하고 PASS 본인인증을 하면 AI가 직접 행동까지 합니다",
+        body: `
+          <div class="quote-box warn">
+            <strong>★ 시그니처 기능 · 전화 대신 걸기:</strong> “단골 식당 토요일 저녁 6시 4명 예약해 줘” 하고 승인하면 AI가 <strong>070이 아닌 내 010 번호</strong>로 대신 전화해 예약하고 결과를 문자로 알려 줍니다. (SKT 고객 먼저 제공 후 타 통신사 확대 예정)
+          </div>
+          <div class="cards-grid">
+            <div class="card accent"><div class="card-badge">기능 1</div><div class="card-title">공공 증명서 79종</div><div class="card-desc">주민센터에 가지 않고 79종을 발급받습니다</div></div>
+            <div class="card teal"><div class="card-badge">기능 2</div><div class="card-title">행안부 혜택알리미</div><div class="card-desc">내게 맞는 정부 혜택을 연결해 알려 줍니다</div></div>
+            <div class="card"><div class="card-badge">기능 3</div><div class="card-title">KTX 조회·예매</div><div class="card-desc">전화로는 조회, 예매와 결제는 앱에서 진행</div></div>
+            <div class="card purple"><div class="card-badge">기능 4</div><div class="card-title">PC 웹 취업 지원</div><div class="card-desc">라이너 에이전트가 채용 공고·이력서 첨삭·오후 채용 브리핑까지</div></div>
+          </div>
+        `,
+        footer: "승인한 범위 안에서만 통화하고, 내 번호가 떠서 상대방도 안심합니다"
+      },
+      {
+        kicker: "15 · PART 3 · KT 이음큐브 ①",
+        title: "TV·100번·다음으로 연결하는 AI, KT 이음큐브",
+        subtitle: "집에서 보는 TV와 무료 전화 100번, 포털 다음에서 로그인 없이 바로 씁니다",
+        body: `
+          <div class="cards-grid">
+            <div class="card teal"><div class="card-badge">통로 1</div><div class="card-title">📺 지니TV</div><div class="card-desc">리모컨에 “지니야” 물으면 TV에 답이 뜨고, <strong>QR코드</strong>로 폰에서 이어 봅니다</div></div>
+            <div class="card accent"><div class="card-badge">통로 2</div><div class="card-title">📞 무료 전화 100번</div><div class="card-desc">스마트폰이 어려우면 100번으로 전화해 말로 물어보시면 됩니다</div></div>
+            <div class="card"><div class="card-badge">통로 3</div><div class="card-title">🔍 포털 다음</div><div class="card-desc">다음 AI 검색과 다음뉴스에서 그대로 쓸 수 있습니다</div></div>
+            <div class="card warn"><div class="card-badge">통로 4</div><div class="card-title">🌐 전용 앱·웹</div><div class="card-desc"><strong>ai.daum.net/moai</strong> 에서도 바로 이용할 수 있습니다</div></div>
+          </div>
+          <div class="quote-box teal">
+            어르신을 위한 <strong>큰 글씨 간편 모드</strong>가 있고, 사진·파일을 <strong>최대 5장</strong>까지 올릴 수 있습니다. 🏫 <strong>전국 KT 매장 & KT IT 서포터즈</strong>가 방문해 사용법을 가르쳐 드립니다.
+          </div>
+        `,
+        footer: "TV · 100번 · 다음은 별도 로그인 없이 바로 이용할 수 있습니다"
+      },
+      {
+        kicker: "16 · PART 3 · KT 이음큐브 ②",
+        title: "이음큐브의 강점: 인터넷 글 말고, 진짜 생활 데이터로",
+        subtitle: "인터넷 글만 긁어오는 해외 AI와 달리, 실제 제휴 데이터에 연결됩니다",
+        body: `
+          <div class="cards-grid">
+            <div class="card accent"><div class="card-badge">부동산 · 직방</div><div class="card-title">매물 155건 & 청약 분석</div><div class="card-desc">실제 매물 155건을 지도에 표시하고, 30쪽 넘는 청약 공고문을 올리면 내 자격 여부를 분석</div></div>
+            <div class="card teal"><div class="card-badge">복지 · 혜택알리미</div><div class="card-title">출산·육아·난방비 알림</div><div class="card-desc">에너지 바우처 등 지원금을 안내하고 알림까지 (TV 뉴스 보다가 바로 확인 가능)</div></div>
+            <div class="card"><div class="card-badge">교육 · 콴다 / 경제 · 딥서치</div><div class="card-title">문제 풀이 & 증시 요약</div><div class="card-desc">콴다로 문제 풀이를 설명하고, 딥서치로 어려운 증시 시황을 한눈에 요약</div></div>
+            <div class="card warn"><div class="card-badge">쇼핑 · 무신사</div><div class="card-title">상품 연결 추천</div><div class="card-desc">옷을 고를 때 무신사 실제 상품과 연결해 추천해 줍니다</div></div>
+          </div>
+          <div class="quote-box warn">
+            ⚠️ <strong>참고:</strong> 이음큐브의 KTX는 현재 <strong>조회만 가능</strong>합니다. 예매·결제·가족 등록 등은 준비 중입니다.
+          </div>
+        `,
+        footer: "실제 한국 생활 데이터와 바로 이어져 있다는 점이 강점입니다"
+      },
+      {
+        kicker: "17 · PART 3 · 카카오 톡톡박사 ①",
+        title: "매일 쓰는 카카오톡에서 바로, 카카오 톡톡박사",
+        subtitle: "전 국민 5천만 명이 쓰는 카카오톡이라 새로 깔 앱이 없습니다",
+        body: `
+          <div class="cards-grid">
+            <div class="card warn"><div class="card-badge">방법 1</div><div class="card-title">👥 친구 탭</div><div class="card-desc">카카오톡 친구 목록에서 ‘톡톡박사’를 찾아 친구 추가만 하면 끝</div></div>
+            <div class="card warn"><div class="card-badge">방법 2</div><div class="card-title">💬 채팅 탭</div><div class="card-desc">친구에게 카톡 보내듯 글이나 말로 물어보면 됩니다 (<strong>음성 대화</strong>도 가능)</div></div>
+            <div class="card"><div class="card-badge">방법 3</div><div class="card-title">⋯ 더보기 탭</div><div class="card-desc">더보기 탭에서도 톡톡박사를 찾아 바로 들어갈 수 있습니다</div></div>
+            <div class="card accent"><div class="card-badge">방법 4</div><div class="card-title">💻 PC 웹</div><div class="card-desc">컴퓨터에서는 <strong>ai4all.kakao.com</strong> 으로 접속하면 됩니다</div></div>
+          </div>
+          <div class="quote-box">
+            💡 <strong>도움말:</strong> 카톡에서 안 보이면 앱을 최신 버전으로 업데이트해 보세요. 처음 친구 추가가 헷갈리면 자녀분에게 딱 한 번만 부탁하면 그다음부터는 친구 목록에 늘 있습니다.
+          </div>
+        `,
+        footer: "새 앱 없이 평소 카톡 쓰던 그대로 시작할 수 있습니다"
+      },
+      {
+        kicker: "18 · PART 3 · 카카오 톡톡박사 ②",
+        title: "톡톡박사의 기능: 약 봉투부터 KTX 결제, 한글 문서까지",
+        subtitle: "카톡을 나가지 않고 사진 한 장, 말 한마디로 끝납니다",
+        body: `
+          <div class="cards-grid">
+            <div class="card warn"><div class="card-badge">생활 업무 한눈에</div><div class="card-title">카톡 안에서 원스톱 해결</div><div class="card-desc">• <strong>약 봉투·처방전</strong> 사진 분석 및 주의사항<br/>• <strong>KTX 원스톱</strong> 조회·예매·결제까지<br/>• <strong>한글(HWP) 문서</strong> 첨부·편집 (해외 AI 약점)<br/>• <strong>연말정산</strong> 표 정리 · <strong>국민연금</strong> 조회·임의가입<br/>• 전자증명서·공유누리 예약·선물하기·카카오맵</div></div>
+            <div class="card teal"><div class="card-badge">3대 특별 기능 & 향후 계획</div><div class="card-title">선톡 · 시간 알림 · 대화 공유</div><div class="card-desc">• <strong>선톡:</strong> AI가 먼저 챙겨 주는 알림<br/>• <strong>시간 알림:</strong> 오전 9시 날씨, 오후 8시 혈압약<br/>• <strong>대화 공유:</strong> 가족에게 답 보내면 상대도 이어서 질문<br/>• <strong>2027.1~3월:</strong> 가전 연동, 어르신 안부 전화, 세금 신고 / LG U+·베스트샵 체험 예정</div></div>
+          </div>
+        `,
+        footer: "건강·연말정산·시니어 퀴즈까지 일상과 가장 가깝게 붙어 있습니다"
+      },
+      {
+        kicker: "19 · PART 4 · 3사 한눈에 비교",
+        title: "세 가지 서비스, 한눈에 비교하기",
+        subtitle: "세 곳 모두 무료이고 국산 AI를 씁니다 — 잘하는 통로와 강점이 다를 뿐입니다",
+        body: `
+          <div class="compare-table-wrap">
+            <table class="compare">
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th>📞 SKT 에이닷올</th>
+                  <th>📺 KT 이음큐브</th>
+                  <th>💬 카카오 톡톡박사</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>통로</strong></td>
+                  <td>전화·문자 1532-1000 + 앱(all.adot.ai)</td>
+                  <td>지니TV · 100번 · 다음 + 앱·웹(ai.daum.net/moai)</td>
+                  <td>카카오톡 + 웹(ai4all.kakao.com)</td>
+                </tr>
+                <tr>
+                  <td><strong>성격</strong></td>
+                  <td><strong>실행형</strong> — AI가 직접 전화·발급</td>
+                  <td><strong>연결형</strong> — 실제 생활 데이터 연결</td>
+                  <td><strong>생활형</strong> — 카톡 안에서 생활 업무</td>
+                </tr>
+                <tr>
+                  <td><strong>대표 기능</strong></td>
+                  <td>내 번호로 전화 대신 걸기 · 증명서 79종 · 취업 지원(라이너)</td>
+                  <td>직방 155건 · 콴다 · 딥서치 · 무신사 · 혜택알리미 · 간편 모드</td>
+                  <td>약 봉투 · 한글(HWP) 편집 · 연말정산 · 선톡 · 시간 알림 · 대화 공유</td>
+                </tr>
+                <tr>
+                  <td><strong>KTX</strong></td>
+                  <td>조회(전화) · 예매·결제(앱)</td>
+                  <td>현재 조회만 가능</td>
+                  <td>조회·예매·결제 원스톱</td>
+                </tr>
+                <tr>
+                  <td><strong>AI 모델</strong></td>
+                  <td>A.X K2 중심</td>
+                  <td>솔라 · 미:듬 등</td>
+                  <td>카나나 · 엑사원</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        footer: "하나만 고를 필요 없이, 필요할 때마다 편한 쪽을 골라 쓰셔도 됩니다"
+      },
+      {
+        kicker: "20 · PART 4 · 상황별 추천",
+        title: "내 손에 맞는 서비스는 어느 쪽일까요?",
+        subtitle: "다 무료입니다 — 수업 끝나고 가장 편해 보이는 것 하나부터 시작해 보세요",
+        body: `
+          <ul class="bullet-list">
+            <li class="bullet-item"><span class="bullet-num">1</span><div class="bullet-text"><strong>앱이 어렵고 전화가 편해요</strong><span>👉 <strong>SKT 에이닷올(1532-1000)</strong> 또는 <strong>KT 이음큐브(100번)</strong></span></div></li>
+            <li class="bullet-item warn"><span class="bullet-num">2</span><div class="bullet-text"><strong>매일 카톡만 써요</strong><span>👉 <strong>카카오 톡톡박사</strong> (친구 추가만 하면 끝)</span></div></li>
+            <li class="bullet-item"><span class="bullet-num">3</span><div class="bullet-text"><strong>식당·병원 전화 예약을 대신 맡기고 싶어요 (SKT)</strong><span>👉 <strong>에이닷올 앱</strong> ‘전화 대신 걸기’</span></div></li>
+            <li class="bullet-item teal"><span class="bullet-num">4</span><div class="bullet-text"><strong>집·전세·공부·경제 뉴스가 궁금해요</strong><span>👉 <strong>KT 이음큐브</strong> (직방·콴다·딥서치 연결)</span></div></li>
+            <li class="bullet-item warn"><span class="bullet-num">5</span><div class="bullet-text"><strong>KTX 결제, 약 봉투, 선물하기가 필요해요</strong><span>👉 <strong>카카오 톡톡박사</strong></span></div></li>
+          </ul>
+        `,
+        footer: "어느 통신사를 쓰시든 전화(1532-1000)와 카카오톡(톡톡박사)은 바로 쓸 수 있습니다"
+      },
+      {
+        kicker: "21 · PART 4 · 자주 묻는 질문",
+        title: "처음 쓰는 분들을 위한 Q&A 5가지",
+        subtitle: "수업에서 가장 많이 궁금해하시는 질문들을 모았습니다",
+        body: `
+          <ul class="bullet-list">
+            <li class="bullet-item"><span class="bullet-num">Q1</span><div class="bullet-text"><strong>정말 무료인가요?</strong><span>기본 챗봇과 공공 서비스는 무료입니다. 일부 고급 기능은 추후 유료화될 수 있고, 광고 여부는 아직 미정입니다</span></div></li>
+            <li class="bullet-item"><span class="bullet-num">Q2</span><div class="bullet-text"><strong>가입이나 앱 설치가 꼭 필요한가요?</strong><span>1532-1000, 100번, 지니TV, 다음은 로그인 없이 됩니다. 다만 증명서 발급·결제는 본인인증이 필요합니다</span></div></li>
+            <li class="bullet-item"><span class="bullet-num">Q3</span><div class="bullet-text"><strong>다른 통신사도 쓸 수 있나요?</strong><span>1532-1000 전화는 모든 통신사, 톡톡박사는 카카오톡만 있으면 됩니다. 단 문자·지니TV·전화 대행은 조건이 있습니다</span></div></li>
+            <li class="bullet-item"><span class="bullet-num">Q4</span><div class="bullet-text"><strong>개인정보와 대화는 안전한가요?</strong><span>사업자가 책임지고 관리합니다. 서비스 개선에는 동의를 받거나 비식별화한 뒤 활용합니다</span></div></li>
+            <li class="bullet-item teal"><span class="bullet-num">Q5</span><div class="bullet-text"><strong>챗GPT·제미나이와 무엇이 다른가요?</strong><span>해외 AI는 긴 글·코딩에 강하고, 모두의 AI는 전화·카톡·TV·한국 생활에 강합니다. 같은 질문을 양쪽에 해 보고 함께 쓰면 더 좋습니다</span></div></li>
+          </ul>
+        `,
+        footer: "궁금한 점은 먼저 가볍게 한 번 물어보면서 익히는 게 가장 빠릅니다"
+      },
+      {
+        kicker: "22 · 마무리 · 오늘 수업 정리 & 첫걸음",
+        title: "겁내지 말고 오늘 바로 한 번 말 걸어 보세요!",
+        subtitle: "공식 누리집 ai4all.go.kr (국민체험단 12월 15~30일 운영 · 응원하기 참여)",
+        body: `
+          <div class="quote-box">
+            ✅ <strong>오늘 기억할 핵심 3가지:</strong> ① 전화·문자·카톡·TV로 쓰는 내 옆의 무료 <strong>공무원 비서</strong> · ② KTX·증명서·복지·관공서 순서 안내까지 척척 · ③ <strong>확인창 꼭 읽기, 주민번호·비밀번호 금지, 낯선 링크 누르지 않기</strong>
+          </div>
+          <div class="cards-grid">
+            <div class="card warn"><div class="card-badge">첫걸음 1</div><div class="card-title">카카오톡 업데이트</div><div class="card-desc">최신 버전으로 올려 두면 톡톡박사를 바로 찾을 수 있습니다</div></div>
+            <div class="card accent"><div class="card-badge">첫걸음 2</div><div class="card-title">1532-1000 저장</div><div class="card-desc">전화번호에 저장하고 전화·문자로 첫 질문을 해 보세요</div></div>
+            <div class="card teal"><div class="card-badge">첫걸음 3</div><div class="card-title">구체적으로 묻기</div><div class="card-desc">장소·때를 넣어 물으면 정확합니다 (예: “오늘 남양주 날씨 어때?”)</div></div>
+          </div>
+          <div class="cover-meta">
+            <span class="pill">💬 “오늘 남양주 날씨 어때?”</span>
+            <span class="pill">💬 “내가 받을 수 있는 복지 혜택 찾아줘”</span>
+            <span class="pill">💬 “서울에서 대전 가는 KTX 시간 알려줘”</span>
+            <span class="pill">⏳ 출시 초기라 접속이 몰리면 잠시 뒤 다시 시도하세요</span>
+          </div>
+        `,
+        footer: "정주쌤 디지털 클래스 · 모두의 AI 통합본 · 수고하셨습니다!"
+      }
+    ];
+
+    let idx = 0;
+    const slideBox = document.getElementById('slideBox');
+    const progressLabel = document.getElementById('progressLabel');
+    const progressFill = document.getElementById('progressFill');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnTheme = document.getElementById('btnTheme');
+    const btnIndex = document.getElementById('btnIndex');
+    const btnCloseDrawer = document.getElementById('btnCloseDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerList = document.getElementById('drawerList');
+    const stage = document.getElementById('stage');
+
+    function render() {
+      const s = SLIDES[idx];
+      slideBox.innerHTML = `
+        <div class="slide-header">
+          <span class="kicker">${s.kicker}</span>
+          <h1 class="slide-title">${s.title}</h1>
+          <p class="slide-subtitle">${s.subtitle}</p>
+        </div>
+        <div class="slide-body">${s.body}</div>
+        <div class="slide-footer">
+          <span>${s.footer}</span>
+          <span>${idx + 1} / ${SLIDES.length}</span>
+        </div>
+      `;
+      slideBox.scrollTop = 0;
+      progressLabel.textContent = `${idx + 1} / ${SLIDES.length}`;
+      progressFill.style.width = `${((idx + 1) / SLIDES.length) * 100}%`;
+      btnPrev.disabled = idx === 0;
+      btnNext.disabled = idx === SLIDES.length - 1;
+      sessionStorage.setItem('modu_ai_all_slide_idx', String(idx));
+      renderDrawer();
+    }
+
+    function renderDrawer() {
+      drawerList.innerHTML = SLIDES.map((s, i) => `
+        <button class="drawer-item ${i === idx ? 'active' : ''}" data-idx="${i}" type="button">
+          <span>${i + 1}. ${s.title}</span>
+          <span style="font-size:12px; opacity:0.75;">${s.kicker.split('·')[0].trim()}</span>
+        </button>
+      `).join('');
+      drawerList.querySelectorAll('.drawer-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          idx = Number(btn.dataset.idx);
+          drawerBackdrop.classList.remove('open');
+          render();
+        });
+      });
+    }
+
+    function prev() { if (idx > 0) { idx--; render(); } }
+    function next() { if (idx < SLIDES.length - 1) { idx++; render(); } }
+
+    btnPrev.addEventListener('click', prev);
+    btnNext.addEventListener('click', next);
+    btnIndex.addEventListener('click', () => drawerBackdrop.classList.add('open'));
+    btnCloseDrawer.addEventListener('click', () => drawerBackdrop.classList.remove('open'));
+    drawerBackdrop.addEventListener('click', (e) => {
+      if (e.target === drawerBackdrop) drawerBackdrop.classList.remove('open');
+    });
+
+    btnTheme.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      btnTheme.textContent = isDark ? '☀️ 화면' : '🌙 화면';
+      sessionStorage.setItem('modu_ai_all_theme', isDark ? 'dark' : 'light');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        next();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prev();
+      }
+    });
+
+    let touchX = null;
+    stage.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 55) {
+        if (dx < 0) next(); else prev();
+      }
+    }, { passive: true });
+
+    const savedTheme = sessionStorage.getItem('modu_ai_all_theme');
+    if (savedTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+      btnTheme.textContent = '☀️ 화면';
+    }
+    const savedIdx = Number(sessionStorage.getItem('modu_ai_all_slide_idx'));
+    if (!Number.isNaN(savedIdx) && savedIdx >= 0 && savedIdx < SLIDES.length) {
+      idx = savedIdx;
+    }
+
+    render();
+  </script>
+</body>
+</html>
