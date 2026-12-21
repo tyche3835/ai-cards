@@ -327,6 +327,18 @@
     font-size:12.5px; line-height:1.5; color:var(--quiet);
   }
 
+  /* ---------- tab 3 category groups ---------- */
+  .step-badge{
+    flex:none;
+    display:inline-flex; align-items:center; justify-content:center;
+    width:24px; height:24px;
+    border-radius:8px;
+    background:var(--navy); color:var(--gold-light);
+    font-size:12.5px; font-weight:800; line-height:1;
+  }
+  .groups-pickle .group{margin-bottom:22px;}
+  .groups-pickle .group-title{font-size:17px;}
+
   /* ---------- tab 3 compare ---------- */
   .compare{
     background:var(--card);
@@ -612,8 +624,8 @@
         <p class="vs-note">무료 모두의 AI 세 가지는 서로 다른 앱이라 서로 호환되지는 않아요. 하고 싶은 일에 맞는 쪽을 골라 쓰면 돼요.</p>
       </section>
 
-      <h2 class="sec-title pickle-head">피클에 직접 넣어 볼 실전 질문 5가지</h2>
-      <div class="list" id="list-pickle"></div>
+      <h2 class="sec-title pickle-head">피클에 직접 넣어 볼 실전 질문 11가지</h2>
+      <div class="groups-pickle" id="groups-pickle"></div>
 
       <section class="closing" aria-label="마무리 안내">
         <p>피클도 지금은 <strong>국내 무료 한도</strong> 안에서 체험할 수 있지만, 회사 사정이나 사업 방향에 따라 챗GPT처럼 유료화되거나 정책이 달라질 수 있습니다. 반대로 우리의 <strong>'모두의 AI'</strong>는 아직 조금 부족한 점이 있어도, 내 아이가 서툴다고 내치지 않고 키우듯 우리가 많이 써 보고 다듬어 주면 점점 더 똑똑해질 거예요. 당장은 피클과 모두의 AI를 병행해 활용하시면서, 우리 무료 AI도 함께 잘 키워 나가면 좋겠습니다.</p>
@@ -649,6 +661,14 @@
     { id: "kakao", name: "카카오 톡톡박사", dot: "#D9A300", desc: "선물하기 연결 · 한글 문서 · 등본과 공유누리" },
     { id: "skt", name: "SKT 에이닷올", dot: "#1B62B3", desc: "전화 대신 걸기 · 문자 질문 · 채용 준비" },
     { id: "kt", name: "KT 이음큐브", dot: "#C93C36", desc: "매물 비교 · 사진 문제 풀이 · 동네 생활" }
+  ];
+
+  var PICKLE_GROUPS = [
+    { id: "context", num: "1", name: "맥락 이해 비교", count: "1가지", desc: "모두의 AI와 똑같은 질문으로 피클의 맥락 이해를 비교해 보세요." },
+    { id: "image", num: "2", name: "이미지 만들기 예시", count: "3가지", desc: "말로 설명하면 그림으로 그려 주는 예시예요. 대괄호 장면을 바꿔 보세요." },
+    { id: "music", num: "3", name: "음악(노래) 만들기 예시", count: "3가지", desc: "가사와 분위기를 바꿔 20초짜리 노래 음원을 만들어 보세요." },
+    { id: "video", num: "4", name: "짧은 영상 만들기 예시", count: "3가지", desc: "소리까지 담긴 5초짜리 짧은 영상을 만들어 보세요." },
+    { id: "miniapp", num: "5", name: "나만의 미니앱 만들기", count: "1가지", desc: "피클과 대화해 내가 자주 쓰는 미니앱도 만들 수 있어요." }
   ];
 
   var CARDS = [
@@ -733,27 +753,57 @@
     },
 
     {
-      id: "p1", tab: "pickle", num: "01", title: "맥락 이해", tag: "세차장 50m 비교",
+      id: "p1", tab: "pickle", group: "context", num: "01", title: "맥락 이해", tag: "세차장 50m 비교",
       text: "자동차를 세차하고 싶어. 세차장이 집에서 50m 떨어져 있어. 걸어갈까, 차를 몰고 갈까?",
       desc: "모두의 AI와 똑같은 질문을 넣어 맥락을 얼마나 잘 짚는지 비교해 보세요."
     },
     {
-      id: "p2", tab: "pickle", num: "02", title: "그림 그리기", tag: "고화질 이미지 제작",
-      text: "[따뜻한 봄날 공원에서 강아지와 산책하는 모습]을 부드러운 수채화 그림으로 그려 줘.",
-      desc: "톡톡박사·이음큐브가 못 하는 이미지 생성·수정을 바로 해 줍니다."
+      id: "p02", tab: "pickle", group: "image", num: "02", title: "감성 힐링 그림", tag: "수채화 일러스트",
+      text: "[비 오는 날 창가에서 따뜻한 차를 마시며 밖을 바라보는 귀여운 고양이]를 포근한 수채화 일러스트로 그려 줘.",
+      desc: "대괄호 안 장면을 바꾸면 내가 좋아하는 그림을 바로 만들어 줘요."
     },
     {
-      id: "p3", tab: "pickle", num: "03", title: "음악(노래) 만들기", tag: "음원 생성",
+      id: "p03", tab: "pickle", group: "image", num: "03", title: "연말·감사 인사 카드", tag: "글자 없는 카드 그림",
+      text: "[따뜻한 눈 내리는 겨울밤, 금빛 별빛과 작은 트리]가 담긴 연말 감사 인사 카드 이미지를 글자 없이 예쁘게 그려 줘.",
+      desc: "글자 없이 그림만 받아서 카톡·문자 인사에 얹어 보내기 좋아요."
+    },
+    {
+      id: "p04", tab: "pickle", group: "image", num: "04", title: "귀여운 3D 피규어", tag: "3D 클레이 스타일",
+      text: "[노란 스웨터를 입고 환하게 웃는 귀여운 강아지]를 동글동글한 3D 클레이 피규어 스타일로 만들어 줘.",
+      desc: "말로 설명한 장면을 동글동글한 3D 피규어 느낌으로 그려 줘요."
+    },
+    {
+      id: "p05", tab: "pickle", group: "music", num: "05", title: "기분 달래기 위로곡", tag: "어쿠스틱 위로곡",
+      text: "\"오늘 마음이 조금 울적한데, [괜찮아 다 잘될 거야]라는 가사를 넣어서 따뜻하고 잔잔한 어쿠스틱 통기타 노래를 목소리와 반주가 나오는 20초 음원으로 만들어 줘.\"",
+      desc: "마음에 닿는 한 문장을 가사로 바꿔 나만의 위로 노래를 만들어 보세요."
+    },
+    {
+      id: "p06", tab: "pickle", group: "music", num: "06", title: "가족·지인 축하곡", tag: "생일 축하 팝",
       text: "\"[지영아], [내년에도 건강하고 즐겁게 여행 가자]\"라는 가사를 넣어서 경쾌한 팝 스타일의 20초짜리 생일 축하 노래를 목소리와 반주가 나오는 음원으로 만들어 줘.",
-      desc: "모두의 AI 3종은 가사만 써 주지만, 피클은 실제 노래 음원까지 만들어 줍니다."
+      desc: "이름과 축하 문구를 바꿔 가족·지인의 생일이나 기념일 노래로 보내 보세요."
     },
     {
-      id: "p4", tab: "pickle", num: "04", title: "짧은 영상 만들기", tag: "소리 포함 AI 영상",
+      id: "p07", tab: "pickle", group: "music", num: "07", title: "신나는 활력 응원곡", tag: "경쾌한 응원 노래",
+      text: "\"기운이 확 나도록 [오늘 하루도 최고야, 힘내자!]라는 가사가 들어간 신나는 리듬의 경쾌한 응원 노래를 20초짜리 음원으로 만들어 줘.\"",
+      desc: "응원 문구를 바꿔 아침 인사나 모임 시작에 어울리는 응원 노래로 만들어 보세요."
+    },
+    {
+      id: "p08", tab: "pickle", group: "video", num: "08", title: "노을 진 바닷가 힐링 영상", tag: "파도 소리 힐링",
       text: "[노을 지는 바닷가를 천천히 걷는 강아지] 모습을 잔잔한 파도 소리가 들리는 5초짜리 짧은 영상으로 만들어 줘.",
-      desc: "텍스트나 사진 한 장으로 소리까지 담긴 짧은 영상을 바로 제작합니다."
+      desc: "고요한 풍경을 소리와 움직임이 담긴 5초 영상으로 남겨 보세요."
     },
     {
-      id: "p5", tab: "pickle", num: "05", title: "나만의 미니앱(웹페이지) 만들기",
+      id: "p09", tab: "pickle", group: "video", num: "09", title: "겨울밤 따뜻한 난로 영상", tag: "겨울밤 코코아",
+      text: "[눈 내리는 밤 창가 테이블에 김이 모락모락 나는 따뜻한 코코아 한 잔]을 잔잔한 배경음과 함께 5초짜리 짧은 영상으로 만들어 줘.",
+      desc: "잔잔한 배경음과 함께 겨울밤 분위기를 짧은 영상으로 담아 보세요."
+    },
+    {
+      id: "p10", tab: "pickle", group: "video", num: "10", title: "귀여운 응원 댄스 영상", tag: "응원 댄스",
+      text: "[귀여운 아기 펭귄이 신나게 춤추며 엄지 척 하는 모습]을 경쾌한 음악이 나오는 5초짜리 짧은 영상으로 만들어 줘.",
+      desc: "귀여운 장면을 바꿔 경쾌한 음악이 있는 나만의 응원 영상으로 만들어 보세요."
+    },
+    {
+      id: "p11", tab: "pickle", group: "miniapp", num: "11", title: "나만의 미니앱(웹페이지) 만들기", tag: "터치·저장 미니앱",
       text: "[내가 자주 보는 여행 체크리스트]를 스마트폰에서 터치해 체크하고 저장할 수 있는 깔끔한 미니앱으로 만들어 줘.",
       desc: "지금 보고 계신 이 '실습 노트'도 피클과 대화해 만든 미니앱이에요!"
     }
@@ -955,9 +1005,23 @@
     groupsSpecial.appendChild(sec);
   });
 
-  var listPickle = document.getElementById("list-pickle");
-  CARDS.filter(function (c) { return c.tab === "pickle"; }).forEach(function (c) {
-    listPickle.appendChild(buildCard(c));
+  var groupsPickle = document.getElementById("groups-pickle");
+  PICKLE_GROUPS.forEach(function (g) {
+    var psec = el("section", "group");
+    var phead = el("div", "group-head");
+    var badge = el("span", "step-badge", g.num);
+    badge.setAttribute("aria-hidden", "true");
+    phead.appendChild(badge);
+    phead.appendChild(el("h3", "group-title", g.name));
+    phead.appendChild(el("span", "group-count", g.count));
+    psec.appendChild(phead);
+    psec.appendChild(el("p", "group-desc", g.desc));
+    var plist = el("div", "list");
+    CARDS.filter(function (c) { return c.tab === "pickle" && c.group === g.id; }).forEach(function (c) {
+      plist.appendChild(buildCard(c));
+    });
+    psec.appendChild(plist);
+    groupsPickle.appendChild(psec);
   });
 
   /* ---------- toast + announce ---------- */
