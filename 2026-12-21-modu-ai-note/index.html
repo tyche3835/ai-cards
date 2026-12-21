@@ -592,7 +592,7 @@
 
 <nav class="tabbar" aria-label="실습 노트 구역">
   <div class="tabbar-inner" role="tablist" aria-label="질문 구역">
-    <button type="button" class="tab" role="tab" id="tab-common" aria-controls="panel-common" aria-selected="true" data-tab="0">공통 비교 10선</button>
+    <button type="button" class="tab" role="tab" id="tab-common" aria-controls="panel-common" aria-selected="true" data-tab="0">공통 비교 11선</button>
     <button type="button" class="tab" role="tab" id="tab-special" aria-controls="panel-special" aria-selected="false" tabindex="-1" data-tab="1">3사 특화 질문</button>
     <button type="button" class="tab" role="tab" id="tab-pickle" aria-controls="panel-pickle" aria-selected="false" tabindex="-1" data-tab="2">피클과 함께 쓰기</button>
   </div>
@@ -602,7 +602,7 @@
   <div class="wrap">
 
     <section class="panel" id="panel-common" role="tabpanel" aria-labelledby="tab-common" data-panel="0">
-      <p class="lead">어느 AI에게나 똑같이 물어보고 답을 비교해 보세요. 대괄호 부분을 누르면 내 지역·날짜·조건으로 바꿀 수 있어요.</p>
+      <p class="lead">수업을 시작할 때는 맨 위 00번 첫인사로 각 AI가 잘하는 일부터 물어보세요. 01번부터는 어느 AI에게나 똑같이 물어보고 답을 비교해 보세요. 대괄호 부분을 누르면 내 지역·날짜·조건으로 바꿀 수 있어요.</p>
       <div class="list" id="list-common"></div>
     </section>
 
@@ -681,6 +681,11 @@
   ];
 
   var CARDS = [
+    {
+      id: "c0", tab: "common", num: "00", title: "첫인사 · 할 수 있는 일 묻기", tag: "수업 시작",
+      text: "안녕, 반가워! 네가 제일 잘하는 거랑 지금 나한테 바로 해 줄 수 있는 일이 뭐야? 쉽게 3가지만 알려 줘.",
+      desc: "처음 대화를 시작할 때 각 AI가 스스로 소개하는 특화 기능을 먼저 살펴보세요."
+    },
     {
       id: "c1", tab: "common", num: "01", title: "맥락 이해", tag: "세차장 50m",
       text: "자동차를 세차하고 싶어. 세차장이 집에서 50m 떨어져 있어. 걸어갈까, 차를 몰고 갈까?",
