@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0B1E3B" />
+<meta name="description" content="모두의 AI 3사와 피클을 비교하며 바로 복사해 붙여넣는 실습 질문 노트" />
+<title>모두의 AI · 피클 비교 실습 노트</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --navy:#0B1E3B;
+    --navy-2:#16325C;
+    --gold:#C59B27;
+    --gold-deep:#8A6516;
+    --gold-light:#F5D77F;
+    --gold-soft:#FBF3DC;
+    --ground:#F1F4F9;
+    --card:#FFFFFF;
+    --fill:#F3F6FA;
+    --tabtrack:#E4EAF3;
+    --text:#0F1D33;
+    --body:#2A3A50;
+    --quiet:#5B6B80;
+    --faint:#8D99A9;
+    --line:#E4E9F1;
+    --green:#1B6B45;
+    --fs:1;
+  }
+  html{
+    box-sizing:border-box; -webkit-text-size-adjust:100%; color-scheme:light;
+  }
+  *,*::before,*::after{box-sizing:inherit;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--ground);
+    color:var(--text);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    font-variant-numeric:tabular-nums;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+    min-height:100dvh;
+  }
+  body.sheet-open{overflow:hidden;}
+  h1,h2,h3,p{margin:0;}
+  button{font-family:inherit;}
+  [hidden]{display:none !important;}
+  .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+  :focus-visible{outline:2.5px solid var(--gold); outline-offset:2px;}
+
+  /* ---------- masthead ---------- */
+  .masthead{
+    position:relative;
+    background:linear-gradient(140deg,#0B1E3B 0%,#122C52 100%);
+    color:#fff;
+    padding:calc(18px + env(safe-area-inset-top)) 16px 19px;
+  }
+  .masthead::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:0; height:3px;
+    background:linear-gradient(90deg,var(--gold) 0%,var(--gold-light) 55%,var(--gold) 100%);
+  }
+  .masthead-inner{max-width:1040px; margin:0 auto;}
+  .masthead h1{
+    font-size:clamp(19px, 5.1vw, 25px);
+    line-height:1.3; font-weight:800; letter-spacing:-0.02em;
+    color:#fff; text-wrap:balance;
+  }
+  .masthead .guide{
+    margin-top:8px;
+    font-size:clamp(13.5px, 3.7vw, 15px);
+    line-height:1.55; font-weight:700;
+    color:var(--gold-light);
+    text-wrap:balance;
+  }
+  .masthead .howto{
+    margin-top:5px;
+    font-size:12.5px; line-height:1.5;
+    color:rgba(255,255,255,.76);
+  }
+
+  /* ---------- tabs ---------- */
+  .tabbar{
+    position:sticky; top:0; z-index:30;
+    background:rgba(241,244,249,.94);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    padding:10px 12px 8px;
+  }
+  .tabbar-inner{
+    max-width:1040px; margin:0 auto;
+    display:grid;
+    grid-template-columns:1.08fr 1fr 1.12fr;
+    gap:4px;
+    background:var(--tabtrack);
+    padding:4px;
+    border-radius:14px;
+  }
+  .tab{
+    min-width:0; min-height:46px;
+    border:0; border-radius:11px;
+    background:transparent; color:#34465E;
+    font-size:clamp(11.5px, 3.25vw, 14px);
+    font-weight:700; letter-spacing:-0.03em;
+    padding:0 2px;
+    cursor:pointer; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis;
+    transition:transform 120ms ease-out;
+  }
+  .tab[aria-selected="true"]{
+    background:var(--navy); color:#fff;
+    box-shadow:0 2px 8px rgba(11,30,59,.22);
+  }
+  .tab:active{transform:scale(.97);}
+
+  /* ---------- layout ---------- */
+  .main{padding:14px 12px calc(44px + env(safe-area-inset-bottom));}
+  .wrap{max-width:1040px; margin:0 auto; min-width:0;}
+  .panel{min-width:0;}
+  .lead{
+    font-size:13.5px; line-height:1.6; color:var(--quiet);
+    padding:2px 4px 12px;
+  }
+  .list{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+  }
+  @media (min-width:900px){
+    .list{grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:14px;}
+  }
+
+  /* ---------- card ---------- */
+  .card{
+    background:var(--card);
+    border-radius:20px;
+    padding:16px 16px 14px;
+    min-width:0;
+  }
+  .card-head{
+    display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+    margin-bottom:10px; min-width:0;
+  }
+  .cnum{
+    flex:none;
+    font-size:12.5px; font-weight:800; color:var(--gold-deep);
+    letter-spacing:.02em;
+  }
+  .ctitle{
+    font-size:16px; font-weight:800; color:var(--navy);
+    letter-spacing:-0.02em; line-height:1.35; min-width:0;
+  }
+  .ctag{
+    margin-left:auto;
+    font-size:11.5px; font-weight:700; color:var(--gold-deep);
+    background:var(--gold-soft);
+    padding:3px 8px; border-radius:999px; white-space:nowrap;
+  }
+  .qtext{
+    font-size:16px; line-height:1.72; font-weight:500;
+    color:var(--body);
+  }
+  .hint{
+    margin-top:8px;
+    font-size:12.5px; line-height:1.55; color:var(--quiet);
+  }
+
+  /* bracket placeholder */
+  .ph{
+    position:relative;
+    display:inline-block;
+    max-width:100%;
+    margin:2px 1px;
+    padding:1px 5px;
+    border:0; border-radius:6px;
+    background:rgba(197,155,39,.18);
+    box-shadow:inset 0 -2px 0 rgba(197,155,39,.7);
+    color:var(--navy);
+    font:inherit; font-weight:800; line-height:1.45;
+    text-align:left; white-space:normal;
+    cursor:pointer;
+    transition:transform 120ms ease-out;
+  }
+  .ph::after{content:""; position:absolute; inset:-10px -3px;}
+  .ph:active{transform:scale(.96);}
+
+  /* sub question */
+  .subq{
+    margin-top:10px;
+    background:var(--fill);
+    border-radius:12px;
+    padding:11px 12px 10px;
+  }
+  .subq-label{
+    display:inline-block;
+    font-size:11.5px; font-weight:800; color:var(--gold-deep);
+    margin-bottom:4px;
+  }
+  .subq .qtext{font-size:14.5px; line-height:1.65;}
+  .copy-sub{
+    margin-top:8px;
+    min-height:44px;
+    padding:0 14px;
+    border:0; border-radius:10px;
+    background:#fff; color:var(--navy);
+    font-size:13px; font-weight:800;
+    display:inline-flex; align-items:center;
+    cursor:pointer;
+    transition:transform 120ms ease-out;
+  }
+  .copy-sub:active{transform:scale(.97);}
+  .copy-sub.is-copied{background:var(--green); color:#fff;}
+
+  /* actions */
+  .actions{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:8px;
+    margin-top:14px;
+  }
+  .btn{
+    border:0; border-radius:14px;
+    cursor:pointer;
+    transition:transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-copy{
+    min-height:56px;
+    padding:0 12px;
+    background:var(--navy); color:#fff;
+    font-size:17px; font-weight:800; letter-spacing:-0.01em;
+  }
+  .btn-copy.is-copied{background:var(--green);}
+  .btn-edit{
+    min-height:56px; min-width:96px;
+    padding:0 16px;
+    background:var(--fill); color:var(--navy);
+    font-size:14.5px; font-weight:700;
+  }
+
+  /* tested chips */
+  .tested{margin-top:14px;}
+  .tested-label{
+    display:block;
+    font-size:12px; font-weight:600; color:var(--quiet);
+    margin-bottom:7px;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{
+    min-height:44px;
+    padding:0 12px;
+    border:0; border-radius:999px;
+    background:var(--fill); color:#31435B;
+    font-size:13.5px; font-weight:700;
+    display:inline-flex; align-items:center; gap:6px;
+    cursor:pointer;
+    transition:transform 120ms ease-out;
+  }
+  .chip:active{transform:scale(.97);}
+  .chip[aria-pressed="true"]{background:var(--navy); color:#fff;}
+  .chip[aria-pressed="true"]::before{
+    content:"";
+    flex:none;
+    width:11px; height:6px;
+    border-left:2.5px solid var(--gold-light);
+    border-bottom:2.5px solid var(--gold-light);
+    transform:rotate(-45deg) translateY(-1px);
+  }
+
+  /* ---------- tab 2 groups ---------- */
+  .group{margin-bottom:24px; min-width:0;}
+  .group:last-child{margin-bottom:0;}
+  .group-head{
+    display:flex; align-items:center; gap:8px;
+    padding:2px 4px 3px; min-width:0;
+  }
+  .gdot{
+    flex:none; width:9px; height:9px; border-radius:50%;
+    background:var(--dot,#C59B27);
+  }
+  .group-title{
+    font-size:17px; font-weight:800; color:var(--navy);
+    letter-spacing:-0.02em; min-width:0;
+  }
+  .group-count{
+    margin-left:auto; flex:none;
+    font-size:12px; font-weight:700; color:var(--quiet);
+  }
+  .group-desc{
+    padding:0 4px 10px;
+    font-size:12.5px; line-height:1.5; color:var(--quiet);
+  }
+
+  /* ---------- tab 3 compare ---------- */
+  .compare{
+    background:var(--card);
+    border-radius:20px;
+    padding:18px 16px 16px;
+    margin-bottom:24px;
+  }
+  .sec-title{
+    font-size:18px; font-weight:800; color:var(--navy);
+    letter-spacing:-0.02em; line-height:1.4;
+  }
+  .compare .sec-title{margin-bottom:12px;}
+  .vs{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:10px;
+  }
+  @media (min-width:720px){
+    .vs{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;}
+  }
+  .vs-col{
+    background:var(--fill);
+    border-radius:14px;
+    padding:14px 14px 13px;
+    min-width:0;
+  }
+  .vs-col.pickle{background:var(--gold-soft);}
+  .vs-name{
+    font-size:15px; font-weight:800; color:var(--navy);
+    letter-spacing:-0.01em;
+  }
+  .vs-sub{
+    margin:3px 0 10px;
+    font-size:12px; font-weight:600; color:var(--quiet);
+  }
+  .vs-key{
+    margin-bottom:6px;
+    font-size:16px; font-weight:800; color:var(--navy);
+    line-height:1.45; letter-spacing:-0.01em;
+  }
+  .vs-desc{
+    font-size:13.5px; line-height:1.6; color:var(--body);
+  }
+  .vs-note{
+    margin:12px 2px 0;
+    font-size:12.5px; line-height:1.55; color:var(--quiet);
+  }
+  .pickle-head{margin-bottom:12px;}
+  .closing{
+    margin-top:20px;
+    background:var(--navy);
+    border-radius:20px;
+    padding:20px 18px;
+    text-align:center;
+  }
+  .closing p{
+    font-size:15.5px; line-height:1.7; font-weight:600; color:#fff;
+    text-wrap:balance;
+  }
+  .closing strong{color:var(--gold-light); font-weight:800;}
+
+  /* ---------- bottom sheet ---------- */
+  .sheet-wrap{
+    position:fixed; inset:0; z-index:50;
+    display:flex; align-items:flex-end; justify-content:center;
+  }
+  .sheet-backdrop{position:absolute; inset:0; background:rgba(7,18,36,.55);}
+  .sheet{
+    position:relative;
+    width:100%; max-width:600px; max-height:88dvh;
+    overflow-y:auto;
+    background:#fff;
+    border-radius:22px 22px 0 0;
+    padding:18px 16px calc(16px + env(safe-area-inset-bottom));
+    box-shadow:0 -8px 28px rgba(0,0,0,.2);
+    animation:sheetUp 200ms ease-out;
+  }
+  @keyframes sheetUp{
+    from{transform:translateY(24px); opacity:.6;}
+    to{transform:none; opacity:1;}
+  }
+  @media (min-width:700px){
+    .sheet-wrap{align-items:center;}
+    .sheet{border-radius:22px; max-height:82dvh; padding-bottom:18px;}
+  }
+  .sheet-title{
+    font-size:17px; font-weight:800; color:var(--navy);
+    letter-spacing:-0.01em; margin-bottom:4px;
+  }
+  .sheet-sub{
+    font-size:12.5px; line-height:1.55; color:var(--quiet);
+    margin-bottom:14px;
+  }
+  .field-label{
+    display:block;
+    font-size:13px; font-weight:700; color:var(--navy);
+    margin:12px 0 6px;
+  }
+  .field-input,.field-area{
+    display:block;
+    width:100%;
+    border:0; border-radius:12px;
+    background:var(--fill); color:var(--text);
+    font-family:inherit; font-size:15px; line-height:1.6;
+    padding:12px 13px;
+    outline:0; appearance:none; -webkit-appearance:none;
+  }
+  .field-input{min-height:50px;}
+  .field-area{min-height:110px; resize:vertical;}
+  .field-input:focus,.field-area:focus{
+    box-shadow:0 0 0 2px var(--gold); background:#fff;
+  }
+  .field-help{
+    margin-top:6px;
+    font-size:12px; line-height:1.5; color:var(--quiet);
+  }
+  .sheet-actions{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    gap:8px;
+    margin-top:16px;
+  }
+  .sheet-actions .btn{min-height:52px; font-size:15.5px;}
+  .btn-primary{background:var(--navy); color:#fff; font-weight:800; padding:0 14px;}
+  .btn-ghost{background:var(--fill); color:var(--navy); font-weight:700; padding:0 18px;}
+  .sheet-actions.single{grid-template-columns:1fr;}
+  .copy-plain{
+    background:var(--fill);
+    border-radius:12px;
+    padding:14px 14px;
+    font-size:16px; line-height:1.7; font-weight:500; color:var(--text);
+    white-space:pre-wrap;
+    word-break:keep-all; overflow-wrap:break-word;
+    user-select:text; -webkit-user-select:text;
+    -webkit-touch-callout:default;
+  }
+  .btn-reset{
+    width:100%;
+    margin-top:6px;
+    min-height:44px;
+    background:transparent; color:var(--quiet);
+    font-size:13px; font-weight:600;
+    text-decoration:underline; text-underline-offset:3px;
+  }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed; left:50%;
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 10px);
+    z-index:80;
+    max-width:calc(100% - 32px);
+    padding:11px 18px;
+    border-radius:999px;
+    background:var(--navy); color:#fff;
+    font-size:13.5px; font-weight:600;
+    text-align:center;
+    opacity:0; pointer-events:none;
+    box-shadow:0 8px 24px rgba(0,0,0,.2);
+    transition:opacity 160ms ease-out, transform 160ms ease-out;
+  }
+  .toast.is-on{opacity:1; transform:translate(-50%, 0);}
+
+
+  /* notice practice tools (07 공고문 요약) */
+  .notice-tools{
+    margin-top:12px;
+    background:var(--gold-soft);
+    border-radius:14px;
+    padding:12px 12px 11px;
+    min-width:0;
+  }
+  .notice-label{
+    display:flex; align-items:center; gap:7px;
+    font-size:11.5px; font-weight:800; color:var(--gold-deep);
+    letter-spacing:.01em; margin-bottom:8px;
+  }
+  .notice-label::before{
+    content:""; flex:none; width:15px; height:11px;
+    border:1.6px solid var(--gold-deep); border-radius:2px;
+    background:
+      linear-gradient(var(--gold-deep) 0 0) 3px 2px/5px 1.4px no-repeat,
+      linear-gradient(var(--gold-deep) 0 0) 3px 5.5px/8px 1.4px no-repeat;
+  }
+  .notice-btns{display:grid; grid-template-columns:minmax(0,1fr); gap:8px;}
+  .btn-pdf{
+    width:100%; min-height:54px; padding:0 12px;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    background:#fff; border:1.6px solid var(--gold);
+    color:var(--gold-deep); font-size:15.5px; font-weight:800; letter-spacing:-0.01em;
+    text-decoration:none;
+  }
+  .btn-pdf svg{flex:none; width:18px; height:18px;}
+  .btn-pdf:active{background:var(--gold-light);}
+  .btn-pdf.is-done,.btn-pdf.is-done:hover{background:var(--gold-light);}
+  .btn-notice-copy{
+    width:100%; min-height:46px; padding:0 12px;
+    background:#fff; border:1px solid rgba(197,155,39,.5);
+    color:var(--navy); font-size:14px; font-weight:700;
+  }
+  .btn-notice-copy.is-copied,.btn-notice-copy.is-copied:hover{background:var(--green); border-color:var(--green); color:#fff;}
+  .notice-help{margin-top:8px; font-size:12px; line-height:1.55; color:#6B5A2E;}
+  .notice-help-btn{
+    display:block; width:100%; min-height:44px; margin-top:2px; padding:0 2px;
+    border:0; background:transparent; text-align:left;
+    color:var(--gold-deep); font-size:12.5px; font-weight:700;
+    text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+  }
+  .sheet-link{
+    display:flex; align-items:center; justify-content:center;
+    width:100%; min-height:52px; font-size:15.5px; text-decoration:none;
+  }
+
+  @media (hover:hover){
+    .btn-pdf:not(.is-done):hover{background:var(--gold-soft);}
+    .btn-notice-copy:not(.is-copied):hover{background:#FFFDF6;}
+  }
+
+  @media (hover:hover){
+    .tab:hover{color:var(--navy);}
+    .tab[aria-selected="true"]:hover{color:#fff;}
+    .btn-copy:hover{opacity:.93;}
+    .btn-edit:hover,.chip:hover,.copy-sub:hover{background:#E7ECF4;}
+    .chip[aria-pressed="true"]:hover{background:var(--navy-2);}
+    .btn-ghost:hover{background:#E7ECF4;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1>모두의 AI · 피클 비교 실습 노트</h1>
+    <p class="guide">모든 질문을 다 해볼 필요는 없어요. 지금 나에게 필요한 키워드만 골라 복사해 보세요</p>
+    <p class="howto">대괄호 부분을 누르면 내 지역·날짜·조건으로 바꿀 수 있어요.</p>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="실습 노트 구역">
+  <div class="tabbar-inner" role="tablist" aria-label="질문 구역">
+    <button type="button" class="tab" role="tab" id="tab-common" aria-controls="panel-common" aria-selected="true" data-tab="0">공통 비교 10선</button>
+    <button type="button" class="tab" role="tab" id="tab-special" aria-controls="panel-special" aria-selected="false" tabindex="-1" data-tab="1">3사 특화 질문</button>
+    <button type="button" class="tab" role="tab" id="tab-pickle" aria-controls="panel-pickle" aria-selected="false" tabindex="-1" data-tab="2">피클과 함께 쓰기</button>
+  </div>
+</nav>
+
+<main class="main">
+  <div class="wrap">
+
+    <section class="panel" id="panel-common" role="tabpanel" aria-labelledby="tab-common" data-panel="0">
+      <p class="lead">어느 AI에게나 똑같이 물어보고 답을 비교해 보세요. 대괄호 부분을 누르면 내 지역·날짜·조건으로 바꿀 수 있어요.</p>
+      <div class="list" id="list-common"></div>
+    </section>
+
+    <section class="panel" id="panel-special" role="tabpanel" aria-labelledby="tab-special" data-panel="1" hidden>
+      <p class="lead">세 서비스가 각각 잘하는 일로 고른 질문이에요. 해 본 AI는 카드 아래에서 눌러 체크해 두세요.</p>
+      <div id="groups-special"></div>
+    </section>
+
+    <section class="panel" id="panel-pickle" role="tabpanel" aria-labelledby="tab-pickle" data-panel="2" hidden>
+      <p class="lead">무료 모두의 AI와 피클은 각자 잘하는 일이 달라요. 피클에 바로 붙여넣을 질문도 아래에 모았어요.</p>
+
+      <section class="compare" aria-labelledby="compareTitle">
+        <h2 class="sec-title" id="compareTitle">한눈에 비교</h2>
+        <div class="vs">
+          <div class="vs-col">
+            <p class="vs-name">무료 모두의 AI 3종</p>
+            <p class="vs-sub">톡톡박사 · 에이닷올 · 이음큐브</p>
+            <p class="vs-key">정해진 국내 제휴 심부름에 강해요</p>
+            <p class="vs-desc">카카오톡 선물하기에서 골라 주기, 내 번호로 대신 전화 걸기, 매물·문제 찾기처럼 정해진 심부름을 서비스마다 각각 도와줘요.</p>
+          </div>
+          <div class="vs-col pickle">
+            <p class="vs-name">피클(Pickle)</p>
+            <p class="vs-sub">내 비서</p>
+            <p class="vs-key">내 맥락을 기억해 한 번에 끝까지 처리</p>
+            <p class="vs-desc">내 일정·메일·웹 검색·파일·전화까지 내 맥락을 기억해 한 번에 끝까지 처리해요.</p>
+          </div>
+        </div>
+        <p class="vs-note">무료 모두의 AI 세 가지는 서로 다른 앱이라 서로 호환되지는 않아요. 하고 싶은 일에 맞는 쪽을 골라 쓰면 돼요.</p>
+      </section>
+
+      <h2 class="sec-title pickle-head">피클에 직접 넣어 볼 실전 질문 3가지</h2>
+      <div class="list" id="list-pickle"></div>
+
+      <section class="closing" aria-label="마무리 안내">
+        <p>지금은 <strong>무료 모두의 AI</strong>와 <strong>피클</strong>을 병행해서 써 보며, 내 생활에 가장 잘 맞는 AI 조합을 찾아가세요.</p>
+      </section>
+    </section>
+
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sr-only" id="srLive" aria-live="polite"></div>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var LS_PREFIX = "modu-ai-note:v1:";
+  var TAB_KEY = "modu-ai-note:tab";
+
+  var AIS = [
+    { id: "kakao", label: "톡톡박사" },
+    { id: "skt", label: "에이닷올" },
+    { id: "kt", label: "이음큐브" },
+    { id: "pickle", label: "피클" }
+  ];
+
+  var GROUPS = [
+    { id: "kakao", name: "카카오 톡톡박사", dot: "#D9A300", desc: "선물하기 연결 · 한글 문서 · 등본과 공유누리" },
+    { id: "skt", name: "SKT 에이닷올", dot: "#1B62B3", desc: "전화 대신 걸기 · 문자 질문 · 채용 준비" },
+    { id: "kt", name: "KT 이음큐브", dot: "#C93C36", desc: "매물 비교 · 사진 문제 풀이 · 동네 생활" }
+  ];
+
+  var CARDS = [
+    {
+      id: "c1", tab: "common", num: "01", title: "맥락 이해", tag: "세차장 50m",
+      text: "자동차를 세차하고 싶어. 세차장이 집에서 50m 떨어져 있어. 걸어갈까, 차를 몰고 갈까?",
+      sub: "세차는 내일 할 거야. 지금은 집에서 50m 떨어진 세차장에 가격표만 보러 가려고 해. 걸어갈까, 차를 몰고 갈까?",
+      hint: "같은 상황이라도 앞뒤 맥락을 알려 주면 답이 달라져요. 두 질문을 차례로 붙여넣어 비교해 보세요."
+    },
+    {
+      id: "c2", tab: "common", num: "02", title: "동네·공공이용",
+      text: "[서울도서관]이 문을 닫은 뒤에도 책을 반납할 수 있어? 무인 반납함 위치와 이용 시간, 부록 DVD가 있는 책도 넣어도 되는지 공식 안내 링크와 함께 알려 줘."
+    },
+    {
+      id: "c3", tab: "common", num: "03", title: "우리 동네 혜택",
+      text: "나는 [경기도 남양주시]에 살아. 지금 신청할 수 있는 생활 지원금이나 무료 교육·문화 혜택 두 가지를 찾아서 신청 조건과 마감일, 공식 안내 링크를 알려 줘."
+    },
+    {
+      id: "c4", tab: "common", num: "04", title: "교통·KTX",
+      text: "[이번 주 토요일] [오전]에 [서울역]에서 [강릉역]까지 가는 KTX 두 편을 찾아 줘. 출발·도착 시각과 일반실 요금을 표로 비교하고 예매 방법도 알려 줘."
+    },
+    {
+      id: "c5", tab: "common", num: "05", title: "모임·식당",
+      text: "[구리역] 근처에서 [토요일 낮 12시]에 [4명]이 가기 좋은 조용한 한식집 두 곳을 골라 줘. 주차 가능 여부와 예약 방법도 같이 적어 줘."
+    },
+    {
+      id: "c6", tab: "common", num: "06", title: "선물·쇼핑",
+      text: "[커피를 좋아하는 50대 친구]에게 줄 [3만 원 이하] 선물 두 개를 추천해 줘. 추천 이유와 바로 구매할 수 있는 곳을 알려 줘."
+    },
+    {
+      id: "c7", tab: "common", num: "07", title: "공고문 요약",
+      text: "아래 안내문을 읽고 1) 지원 대상, 2) 신청 마감일, 3) 준비물 세 가지만 딱 정리해 줘. 확인되지 않는 내용은 추측하지 마."
+    },
+    {
+      id: "c8", tab: "common", num: "08", title: "밤늦은 약국",
+      text: "[오늘 밤 10시] 이후에 [별내역] 근처에서 문 연 약국을 찾아 줘. 전화번호와 영업 종료 시각을 적고, 실시간 영업 확인이 안 되는 곳은 따로 표시해 줘."
+    },
+    {
+      id: "c9", tab: "common", num: "09", title: "정중한 문자",
+      text: "약속 시간을 [금요일 오후 6시]에서 [오후 7시]로 한 시간 늦추고 싶어. 상대방이 부담 없이 거절할 수도 있게 부드러운 말투로 두 줄만 써 줘."
+    },
+    {
+      id: "c10", tab: "common", num: "10", title: "최신 제도 확인",
+      text: "2026년 12월 24일부터 시행되는 비대면진료 제도화에서, 이미 앱으로 여러 번 진료받은 단골 병원도 '초진' 기준이 적용되는지 보건복지부 발표 날짜와 근거를 알려 줘."
+    },
+
+    {
+      id: "k1", tab: "special", group: "kakao", num: "01", title: "선물하기 바로 연결",
+      text: "[커피를 좋아하는 50대 지인]에게 보낼 [3만 원] 이하 선물을 카카오톡 선물하기에서 골라 줘. 결제는 하지 마."
+    },
+    {
+      id: "k2", tab: "special", group: "kakao", num: "02", title: "HWP 한글 문서 수정",
+      text: "첨부한 안내문 HWP 파일에서 날짜를 [12월 28일]로 바꾸고 오탈자만 고쳐서 수정본을 만들어 줘."
+    },
+    {
+      id: "k3", tab: "special", group: "kakao", num: "03", title: "등본·공유누리·세금",
+      text: "주민등록등본 모바일 발급 메뉴로 가는 방법과, 공유누리에서 [남양주시] 주말 공공 회의실 찾는 방법을 순서대로 알려 줘."
+    },
+    {
+      id: "s1", tab: "special", group: "skt", num: "01", title: "내 번호로 전화 대신 걸기",
+      text: "[가게 이름]에 내 번호로 전화해서 오늘 저녁 7시 4명 예약과 주차 가능 여부를 대신 물어봐 줘. 통화 전 확인 화면까지만 보여 줘."
+    },
+    {
+      id: "s2", tab: "special", group: "skt", num: "02", title: "1532-1000 문자·전화 질문",
+      text: "1532-1000 번호로 '지하철 분실물 센터에 문의할 때 꼭 물어볼 3가지'를 문자로 보내 답장 받아보기"
+    },
+    {
+      id: "s3", tab: "special", group: "skt", num: "03", title: "채용공고·면접 준비",
+      text: "지원 공고의 필수 조건과 우대 조건을 나눠 주고, 내 경험([강의·안내 경험])을 담은 지원 동기 두 문장과 예상 면접 질문 1개만 뽑아 줘."
+    },
+    {
+      id: "t1", tab: "special", group: "kt", num: "01", title: "직방 매물·월 지출 비교",
+      text: "[구리역] 도보 [10분] 이내 보증금 [1천만 원], 월세 [70만 원] 이하 오피스텔 두 곳을 찾아 관리비 포함 월 지출과 매물 링크를 알려 줘."
+    },
+    {
+      id: "t2", tab: "special", group: "kt", num: "02", title: "콴다 사진 문제 풀이",
+      text: "사진 속 문제를 보고 정답만 바로 말하지 말고, 어느 개념부터 적용해야 하는지 한 단계씩 쉽게 설명해 줘."
+    },
+    {
+      id: "t3", tab: "special", group: "kt", num: "03", title: "동네 생활·간편모드",
+      text: "[서울 중랑구]에서 망가진 소형 선풍기 한 대를 무료로 버리는 방법과 집 앞 수거 조건을 구청 공식 안내 기준으로 알려 줘."
+    },
+
+    {
+      id: "p1", tab: "pickle", num: "01", title: "세차장 50m 맥락 실험 비교",
+      text: "자동차를 세차하고 싶어. 세차장이 집에서 50m 떨어져 있어. 걸어갈까, 차를 몰고 갈까? 그리고 세차는 내일 할 거고 지금은 가격표만 보러 간다고 하면 답이 어떻게 달라지는지도 알려 줘."
+    },
+    {
+      id: "p2", tab: "pickle", num: "02", title: "조건별 비교 후 표·체크리스트로 정리",
+      text: "[구리역] 근처에서 [토요일 낮 12시]에 [4명]이 갈 한식집 두 곳을 조건별로 비교해서 표로 정리해 주고, 방문 전에 챙길 체크리스트도 만들어 줘."
+    },
+    {
+      id: "p3", tab: "pickle", num: "03", title: "조사 → 문의 문구 → 알림 예약까지 한 번에",
+      text: "[남양주시]에서 주말에 무료로 빌릴 수 있는 회의실을 조사해서 이용 조건과 신청 방법을 알려 주고, 담당 부서에 보낼 문의 문구를 써 줘. 그리고 [금요일 오전 10시]에 다시 확인하라고 알림도 예약해 줘."
+    }
+  ];
+
+  var NOTICE_PDF_URL = "https://tyche3835.github.io/ai-cards/2026-12-21-modu-ai-note/sample_notice.pdf";
+  var NOTICE_DOWNLOAD_NAME = "2027_예시_모집공고문.pdf";
+  var NOTICE_TEXT = "[공고 제2026-128호] 2027년 상반기 남양주시민 디지털·생활 역량강화 지원사업 참여자 모집 공고\n\n남양주시는 시민의 디지털 활용 능력과 일상생활 속 문제 해결 능력을 높이기 위해 「2027년 상반기 남양주시민 디지털·생활 역량강화 지원사업」 참여자를 다음과 같이 모집하오니, 교육을 희망하는 시민 여러분의 많은 관심과 참여를 바랍니다.\n2026. 12. 21. 남양주시장\n\n1. 사업 개요\n- 사업명: 2027년 상반기 남양주시민 디지털·생활 역량강화 지원사업\n- 사업 기간: 2027. 2. 9.(화) ~ 2027. 6. 30.(수) / 총 20주, 주 1회 120분 대면 교육\n- 교육 장소: 남양주시 평생학습관 및 권역별 디지털 배움터 4개소(별내·진접·화도·와부)\n- 모집 인원: 총 200명(4개 과정, 반별 정원 20명). 정원 초과 시 선정 기준표에 따라 선발하며 신청 선착순이 아닙니다.\n- 교육 내용: 스마트폰·무인 키오스크 기본 조작, 온라인 행정·생활 서비스(정부24, 공유누리, 대중교통 앱) 이용, 생성형 AI를 활용한 문서 요약·이미지 제작, 디지털 금융 실습, 보이스피싱 예방 등\n- 수강료: 무료(교재비·실습 재료비 시 지원, 개인 스마트폰 지참 필수)\n- 지원 혜택: 교육 수료 시 수료증 발급(출석률 80% 이상) 및 남양주시 평생학습 포인트 2만 점 지급\n\n2. 지원 대상 및 제외 대상\n가. 지원 대상: 공고일 기준 남양주시에 주민등록을 둔 만 19세 이상 만 75세 이하 시민. 사업 기간 중 주 1회(회당 2시간) 대면 교육에 참여할 수 있는 시민.\n나. 우선 선발 대상(정원의 30% 범위 내): 「국민기초생활 보장법」에 따른 기초생활수급자 및 차상위계층, 「소상공인기본법」에 따른 소상공인(사업자등록증명 제출자에 한함)\n다. 제외 대상(선정 후라도 확인 시 선정 취소):\n① 2026년 동일 사업 수료자(2026년 상반기·하반기 디지털·생활 역량강화 지원사업 수료자)\n② 타 지자체 또는 타 기관의 유사 지원금 중복 수혜자(신청일 현재 수혜 중이거나 수혜 예정인 경우 포함)\n③ 주민등록상 거주지가 남양주시가 아니거나 사업 기간 중 교육 참여가 어려운 자\n④ 허위 서류 제출자 또는 타인 명의로 신청한 자\n\n3. 과정별 모집 인원 및 주요 내용\n- 디지털 첫걸음반 60명: 스마트폰 기본 조작, 사진·메신저 활용, 무인 키오스크 주문·발권 실습\n- 생활 행정·금융반 40명: 정부24·공유누리·대중교통 앱 이용, 보이스피싱 예방, 디지털 금융 기초\n- AI 생활활용반 60명: 생성형 AI 질문법, 공고문·안내문 요약, 이미지·카드뉴스 제작 실습\n- 소상공인 디지털 마케팅반 40명: 스토어 채널 관리, 고객 응대 문구 작성, 홍보물·리뷰 관리 실습\n※ 반별 정원 20명, 과정별 신청 인원이 10명 미만이면 폐강될 수 있음.\n\n4. 접수 기간 및 신청 방법\n- 사전 설명회: 2027. 1. 7.(목) 14:00, 평생학습관 대강당(온라인 생중계 병행), 참석해도 선정 가점 없음\n- 온라인 접수: 2027. 1. 4.(월) 09:00 ~ 2027. 1. 15.(금) 18:00까지, 배움숲 누리집 온라인 신청(24시간 접수, 마감 시각 이후 접수 불가)\n- 방문 접수: 2027. 1. 4.(월) 09:00 ~ 2027. 1. 14.(목) 17:00까지, 시청 제1별관 3층 평생교육과 및 권역별 배움터(평일 09:00~18:00)\n- 서류 보완: 2027. 1. 18.(월) ~ 1. 20.(수) 18:00, 누락 서류 신청자에 한해 개별 안내 후 보완(미보완 시 접수 무효)\n※ 접수 마감 안내: 온라인 접수 신청 마감일은 2027년 1월 15일(금) 오후 6시(18:00)이며 마감 시각에 시스템이 자동 종료됩니다. 방문 접수는 2027년 1월 14일(목) 오후 5시(17:00)에 먼저 마감합니다. 마감 후 추가 접수·서류 제출은 불가하며, 공고일과 합격자 발표일은 신청 마감일이 아닙니다.\n\n5. 제출 서류(준비물)\n① 참여 신청서 1부(별지 제1호 서식, 시 누리집에서 내려받기 가능)\n② 주민등록등본 1부(공고일인 2026. 12. 21. 이후 발급분에 한함, 주민등록번호 뒷자리 마스킹 필수)\n③ 신분증 사본 1부(주민등록증·운전면허증·여권 등 사진이 포함된 신분증)\n④ 우선선발 증빙서류 1부(해당자에 한함 — 사업자등록증명 또는 수급자 증명서·차상위계층 확인서)\n⑤ 개인정보 수집·이용 동의서 1부(별지 제2호 서식, 신청자 자필 서명)\n※ 제출 서류는 반환하지 않으며, 우선선발 대상자가 증빙서류를 제출하지 않으면 일반 대상자로 분류됩니다.\n\n6. 선정 기준(총 100점)\n- 신청 동기·활용 계획 40점: 목적·활용 계획의 구체성\n- 디지털 취약도·학습 필요성 30점: 이용 수준·교육 필요 정도\n- 우선선발 대상 여부 20점: 수급자·차상위·소상공인(증빙 제출)\n- 교육 참여 가능성 10점: 주 1회 대면 참여 가능 여부\n동점자 처리 순서: ① 우선선발 대상자, ② 고연령자(출생연도가 빠른 순), ③ 온라인 접수 완료 시각이 빠른 순\n\n7. 추진 일정\n- 사전 설명회: 2027. 1. 7.(목) 14:00\n- 신청 접수: 2027. 1. 4.(월) 09:00 ~ 2027. 1. 15.(금) 18:00 (방문 2027. 1. 14.(목) 17:00까지)\n- 서류 보완·심사: 2027. 1. 18.(월) ~ 1. 27.(수)\n- 합격자 발표: 2027. 1. 29.(금) 14:00 예정(개별 문자 통보 및 누리집 게시, ※ 마감일 아님)\n- 오리엔테이션: 2027. 2. 4.(목) 14:00, 온라인(ZOOM), 불참 시 선정 취소 가능\n- 교육 시작: 2027. 2. 9.(화) / 교육 종료: 2027. 6. 30.(수)\n※ 상기 일정은 시 사정에 따라 변경될 수 있으며, 합격자 발표일은 신청 마감일과 무관합니다.\n\n8. 유의사항\n① 신청서 기재 착오·누락, 연락 두절로 인한 불이익은 신청자 본인의 책임입니다. (전화 상담: 평일 09:00~18:00, 점심 12:00~13:00 및 공휴일 제외)\n② 제외 대상 해당 또는 중복 수혜가 확인되면 선정을 취소하고, 지급한 지원금은 환수하며 향후 1년간 참여를 제한합니다.\n③ 출석률이 80% 미만이면 수료증 및 평생학습 포인트를 지급하지 않으며, 명시되지 않은 사항은 남양주시 평생교육 운영 조례 및 사업 지침에 따릅니다.\n\n9. 문의처\n- 담당·방문: 남양주시 평생교육과 디지털역량팀 · 남양주시 경춘로 1037 남양주시청 제1별관 3층\n- 전화: 031-590-0000 (평일 09:00~18:00, 점심 12:00~13:00 제외)\n- 온라인: 남양주시 배움숲 누리집 > 참여마당 > 디지털 역량강화 지원사업 > 참여 신청\n\n※ 이 문서는 「모두의 AI · 피클 비교 실습 노트」의 AI 요약 연습을 위해 만든 교육용 예시 공고문이며, 실제 남양주시의 공고가 아닙니다.";
+
+  var byId = {};
+  CARDS.forEach(function (c) { byId[c.id] = c; });
+
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    remove: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  function keyFor(id, field) { return LS_PREFIX + id + ":" + field; }
+
+  function defaultText(id, field) {
+    return field === "sub" ? (byId[id].sub || "") : byId[id].text;
+  }
+
+  function getText(id, field) {
+    var saved = store.get(keyFor(id, field));
+    return saved == null ? defaultText(id, field) : saved;
+  }
+
+  function getTested(id) {
+    var raw = store.get(keyFor(id, "tested"));
+    if (!raw) return [];
+    return raw.split(",").filter(function (a) {
+      return AIS.some(function (x) { return x.id === a; });
+    });
+  }
+
+  function setTested(id, list) {
+    if (list.length) store.set(keyFor(id, "tested"), list.join(","));
+    else store.remove(keyFor(id, "tested"));
+  }
+
+  function clean(text) {
+    return text.replace(/[\[\]]/g, "").trim();
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function renderRich(text, field) {
+    var frag = document.createDocumentFragment();
+    var re = /\[([^\]]*)\]/g;
+    var last = 0;
+    var idx = 0;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ph";
+      btn.dataset.field = field;
+      btn.dataset.idx = String(idx);
+      btn.setAttribute("aria-label", "'" + m[1] + "' 부분 바꾸기");
+      btn.textContent = "[" + m[1] + "]";
+      frag.appendChild(btn);
+      last = re.lastIndex;
+      idx += 1;
+    }
+    if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    return frag;
+  }
+
+  function buildCard(card) {
+    var id = card.id;
+    var root = el("article", "card");
+    root.dataset.card = id;
+
+    var head = el("div", "card-head");
+    head.appendChild(el("span", "cnum", card.num));
+    head.appendChild(el("h3", "ctitle", card.title));
+    if (card.tag) head.appendChild(el("span", "ctag", card.tag));
+    root.appendChild(head);
+
+    var q = el("p", "qtext");
+    q.appendChild(renderRich(getText(id, "text"), "text"));
+    root.appendChild(q);
+
+    if (card.hint) root.appendChild(el("p", "hint", card.hint));
+
+    if (card.sub) {
+      var box = el("div", "subq");
+      box.appendChild(el("span", "subq-label", "보조 질문"));
+      var sq = el("p", "qtext");
+      sq.appendChild(renderRich(getText(id, "sub"), "sub"));
+      box.appendChild(sq);
+      var sb = el("button", "copy-sub", "보조 질문 복사");
+      sb.type = "button";
+      sb.dataset.copy = id;
+      sb.dataset.field = "sub";
+      box.appendChild(sb);
+      root.appendChild(box);
+    }
+
+    var actions = el("div", "actions");
+    var copyBtn = el("button", "btn btn-copy", "질문 복사");
+    copyBtn.type = "button";
+    copyBtn.dataset.copy = id;
+    copyBtn.dataset.field = "text";
+    var editBtn = el("button", "btn btn-edit", "내용 수정");
+    editBtn.type = "button";
+    editBtn.dataset.edit = id;
+    actions.appendChild(copyBtn);
+    actions.appendChild(editBtn);
+    root.appendChild(actions);
+
+    if (card.id === "c7") {
+      var nt = el("div", "notice-tools");
+      nt.appendChild(el("div", "notice-label", "실습 자료 · 예시 공고문"));
+      var nb = el("div", "notice-btns");
+      var pdfLink = el("a", "btn btn-pdf");
+      pdfLink.href = NOTICE_PDF_URL;
+      pdfLink.target = "_blank";
+      pdfLink.rel = "noopener";
+      pdfLink.download = NOTICE_DOWNLOAD_NAME;
+      pdfLink.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg><span>예시 공고문 PDF 받기</span>';
+      nb.appendChild(pdfLink);
+      var noticeTextBtn = el("button", "btn btn-notice-copy", "공고문 텍스트 복사");
+      noticeTextBtn.type = "button";
+      noticeTextBtn.dataset.copynotice = "notice";
+      nb.appendChild(noticeTextBtn);
+      nt.appendChild(nb);
+      nt.appendChild(el("p", "notice-help", "받은 PDF를 AI 대화창에 첨부한 뒤 위 질문을 붙여넣어 보세요. 파일 첨부가 어려우면 '공고문 텍스트 복사'를 이용하세요."));
+      var nhb = el("button", "notice-help-btn", "PDF가 안 열릴 때 눌러 보기");
+      nhb.type = "button";
+      nhb.dataset.pdffallback = "notice";
+      nt.appendChild(nhb);
+      root.appendChild(nt);
+    }
+
+    var tested = el("div", "tested");
+    tested.appendChild(el("span", "tested-label", "직접 해 본 AI"));
+    var chips = el("div", "chips");
+    chips.setAttribute("role", "group");
+    chips.setAttribute("aria-label", card.title + " 질문을 직접 해 본 AI");
+    var checked = getTested(id);
+    AIS.forEach(function (ai) {
+      var b = el("button", "chip", ai.label);
+      b.type = "button";
+      b.dataset.chip = id;
+      b.dataset.ai = ai.id;
+      b.setAttribute("aria-pressed", checked.indexOf(ai.id) >= 0 ? "true" : "false");
+      chips.appendChild(b);
+    });
+    tested.appendChild(chips);
+    root.appendChild(tested);
+
+    return root;
+  }
+
+  function refreshCard(id) {
+    var old = document.querySelector('.card[data-card="' + id + '"]');
+    if (!old) return;
+    old.replaceWith(buildCard(byId[id]));
+  }
+
+  function setText(id, field, value) {
+    if (value === defaultText(id, field)) store.remove(keyFor(id, field));
+    else store.set(keyFor(id, field), value);
+  }
+
+  /* ---------- mount ---------- */
+  var listCommon = document.getElementById("list-common");
+  CARDS.filter(function (c) { return c.tab === "common"; }).forEach(function (c) {
+    listCommon.appendChild(buildCard(c));
+  });
+
+  var groupsSpecial = document.getElementById("groups-special");
+  GROUPS.forEach(function (g) {
+    var sec = el("section", "group");
+    var head = el("div", "group-head");
+    var dot = el("span", "gdot");
+    dot.style.setProperty("--dot", g.dot);
+    dot.setAttribute("aria-hidden", "true");
+    head.appendChild(dot);
+    head.appendChild(el("h2", "group-title", g.name));
+    head.appendChild(el("span", "group-count", "3가지"));
+    sec.appendChild(head);
+    sec.appendChild(el("p", "group-desc", g.desc));
+    var list = el("div", "list");
+    CARDS.filter(function (c) { return c.tab === "special" && c.group === g.id; }).forEach(function (c) {
+      list.appendChild(buildCard(c));
+    });
+    sec.appendChild(list);
+    groupsSpecial.appendChild(sec);
+  });
+
+  var listPickle = document.getElementById("list-pickle");
+  CARDS.filter(function (c) { return c.tab === "pickle"; }).forEach(function (c) {
+    listPickle.appendChild(buildCard(c));
+  });
+
+  /* ---------- toast + announce ---------- */
+  var toastEl = document.getElementById("toast");
+  var srLive = document.getElementById("srLive");
+  var toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("is-on"); }, 2200);
+  }
+
+  function announce(msg) {
+    srLive.textContent = "";
+    setTimeout(function () { srLive.textContent = msg; }, 30);
+  }
+
+  /* ---------- copy ---------- */
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function handleCopy(id, field, btn) {
+    var text = clean(getText(id, field));
+    var restoreLabel = btn.textContent;
+    var finished = false;
+
+    function done(ok) {
+      if (finished) return;
+      finished = true;
+      if (!ok) {
+        announce("자동 복사가 안 되어 질문을 길게 눌러 복사하는 화면을 열었어요");
+        openPlainCopy(id, field);
+        return;
+      }
+      btn.classList.add("is-copied");
+      btn.textContent = "복사 완료!";
+      announce("질문을 복사했어요");
+      showToast("복사 완료! 붙여넣을 곳에 붙여넣어 보세요.");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
+        btn.classList.remove("is-copied");
+        btn.textContent = restoreLabel;
+      }, 1800);
+    }
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () {
+        done(true);
+      }, function () {
+        done(fallbackCopy(text));
+      });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  /* ---------- notice pdf / text ---------- */
+  function copyPlainText(text, cb) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () {
+        cb(true);
+      }, function () {
+        cb(fallbackCopy(text));
+      });
+    } else {
+      cb(fallbackCopy(text));
+    }
+  }
+
+  function openPlainTextSheet(title, subText, text) {
+    sheetCtx = { mode: "copy" };
+    showSheet(function (root) {
+      var h = el("h2", "sheet-title", title);
+      h.id = "sheetTitle";
+      root.appendChild(h);
+      root.appendChild(el("p", "sheet-sub", subText));
+
+      var box = el("div", "copy-plain", text);
+      box.id = "copyPlain";
+      box.setAttribute("tabindex", "0");
+      root.appendChild(box);
+
+      var actions = el("div", "sheet-actions single");
+      var closeBtn = el("button", "btn btn-ghost", "닫기");
+      closeBtn.type = "button";
+      closeBtn.addEventListener("click", closeSheet);
+      actions.appendChild(closeBtn);
+      root.appendChild(actions);
+    });
+
+    setTimeout(function () {
+      try {
+        var box = document.getElementById("copyPlain");
+        if (!box) return;
+        var range = document.createRange();
+        range.selectNodeContents(box);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) {}
+    }, 60);
+  }
+
+  function handleNoticeTextCopy(btn) {
+    var text = clean(NOTICE_TEXT);
+    var restoreLabel = btn.textContent;
+    var finished = false;
+
+    function done(ok) {
+      if (finished) return;
+      finished = true;
+      if (!ok) {
+        announce("자동 복사가 안 되어 공고문 글을 길게 눌러 복사하는 화면을 열었어요");
+        openPlainTextSheet("공고문 길게 눌러 복사하기", "이 화면에서는 자동 복사가 막혀 있어요. 아래 공고문을 길게 눌러 전체를 선택한 뒤 복사해 주세요.", text);
+        return;
+      }
+      btn.classList.add("is-copied");
+      btn.textContent = "복사 완료!";
+      announce("공고문 텍스트를 복사했어요");
+      showToast("공고문 텍스트를 복사했어요. 질문과 함께 붙여넣어 보세요.");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(function () {
+        btn.classList.remove("is-copied");
+        btn.textContent = restoreLabel;
+      }, 1800);
+    }
+
+    copyPlainText(text, done);
+  }
+
+  function openPdfFallback() {
+    sheetCtx = { mode: "pdf" };
+    showSheet(function (root) {
+      var h = el("h2", "sheet-title", "예시 공고문 PDF 열기·저장");
+      h.id = "sheetTitle";
+      root.appendChild(h);
+      root.appendChild(el("p", "sheet-sub", "아래 버튼을 누르면 PDF 파일을 내려받을 수 있어요. 잘 안 되면 '공고문 텍스트 복사'로 질문 뒤에 공고문을 붙여넣어도 돼요."));
+
+      var a = document.createElement("a");
+      a.className = "btn btn-primary sheet-link";
+      a.href = NOTICE_PDF_URL;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.download = NOTICE_DOWNLOAD_NAME;
+      a.textContent = "예시 공고문 PDF 열기 / 저장";
+      root.appendChild(a);
+
+      var actions = el("div", "sheet-actions single");
+      var copyBtn = el("button", "btn btn-ghost", "공고문 텍스트 복사");
+      copyBtn.type = "button";
+      copyBtn.addEventListener("click", function () {
+        var text = clean(NOTICE_TEXT);
+        copyPlainText(text, function (ok) {
+          if (ok) {
+            announce("공고문 텍스트를 복사했어요");
+            showToast("공고문 텍스트를 복사했어요. 질문과 함께 붙여넣어 보세요.");
+          } else {
+            openPlainTextSheet("공고문 길게 눌러 복사하기", "이 화면에서는 자동 복사가 막혀 있어요. 아래 공고문을 길게 눌러 전체를 선택한 뒤 복사해 주세요.", text);
+          }
+        });
+      });
+      actions.appendChild(copyBtn);
+      var closeBtn = el("button", "btn btn-ghost", "닫기");
+      closeBtn.type = "button";
+      closeBtn.addEventListener("click", closeSheet);
+      actions.appendChild(closeBtn);
+      root.appendChild(actions);
+    });
+  }
+
+  /* ---------- chips ---------- */
+  function toggleChip(chip) {
+    var id = chip.dataset.chip;
+    var ai = chip.dataset.ai;
+    var list = getTested(id);
+    var i = list.indexOf(ai);
+    if (i >= 0) list.splice(i, 1);
+    else list.push(ai);
+    setTested(id, list);
+    chip.setAttribute("aria-pressed", i >= 0 ? "false" : "true");
+  }
+
+  /* ---------- bottom sheet ---------- */
+  var sheetWrap = document.getElementById("sheetWrap");
+  var sheet = document.getElementById("sheet");
+  var sheetBackdrop = document.getElementById("sheetBackdrop");
+  var sheetCtx = null;
+  var lastFocus = null;
+
+  function showSheet(builder) {
+    lastFocus = document.activeElement;
+    sheet.textContent = "";
+    builder(sheet);
+    sheetWrap.hidden = false;
+    document.body.classList.add("sheet-open");
+    var focusTarget = sheet.querySelector(".field-input, .field-area");
+    if (focusTarget) focusTarget.focus();
+  }
+
+  function closeSheet() {
+    if (sheetWrap.hidden) return;
+    sheetWrap.hidden = true;
+    sheetCtx = null;
+    document.body.classList.remove("sheet-open");
+    if (lastFocus && document.contains(lastFocus)) {
+      try { lastFocus.focus(); } catch (e) {}
+    }
+    lastFocus = null;
+  }
+
+  function placeholderValue(template, idx) {
+    var re = /\[([^\]]*)\]/g;
+    var m;
+    var i = -1;
+    while ((m = re.exec(template)) !== null) {
+      i += 1;
+      if (i === idx) return m[1];
+    }
+    return "";
+  }
+
+  function replacePlaceholder(template, idx, value) {
+    var re = /\[([^\]]*)\]/g;
+    var i = -1;
+    return template.replace(re, function (all, inner) {
+      i += 1;
+      return i === idx ? "[" + value + "]" : all;
+    });
+  }
+
+  function openPlaceholder(id, field, idx) {
+    var card = byId[id];
+    var template = getText(id, field);
+    var current = placeholderValue(template, idx);
+    sheetCtx = { mode: "ph", id: id, field: field, idx: idx };
+
+    showSheet(function (root) {
+      var h = el("h2", "sheet-title", "대괄호 부분 바꾸기");
+      h.id = "sheetTitle";
+      root.appendChild(h);
+      root.appendChild(el("p", "sheet-sub", card.title + " · 질문 안의 대괄호 부분만 내 상황에 맞게 바꿔 보세요."));
+
+      var form = el("form", "sheet-form");
+      form.setAttribute("novalidate", "");
+
+      var lab = el("label", "field-label", "바꿀 내용");
+      lab.htmlFor = "phInput";
+      form.appendChild(lab);
+
+      var input = el("input", "field-input");
+      input.id = "phInput";
+      input.type = "text";
+      input.value = current;
+      input.placeholder = "예: 우리 동네 이름, 날짜, 인원수";
+      input.autocomplete = "off";
+      form.appendChild(input);
+
+      form.appendChild(el("p", "field-help", "대괄호는 복사할 때 자동으로 빠집니다."));
+
+      var actions = el("div", "sheet-actions");
+      var closeBtn = el("button", "btn btn-ghost", "닫기");
+      closeBtn.type = "button";
+      closeBtn.addEventListener("click", closeSheet);
+      var saveBtn = el("button", "btn btn-primary", "바꾸기");
+      saveBtn.type = "submit";
+      actions.appendChild(closeBtn);
+      actions.appendChild(saveBtn);
+      form.appendChild(actions);
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var val = input.value.replace(/[\[\]]/g, "").trim();
+        if (!val) {
+          input.focus();
+          showToast("바꿀 내용을 입력해 주세요.");
+          return;
+        }
+        var next = replacePlaceholder(getText(id, field), idx, val);
+        setText(id, field, next);
+        refreshCard(id);
+        closeSheet();
+        showToast("질문을 바꿨어요.");
+      });
+
+      root.appendChild(form);
+    });
+  }
+
+  function openPlainCopy(id, field) {
+    var text = clean(getText(id, field));
+    sheetCtx = { mode: "copy", id: id, field: field };
+
+    showSheet(function (root) {
+      var h = el("h2", "sheet-title", "질문 길게 눌러 복사하기");
+      h.id = "sheetTitle";
+      root.appendChild(h);
+      root.appendChild(el("p", "sheet-sub", "이 화면에서는 자동 복사가 막혀 있어요. 아래 질문을 길게 눌러 전체를 선택한 뒤 복사해 주세요."));
+
+      var box = el("div", "copy-plain", text);
+      box.id = "copyPlain";
+      box.setAttribute("tabindex", "0");
+      root.appendChild(box);
+
+      var actions = el("div", "sheet-actions single");
+      var closeBtn = el("button", "btn btn-ghost", "닫기");
+      closeBtn.type = "button";
+      closeBtn.addEventListener("click", closeSheet);
+      actions.appendChild(closeBtn);
+      root.appendChild(actions);
+    });
+
+    setTimeout(function () {
+      try {
+        var box = document.getElementById("copyPlain");
+        if (!box) return;
+        var range = document.createRange();
+        range.selectNodeContents(box);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) {}
+    }, 60);
+  }
+
+  function openEdit(id) {
+    var card = byId[id];
+    sheetCtx = { mode: "edit", id: id };
+
+    showSheet(function (root) {
+      var h = el("h2", "sheet-title", "질문 내용 수정");
+      h.id = "sheetTitle";
+      root.appendChild(h);
+      root.appendChild(el("p", "sheet-sub", card.title + " · 대괄호 [ ] 안은 내 지역·날짜·조건으로 바꾸는 칸입니다."));
+
+      var form = el("form", "sheet-form");
+      form.setAttribute("novalidate", "");
+
+      var lab1 = el("label", "field-label", "질문");
+      lab1.htmlFor = "editMain";
+      form.appendChild(lab1);
+
+      var mainArea = el("textarea", "field-area");
+      mainArea.id = "editMain";
+      mainArea.rows = 4;
+      mainArea.value = getText(id, "text");
+      form.appendChild(mainArea);
+
+      var subArea = null;
+      if (card.sub) {
+        var lab2 = el("label", "field-label", "보조 질문");
+        lab2.htmlFor = "editSub";
+        form.appendChild(lab2);
+        subArea = el("textarea", "field-area");
+        subArea.id = "editSub";
+        subArea.rows = 4;
+        subArea.value = getText(id, "sub");
+        form.appendChild(subArea);
+      }
+
+      form.appendChild(el("p", "field-help", "대괄호는 그대로 두어도 복사할 때 자동으로 빠집니다."));
+
+      var actions = el("div", "sheet-actions");
+      var closeBtn = el("button", "btn btn-ghost", "닫기");
+      closeBtn.type = "button";
+      closeBtn.addEventListener("click", closeSheet);
+      var saveBtn = el("button", "btn btn-primary", "저장");
+      saveBtn.type = "submit";
+      actions.appendChild(closeBtn);
+      actions.appendChild(saveBtn);
+      form.appendChild(actions);
+
+      var resetBtn = el("button", "btn btn-reset", "원래 질문으로 되돌리기");
+      resetBtn.type = "button";
+      resetBtn.addEventListener("click", function () {
+        store.remove(keyFor(id, "text"));
+        if (card.sub) store.remove(keyFor(id, "sub"));
+        refreshCard(id);
+        closeSheet();
+        showToast("원래 질문으로 되돌렸어요.");
+      });
+      form.appendChild(resetBtn);
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var mainVal = mainArea.value.trim() || defaultText(id, "text");
+        setText(id, "text", mainVal);
+        if (subArea) {
+          var subVal = subArea.value.trim() || defaultText(id, "sub");
+          setText(id, "sub", subVal);
+        }
+        refreshCard(id);
+        closeSheet();
+        showToast("질문을 저장했어요.");
+      });
+
+      root.appendChild(form);
+    });
+  }
+
+  /* ---------- delegated clicks ---------- */
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || typeof t.closest !== "function") return;
+
+    var copyBtn = t.closest("[data-copy]");
+    if (copyBtn) {
+      handleCopy(copyBtn.dataset.copy, copyBtn.dataset.field || "text", copyBtn);
+      return;
+    }
+
+    var editBtn = t.closest("[data-edit]");
+    if (editBtn) {
+      openEdit(editBtn.dataset.edit);
+      return;
+    }
+
+    var pdfFb = t.closest("[data-pdffallback]");
+    if (pdfFb) {
+      openPdfFallback();
+      return;
+    }
+
+    var noticeCopyBtn = t.closest("[data-copynotice]");
+    if (noticeCopyBtn) {
+      handleNoticeTextCopy(noticeCopyBtn);
+      return;
+    }
+
+    var ph = t.closest(".ph");
+    if (ph) {
+      var cardEl = ph.closest(".card");
+      if (cardEl) openPlaceholder(cardEl.dataset.card, ph.dataset.field, Number(ph.dataset.idx));
+      return;
+    }
+
+    var chip = t.closest("[data-chip]");
+    if (chip) {
+      toggleChip(chip);
+      return;
+    }
+  });
+
+  sheetBackdrop.addEventListener("click", closeSheet);
+
+  document.addEventListener("keydown", function (e) {
+    if (sheetWrap.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeSheet();
+      return;
+    }
+    if (e.key === "Tab") {
+      var f = Array.prototype.slice.call(
+        sheet.querySelectorAll("button, input, textarea, select, a[href]")
+      ).filter(function (n) { return !n.disabled && n.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0];
+      var last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+
+  function setTab(i, opts) {
+    opts = opts || {};
+    i = Math.max(0, Math.min(tabs.length - 1, i));
+    tabs.forEach(function (t, j) {
+      var on = j === i;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+    });
+    if (opts.persist !== false) {
+      try { sessionStorage.setItem(TAB_KEY, String(i)); } catch (e) {}
+    }
+    if (opts.focus) tabs[i].focus();
+    if (opts.scroll) window.scrollTo(0, 0);
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () {
+      if (t.getAttribute("aria-selected") === "true") return;
+      setTab(i, { scroll: true });
+    });
+    t.addEventListener("keydown", function (e) {
+      var ni = null;
+      if (e.key === "ArrowRight") ni = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") ni = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") ni = 0;
+      else if (e.key === "End") ni = tabs.length - 1;
+      if (ni !== null) {
+        e.preventDefault();
+        setTab(ni, { focus: true, scroll: true });
+      }
+    });
+  });
+
+  var startTab = 0;
+  try {
+    var savedTab = parseInt(sessionStorage.getItem(TAB_KEY), 10);
+    if (!isNaN(savedTab) && savedTab >= 0 && savedTab < tabs.length) startTab = savedTab;
+  } catch (e) {}
+  setTab(startTab, { persist: false });
+})();
+</script>
+</body>
+</html>
