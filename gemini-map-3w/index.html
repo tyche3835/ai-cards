@@ -625,97 +625,103 @@
   .lockpill{display:inline-block; font-size:11px; font-weight:800; color:var(--muted); background:var(--fill); border:1px solid var(--line); border-radius:6px; padding:0 5px; line-height:1.5; vertical-align:1px;}
 
 
-  /* ================= 줌 화면 공유용 가독성 업그레이드 (3주 정리형) ================= */
-  /* 본문 잉크를 더 진하게 — 흐린 회색 대신 또렷한 슬레이트 */
-  :root{--body:#1F2937; --muted:#475569;}
-  /* 모바일 기본: 본문 15.5~17px, 제목 17.5~19px 볼드 — 굵기·크기 위계 유지 */
-  body{font-size:16.5px;}
-  .kick{font-size:13.5px;}
-  .masthead .sub{font-size:clamp(15px, 3.8vw, 17.5px);}
-  .btn{font-size:14.5px; min-height:46px; padding:9px 18px;}
-  .meta-line{font-size:14.5px;}
-  .tab{font-size:clamp(12.5px, 3.3vw, 15px);}
-  .tab .tnum{font-size:11.5px;}
-  .pnum{font-size:13.5px;}
-  .phead h2{font-size:clamp(22px, 5.4vw, 29px);}
-  .phead p{font-size:16px; line-height:1.62;}
-  .bnum{font-size:13.5px; min-width:32px; height:28px;}
-  .bhead h3{font-size:clamp(18px, 4.6vw, 21px);}
-  .bdesc{font-size:15.8px; line-height:1.64;}
-  .note{font-size:15.8px; line-height:1.66; padding:15px 16px;}
-  .note .nt{font-size:14.5px;}
+  /* ================= 모바일 글씨 확대·더 진하게 보강 (3주 정리형) ================= */
+  /* 본문 잉크를 더 진하게 — 흐린 회색 대신 또렷한 잉크 슬레이트 */
+  :root{--body:#111827; --muted:#334155;}
+  /* 모바일 기본: 본문 17px, 카드 제목 18.5~19.5px 볼드, 배지·보조 14~15px */
+  body{font-size:17px;}
+  .kick{font-size:14px;}
+  .masthead .sub{font-size:clamp(16px, 4vw, 18px); color:rgba(255,255,255,.94);}
+  .btn{font-size:15px; min-height:48px; padding:9px 18px;}
+  .meta-line{font-size:15px; color:rgba(255,255,255,.86);}
+  .tab{font-size:clamp(13.5px, 3.55vw, 15px); padding:4px 2px; color:#24364E;}
+  .tab .tnum{font-size:12.5px;}
+  .pnum{font-size:14px;}
+  .phead h2{font-size:clamp(23px, 5.6vw, 30px);}
+  .phead p{font-size:17px; line-height:1.62;}
+  .bnum{font-size:14.5px; min-width:34px; height:30px;}
+  .bhead h3{font-size:clamp(19px, 4.8vw, 22px);}
+  .bdesc{font-size:17px; line-height:1.64;}
+  .note{font-size:17px; line-height:1.66; padding:15px 16px;}
+  .note .nt{font-size:15.5px;}
+  .note.info{color:#172B45;}
   .tile{padding:18px 18px 16px;}
-  .tile h4{font-size:17.5px;}
-  .tile p{font-size:15.8px; line-height:1.64; margin-top:7px;}
-  .mini{font-size:13.5px;}
+  .tile h4{font-size:18.5px;}
+  .tile p{font-size:17px; line-height:1.64; margin-top:7px;}
+  .mini{font-size:14.5px;}
   .mcard{padding:19px 18px;}
-  .mtop h4{font-size:18.5px;}
-  .mtag{font-size:13px;}
-  .mlead{font-size:16px; line-height:1.68;}
+  .mtop h4{font-size:19.5px;}
+  .mtag{font-size:14px;}
+  .mlead{font-size:17px; line-height:1.68;}
   .bullets{margin-top:10px; gap:8px;}
-  .bullets li{font-size:15.8px; line-height:1.64;}
-  .mname{font-size:17px;}
-  .mdesc{font-size:15.8px;}
+  .bullets li{font-size:17px; line-height:1.64;}
+  .mname{font-size:18.5px;}
+  .mdesc{font-size:17px;}
   .mrow{padding:14px 15px;}
   .opt{padding:17px 16px 15px;}
-  .opt h4{font-size:17.5px;}
-  .opt p{font-size:15.8px; line-height:1.66; margin-top:8px;}
-  .obadge{font-size:12.5px;}
-  .planline{font-size:15px; padding:8px 11px; margin-top:2px;}
-  .tc{font-size:15.8px; line-height:1.64; padding:15px 15px;}
-  .trow.th .tc{font-size:14px; padding:11px 15px;}
-  .tc .sl{font-size:12px;}
-  .tc .sub{font-size:14.5px;}
-  .summary-strip{font-size:15.8px; padding:14px 16px; line-height:1.64;}
+  .opt h4{font-size:18.5px;}
+  .opt p{font-size:17px; line-height:1.66; margin-top:8px;}
+  .obadge{font-size:14px;}
+  .planline{font-size:16.5px; padding:8px 11px; margin-top:2px;}
+  .tc{font-size:17px; line-height:1.64; padding:15px 15px;}
+  .trow.th .tc{font-size:15px; padding:11px 15px;}
+  .tc .sl{font-size:14px;}
+  .tc .sub{font-size:15.5px;}
+  .summary-strip{font-size:17px; padding:14px 16px; line-height:1.64;}
   .pm{padding:16px 15px 15px;}
-  .pmtop h4{font-size:17px;}
-  .week{font-size:12.5px;}
-  .pm p{font-size:15.8px; line-height:1.64; margin-top:7px;}
+  .pmtop h4{font-size:18.5px;}
+  .week{font-size:14px;}
+  .pm p{font-size:17px; line-height:1.64; margin-top:7px;}
   .tipcard{padding:18px 17px 17px;}
-  .tipcard h4{font-size:17.5px;}
-  .tipcard .tlead{font-size:15.8px; line-height:1.68;}
-  .tipcard .tfoot{font-size:15px; padding-top:12px;}
-  .wknum{font-size:13.5px; height:30px;}
-  .wkdate{font-size:13.5px;}
+  .tipcard h4{font-size:18.5px;}
+  .tipcard .tlead{font-size:17px; line-height:1.68;}
+  .tipcard .tfoot{font-size:16px; padding-top:12px;}
+  .wknum{font-size:14.5px; height:32px;}
+  .wkdate{font-size:14.5px;}
   .wk{padding:18px 17px 17px;}
-  .wk h4{font-size:18.5px;}
-  .wk .wksub{font-size:15.8px; line-height:1.66;}
+  .wk h4{font-size:19.5px;}
+  .wk .wksub{font-size:17px; line-height:1.66;}
   .chips{gap:6px; margin-top:12px;}
-  .chip{font-size:13.5px; padding:5px 10px;}
-  .wk .out{font-size:15.5px; line-height:1.64; padding-top:12px;}
-  .wk .out b{font-size:13px;}
-  .wk .golink{font-size:15.5px; min-height:46px;}
-  .toast{font-size:15px;}
-  .foot{font-size:15px; line-height:1.72;}
-  .progressbox .plabel, .progressbox .pcount{font-size:13.5px;}
-  .progressbox .pmsg{font-size:13px;}
-  .progressbox .preset{font-size:13.5px; min-height:36px;}
-  .ckbtn{font-size:13.5px; min-height:36px;}
-  .ckbtn .ckbox{width:18px; height:18px; font-size:12px;}
-  .qhow{font-size:15.5px; line-height:1.6; padding:10px 12px;}
+  .chip{font-size:14.5px; padding:5px 10px;}
+  .wk .out{font-size:17px; line-height:1.64; padding-top:12px;}
+  .wk .out b{font-size:14.5px;}
+  .wk .golink{font-size:16.5px; min-height:48px;}
+  .toast{font-size:16px;}
+  .foot{font-size:16px; line-height:1.72;}
+  .progressbox .plabel, .progressbox .pcount{font-size:14.5px;}
+  .progressbox .pmsg{font-size:14px;}
+  .progressbox .preset{font-size:14.5px; min-height:38px;}
+  .ckbtn{font-size:14.5px; min-height:38px;}
+  .ckbtn .ckbox{width:19px; height:19px; font-size:13px;}
+  .qhow{font-size:16.5px; line-height:1.6; padding:10px 12px;}
   .goalbox{padding:18px 16px 16px;}
-  .goalbox .gtag{font-size:13px;}
-  .goalbox h3{font-size:clamp(19px, 4.8vw, 22px);}
+  .goalbox .gtag{font-size:14px;}
+  .goalbox h3{font-size:clamp(20px, 5vw, 23px);}
   .goals{gap:10px; margin-top:12px;}
   .goals li{padding:14px 15px; grid-template-columns:34px minmax(0,1fr); gap:12px;}
-  .goals .gnum{font-size:13.5px; width:28px; height:28px;}
-  .goals b{font-size:16.5px;}
-  .goals span{font-size:15.8px; line-height:1.62; margin-top:4px;}
-  .goalnote{font-size:15.5px; line-height:1.62; margin-top:12px;}
+  .goals .gnum{font-size:14.5px; width:30px; height:30px;}
+  .goals b{font-size:18px;}
+  .goals span{font-size:17px; line-height:1.62; margin-top:4px;}
+  .goalnote{font-size:16.5px; line-height:1.62; margin-top:12px;}
   .wrapitem{padding:14px 14px 52px;}
   .wrapgrid{gap:10px;}
-  .wrapitem .wnum{font-size:13.5px;}
-  .wrapitem p{font-size:15.8px; line-height:1.66; font-weight:500; margin-top:10px;}
-  .wrapnext{font-size:15.5px; line-height:1.66; padding:14px 16px;}
+  .wrapitem .wnum{font-size:14.5px;}
+  .wrapitem p{font-size:17px; line-height:1.66; font-weight:500; margin-top:10px;}
+  .wrapnext{font-size:16.5px; line-height:1.66; padding:14px 16px;}
   .shotcard{padding:17px 15px 15px;}
-  .shottag, .shottag-sub{font-size:13px;}
-  .shothead{font-size:17px;}
+  .shottag, .shottag-sub{font-size:14px;}
+  .shothead{font-size:18.5px;}
   .shotlist{margin-top:10px; gap:7px;}
-  .shotlist li{font-size:15.8px; line-height:1.58;}
-  .shotlist .n{width:22px; height:22px; font-size:12.5px;}
-  .shotfoot{font-size:15px; line-height:1.58; margin-top:10px;}
-  .lockpill{font-size:12.5px;}
-  .jchip{font-size:14px; padding:8px 12px;}
+  .shotlist li{font-size:17px; line-height:1.58;}
+  .shotlist .n{width:23px; height:23px; font-size:13.5px;}
+  .shotfoot{font-size:16px; line-height:1.58; margin-top:10px;}
+  .lockpill{font-size:14px;}
+  .jchip{font-size:15px; padding:8px 12px;}
+
+  /* 모바일: 본문 획을 한 단계 굵게(500) — 볼드 제목(700·800)과 겹치지 않게 */
+  @media (max-width: 899.98px){
+    body{font-weight:500;}
+  }
 
   /* 데스크톱(줌 화면 공유): 본문 17~18.5px, 제목 18.5~22px 볼드, 제목-본문 1~2px 차이 */
   @media (min-width: 900px){
