@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0F213B" />
+<meta name="description" content="2026년 12월 제미나이 화면 기준 전체 기능 지도와 3주 총정리 로드맵 — 디지털 함께해요 (by 정주쌤) 공통 허브" />
+<title>제미나이 전체 기능 지도 · 3주 총정리 로드맵 | 디지털 함께해요 (by 정주쌤)</title>
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="디지털 함께해요 (by 정주쌤)" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://tyche3835.github.io/ai-cards/gemini-map-3w/" />
+<meta property="og:title" content="제미나이 전체 기능 지도 · 3주 총정리 로드맵 | 디지털 함께해요" />
+<meta property="og:description" content="입력창 4요소, 왼쪽 메뉴 8가지, 모드 선택기, ＋ 메뉴 8가지, 채팅·태스크·에이전트 비교, 현장 꿀팁 3가지, 그리고 3주 총정리 로드맵까지 한 곳에." />
+<meta property="og:image" content="https://tyche3835.github.io/ai-cards/gemini-map-3w/og-thumb.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="제미나이 전체 기능 지도 · 3주 총정리 로드맵 — 디지털 함께해요 (by 정주쌤)" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="제미나이 전체 기능 지도 · 3주 총정리 로드맵 | 디지털 함께해요" />
+<meta name="twitter:description" content="입력창 4요소·왼쪽 메뉴·모드 선택기·＋ 메뉴 8가지·채팅↔태스크↔에이전트·현장 꿀팁·3주 총정리 로드맵을 한 장에." />
+<meta name="twitter:image" content="https://tyche3835.github.io/ai-cards/gemini-map-3w/og-thumb.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;800;900&display=swap" />
+<link rel="icon" type="image/png" href="../assets/withssaem-logo.png" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+  :root{
+    --navy:#0F213B;
+    --navy-2:#1A355D;
+    --navy-3:#24466F;
+    --gold:#D4AF37;
+    --gold-2:#F2D27A;
+    --gold-deep:#A8822A;
+    --gold-ink:#7A5C17;
+    --gold-soft:#F7EFD9;
+    --grad-gold:linear-gradient(90deg,#D4AF37 0%,#F2D27A 50%,#A8822A 100%);
+    --bg:#F8F7F4;
+    --beige:#F3EFE6;
+    --card:#FFFFFF;
+    --fill:#F3F1EB;
+    --ink:#142032;
+    --body:#2B3A4D;
+    --muted:#5C6B7D;
+    --line:#E4E0D6;
+    --line-2:#EEEAE1;
+    --warn:#8E2A20;
+    --warn-soft:#FBECE9;
+    --warn-line:#EBC3BC;
+    --radius:18px;
+    --shadow:0 2px 10px rgba(15,33,59,.06);
+  }
+  html{box-sizing:border-box; -webkit-text-size-adjust:100%; color-scheme:light; scroll-behavior:smooth;}
+  *,*::before,*::after{box-sizing:inherit;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--body);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    font-size:16px; line-height:1.6;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+    min-height:100dvh;
+  }
+  h1,h2,h3,h4,p,ul,ol{margin:0; padding:0;}
+  ul,ol{list-style:none;}
+  button{font-family:inherit;}
+  a{color:inherit;}
+  [hidden]{display:none !important;}
+  .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+  :focus-visible{outline:2.5px solid var(--gold); outline-offset:2px;}
+
+  /* ---------- 1. warm-white top brand header : logo image + 디지털 함께해요 (by 정주쌤) ---------- */
+  .topbar{
+    background:var(--bg);
+    border-bottom:3px solid transparent;
+    border-image:var(--grad-gold) 1;
+    padding:calc(10px + env(safe-area-inset-top)) 12px 10px;
+  }
+  .topbar-inner{
+    max-width:1040px; margin:0 auto;
+    display:flex; align-items:center; gap:9px;
+    min-width:0;
+  }
+  .topbar-logo{
+    display:block; flex:0 1 auto; min-width:0;
+    height:clamp(30px, 8.2vw, 42px); width:auto; max-width:none;
+    object-fit:contain; object-position:left center; flex:none;
+  }
+  .topbar-divider{flex:none; width:1px; height:22px; background:#CFC8B6;}
+  .topbar-title{
+    flex:0 1 auto; min-width:0;
+    font-size:clamp(12.5px, 3.5vw, 17px);
+    font-weight:800; letter-spacing:-0.02em; line-height:1.2;
+    color:var(--navy); white-space:nowrap;
+  }
+  .topbar-title .by{
+    font-weight:700; color:var(--gold-ink); letter-spacing:-0.01em;
+  }
+  .topbar-spacer{flex:1 1 auto;}
+  .topbar-link{
+    display:none; flex:none; text-decoration:none;
+    font-size:12.5px; font-weight:800; color:var(--navy);
+    border:1.5px solid var(--navy); border-radius:999px;
+    padding:6px 13px; line-height:1.2; white-space:nowrap;
+    transition:background .15s ease, color .15s ease;
+  }
+  .topbar-link:hover{background:var(--navy); color:#fff;}
+  @media (min-width:760px){ .topbar-link{display:inline-block;} }
+
+  /* ---------- 2. navy hero ---------- */
+  .masthead{
+    position:relative;
+    background:linear-gradient(150deg,#0B1A31 0%,#11294A 58%,#183459 100%);
+    color:#fff;
+    padding:22px 14px 24px;
+  }
+  .masthead::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:3px;
+    background:linear-gradient(90deg,#D4AF37 0%,#F2D27A 50%,#A8822A 100%);
+  }
+  .masthead-inner{max-width:1040px; margin:0 auto;}
+  .kick{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; font-weight:800; letter-spacing:.12em;
+    color:var(--gold-2);
+  }
+  .kick::before{content:""; width:18px; height:2px; background:var(--gold-2); display:block;}
+  .masthead h1{
+    margin-top:10px;
+    font-size:clamp(24px, 6.4vw, 38px);
+    line-height:1.25; font-weight:800; letter-spacing:-0.03em;
+    color:#fff; text-wrap:balance;
+  }
+  .masthead h1 .gold{
+    background:linear-gradient(120deg,#F2D27A 0%,#D4AF37 55%,#A8822A 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .masthead .sub{
+    margin-top:10px;
+    font-size:clamp(14px, 3.8vw, 16.5px); line-height:1.6;
+    color:rgba(255,255,255,.84); max-width:720px;
+  }
+  .hero-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-height:42px; padding:8px 16px; border-radius:999px;
+    font-size:13.5px; font-weight:800; text-decoration:none; line-height:1.2;
+    border:1.6px solid transparent; cursor:pointer; white-space:nowrap;
+  }
+  .btn-gold{
+    color:var(--navy);
+    background:linear-gradient(120deg,#F2D27A 0%,#D4AF37 60%,#C29A2E 100%);
+    box-shadow:0 4px 14px rgba(0,0,0,.25);
+  }
+  .btn-ghost{
+    color:#fff; border-color:rgba(242,210,122,.55); background:rgba(255,255,255,.04);
+  }
+  .meta-line{margin-top:12px; font-size:12.5px; line-height:1.55; color:rgba(255,255,255,.66);}
+
+  /* ---------- 3. sticky tabs ---------- */
+  .tabbar{
+    position:sticky; top:0; z-index:30;
+    background:rgba(248,247,244,.95);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:9px 12px;
+  }
+  .tabbar-inner{
+    max-width:1040px; margin:0 auto;
+    display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px;
+    background:#E9E5DB; padding:4px; border-radius:15px;
+  }
+  .tab{
+    min-width:0; min-height:52px; border:0; border-radius:11px;
+    background:transparent; color:#3A4B63;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:1px; padding:4px 3px;
+    font-size:clamp(12px, 3.25vw, 14px);
+    font-weight:800; letter-spacing:-0.02em; line-height:1.25;
+    cursor:pointer; text-align:center; transition:transform 120ms ease-out;
+  }
+  .tab .tnum{font-size:10.5px; font-weight:800; letter-spacing:.08em; color:var(--gold-ink);}
+  .tab[aria-selected="true"]{background:var(--navy); color:#fff; box-shadow:0 2px 8px rgba(15,33,59,.24);}
+  .tab[aria-selected="true"] .tnum{color:var(--gold-2);}
+  .tab:active{transform:scale(.97);}
+
+  /* ---------- layout ---------- */
+  .main{padding:16px 14px calc(56px + env(safe-area-inset-bottom));}
+  .wrap{max-width:1040px; margin:0 auto; min-width:0;}
+  .panel{min-width:0;}
+  .phead{padding:4px 4px 2px;}
+  .pnum{display:inline-block; font-size:12px; font-weight:800; letter-spacing:.1em; color:var(--gold-ink);}
+  .phead h2{margin-top:3px; font-size:clamp(21px, 5.2vw, 28px); font-weight:800; letter-spacing:-0.025em; color:var(--navy); line-height:1.3;}
+  .phead p{margin-top:8px; font-size:14.5px; line-height:1.62; color:var(--muted);}
+
+  .block{margin-top:24px;}
+  .bhead{display:flex; align-items:flex-start; gap:8px; margin-bottom:10px;}
+  .bnum{
+    flex:none; display:inline-flex; align-items:center; justify-content:center;
+    min-width:30px; height:26px; padding:0 7px; margin-top:2px;
+    border-radius:8px; background:var(--navy); color:var(--gold-2);
+    font-size:12.5px; font-weight:800; letter-spacing:.02em;
+  }
+  .bhead h3{flex:1 1 auto; min-width:0; padding-top:1px; font-size:clamp(17px, 4.4vw, 20px); font-weight:800; letter-spacing:-0.025em; line-height:1.35; color:var(--navy);}
+  .bdesc{margin:-4px 2px 11px; font-size:13.8px; line-height:1.6; color:var(--muted);}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); min-width:0;}
+  .grid{display:grid; gap:10px; grid-template-columns:minmax(0,1fr);}
+  @media (min-width:740px){
+    .grid-2{grid-template-columns:repeat(2, minmax(0,1fr)); align-items:start;}
+    .grid-3{grid-template-columns:repeat(3, minmax(0,1fr)); align-items:stretch;}
+    .grid-4{grid-template-columns:repeat(4, minmax(0,1fr)); align-items:stretch;}
+  }
+  .stack{display:grid; gap:10px; grid-template-columns:minmax(0,1fr);}
+
+  .note{
+    background:var(--beige); border:1px solid var(--line); border-radius:14px;
+    padding:13px 14px; margin-top:10px;
+    font-size:13.4px; line-height:1.62; color:var(--body);
+  }
+  .note.info{background:#EEF3FA; border-color:#CFDDEE; color:#22364F;}
+  .note .nt{display:block; font-size:12.5px; font-weight:800; letter-spacing:.01em; color:var(--navy); margin-bottom:3px;}
+
+  /* ---------- input tiles ---------- */
+  .tile{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 14px 13px; box-shadow:var(--shadow); min-width:0; display:flex; flex-direction:column;}
+  .ticon{width:34px; height:34px; display:grid; place-items:center; border-radius:10px; background:var(--navy); color:var(--gold-2); margin-bottom:9px;}
+  .ticon svg{width:19px; height:19px; display:block;}
+  .tile h4{font-size:16.5px; font-weight:800; letter-spacing:-0.02em; color:var(--navy); line-height:1.4;}
+  .tile p{margin-top:5px; font-size:14.2px; line-height:1.62; color:var(--body); flex:1 1 auto;}
+  .mini{display:inline-block; margin-top:9px; font-size:12px; font-weight:800; color:var(--gold-ink); background:var(--gold-soft); border:1px solid #E6D2A2; border-radius:999px; padding:3px 9px; line-height:1.4;}
+
+  /* ---------- menu cards ---------- */
+  .mcard{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow); min-width:0;}
+  .mcard + .mcard{margin-top:10px;}
+  .mtop{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .mtop h4{font-size:17.5px; font-weight:800; letter-spacing:-0.02em; color:var(--navy); line-height:1.35;}
+  .mtag{font-size:12px; font-weight:800; color:var(--gold-ink); background:var(--gold-soft); border:1px solid #E6D2A2; border-radius:999px; padding:3px 9px; line-height:1.4;}
+  .mtag.where{margin-left:auto; color:var(--navy); background:#EEF3FA; border-color:#CFDDEE;}
+  .mlead{margin-top:7px; font-size:14.5px; line-height:1.65; color:var(--body);}
+  .mlead b{color:var(--navy);}
+  .bullets{margin-top:8px; display:grid; gap:5px;}
+  .bullets li{position:relative; padding-left:13px; font-size:13.9px; line-height:1.62; color:var(--body);}
+  .bullets li::before{content:""; position:absolute; left:1px; top:9px; width:5px; height:5px; border-radius:50%; background:var(--gold);}
+  .bullets li b{color:var(--navy);}
+  .mlist{display:grid; gap:8px; margin-top:10px;}
+  @media (min-width:740px){ .mlist{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  .mrow{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; min-width:0;}
+  .mname{font-size:15.5px; font-weight:800; color:var(--navy); letter-spacing:-0.01em; display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .mname .mtag{margin-left:auto; font-weight:800;}
+  .mdesc{margin-top:4px; font-size:13.6px; line-height:1.6; color:var(--body);}
+
+  /* ---------- option cards ---------- */
+  .opt{background:var(--card); border:1.5px solid var(--line); border-radius:16px; padding:15px; min-width:0; box-shadow:var(--shadow);}
+  .opt.highlight{border-color:var(--gold); background:linear-gradient(180deg,#FFFDF6 0%,#FFFFFF 70%);}
+  .opt h4{font-size:16.5px; font-weight:800; color:var(--navy); letter-spacing:-0.02em; display:flex; align-items:center; gap:7px; flex-wrap:wrap; line-height:1.4;}
+  .opt p{margin-top:6px; font-size:14px; line-height:1.62; color:var(--body);}
+  .obadge{font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:#EEF3FA; color:var(--navy-2); border:1px solid #CFDDEE; line-height:1.5;}
+  .obadge.gold{background:var(--gold-soft); color:var(--gold-ink); border-color:#E6D2A2;}
+  .planlines{margin-top:9px; display:grid; gap:5px;}
+  .planline{display:flex; justify-content:space-between; gap:10px; font-size:13.4px; padding:6px 10px; background:var(--fill); border-radius:9px; font-weight:700; color:var(--navy);}
+  .planline span:last-child{color:var(--gold-ink); font-weight:800;}
+
+  /* ---------- tables ---------- */
+  .tbl{background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow);}
+  .trow{display:grid; grid-template-columns:minmax(0,1fr); border-top:1px solid var(--line-2);}
+  .trow:first-child{border-top:0;}
+  .trow.c3{grid-template-columns:minmax(0,1fr);}
+  .trow.c2{grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr);}
+  .trow.c2 .tc + .tc{border-top:0; border-left:1px solid var(--line-2);}
+  .trow.c2.th .tc + .tc{border-left:1px solid rgba(255,255,255,.14);}
+  .tc{padding:11px 13px; font-size:13.8px; line-height:1.6; color:var(--body); min-width:0;}
+  .tc + .tc{border-top:1px dashed var(--line);}
+  .trow.th{background:var(--navy); color:#fff; font-weight:800; font-size:12.8px; letter-spacing:.02em;}
+  .trow.th .tc{color:var(--gold-2); padding:9px 13px;}
+  .trow.th .tc + .tc{border-top:0;}
+  .tc.key{font-weight:800; color:var(--navy); background:#FBF9F3;}
+  .tc .sl{display:inline-block; margin-right:7px; font-size:11px; font-weight:800; letter-spacing:.04em; color:var(--gold-ink); background:var(--gold-soft); border:1px solid #E6D2A2; border-radius:6px; padding:1px 6px; vertical-align:1px; white-space:nowrap;}
+  .tc .sub{display:block; margin-top:5px; font-size:12.6px; line-height:1.55; color:var(--muted);}
+  @media (min-width:760px){
+    .trow.c3{grid-template-columns:minmax(130px,.7fr) minmax(0,1fr) minmax(0,1.35fr);}
+    .trow.c3 .tc + .tc{border-top:0; border-left:1px solid var(--line-2);}
+    .trow.c3.th .tc + .tc{border-left:1px solid rgba(255,255,255,.14);}
+  }
+  .summary-strip{
+    margin-top:10px; padding:11px 14px; border-radius:12px;
+    background:linear-gradient(90deg,#0F213B 0%,#1A355D 100%);
+    color:#fff; font-size:13.6px; line-height:1.6; text-align:center;
+  }
+  .summary-strip b{color:var(--gold-2);}
+
+  /* ---------- + menu cards ---------- */
+  .pm{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:13px 14px; box-shadow:var(--shadow); min-width:0; display:flex; flex-direction:column;}
+  .pmtop{display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;}
+  .pmtop h4{font-size:15.5px; font-weight:800; color:var(--navy); letter-spacing:-0.02em; line-height:1.35;}
+  .week{font-size:11.5px; font-weight:800; border-radius:999px; padding:2px 8px; line-height:1.5; white-space:nowrap;}
+  .week.now{background:var(--navy); color:var(--gold-2);}
+  .week.next{background:var(--gold-soft); color:var(--gold-ink); border:1px solid #E6D2A2;}
+  .pm p{margin-top:6px; font-size:13.5px; line-height:1.6; color:var(--body); flex:1 1 auto;}
+
+  /* ---------- tips ---------- */
+  .tipcard{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; box-shadow:var(--shadow); min-width:0; display:flex; flex-direction:column;}
+  .tipno{display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,#D4AF37,#A8822A); color:#fff; font-size:14px; font-weight:800; margin-bottom:9px;}
+  .tipcard h4{font-size:16.5px; font-weight:800; color:var(--navy); letter-spacing:-0.02em; line-height:1.4;}
+  .tipcard .tlead{margin-top:6px; font-size:14.2px; line-height:1.65; color:var(--body);}
+  .tipcard .tlead b{color:var(--navy);}
+  .tipcard .tfoot{margin-top:auto; padding-top:10px; font-size:12.8px; line-height:1.58; color:var(--gold-ink); font-weight:700;}
+
+  /* ---------- roadmap ---------- */
+  .roadmap{display:grid; gap:12px; grid-template-columns:minmax(0,1fr);}
+  @media (min-width:860px){ .roadmap{grid-template-columns:repeat(3, minmax(0,1fr));} }
+  .wk{position:relative; background:var(--card); border:1.5px solid var(--line); border-radius:18px; padding:16px 16px 15px; box-shadow:var(--shadow); min-width:0; display:flex; flex-direction:column;}
+  .wk.cur{border-color:var(--gold); background:linear-gradient(180deg,#FFFDF5 0%,#FFFFFF 60%);}
+  .wk-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .wknum{display:inline-flex; align-items:center; justify-content:center; height:28px; padding:0 11px; border-radius:8px; background:var(--navy); color:var(--gold-2); font-size:12.5px; font-weight:800; letter-spacing:.02em; white-space:nowrap;}
+  .wk.cur .wknum{background:linear-gradient(120deg,#D4AF37,#A8822A); color:#fff;}
+  .wkdate{font-size:12px; font-weight:800; color:var(--gold-ink);}
+  .wkh{position:absolute; right:14px; top:14px; font-family:Georgia,"Noto Serif CJK KR",serif; font-size:44px; line-height:1; color:rgba(15,33,59,.07); font-weight:700; pointer-events:none;}
+  .wk h4{margin-top:9px; font-size:18px; font-weight:800; letter-spacing:-0.025em; color:var(--navy); line-height:1.35; padding-right:36px;}
+  .wk .wksub{margin-top:4px; font-size:13.8px; line-height:1.6; color:var(--body);}
+  .chips{display:flex; flex-wrap:wrap; gap:5px; margin-top:10px;}
+  .chip{font-size:12px; font-weight:700; color:var(--navy-2); background:var(--fill); border:1px solid var(--line); border-radius:999px; padding:3px 9px; line-height:1.45;}
+  .wk .out{margin-top:11px; padding-top:10px; border-top:1px dashed var(--line); font-size:13.3px; line-height:1.6; color:var(--body);}
+  .wk .out b{color:var(--gold-ink); font-size:12px; letter-spacing:.04em; display:block; margin-bottom:2px;}
+  .wk .golink{
+    margin-top:12px; display:inline-flex; align-items:center; justify-content:center;
+    min-height:42px; border-radius:12px; background:var(--navy); color:#fff;
+    font-size:14px; font-weight:800; text-decoration:none; padding:8px 14px;
+  }
+  .wk .golink span{color:var(--gold-2); margin-left:8px;}
+
+  .toast{
+    position:fixed; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); transform:translate(-50%, 14px);
+    background:rgba(15,33,59,.95); color:#fff; font-size:13.5px; font-weight:700;
+    padding:10px 16px; border-radius:999px; opacity:0; pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease; z-index:80; max-width:90vw; text-align:center;
+  }
+  .toast.is-on{opacity:1; transform:translate(-50%, 0);}
+
+  .foot{margin-top:34px; border-top:1px solid var(--line); padding-top:16px; font-size:12.6px; line-height:1.65; color:var(--muted);}
+  .foot b{color:var(--navy);}
+  .foot a{color:var(--navy); font-weight:700;}
+
+  /* ================= UX upgrade: 수업 이동 레일 · 완료 체크 · 진행률 ================= */
+  [data-jump]{scroll-margin-top:140px;}
+  @media (min-width:960px){ [data-jump]{scroll-margin-top:100px;} }
+
+  .progressbox{
+    display:flex; align-items:center; gap:10px; flex-wrap:nowrap;
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:9px 11px; box-shadow:var(--shadow); margin:0 0 6px;
+  }
+  .progressbox .plabel{flex:none; font-size:12.5px; font-weight:800; color:var(--navy); white-space:nowrap; letter-spacing:-0.01em;}
+  .progressbox .ptrack{flex:1 1 auto; min-width:54px; height:9px; border-radius:99px; background:#EAE5D8; overflow:hidden;}
+  .progressbox .pfill{height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,#D4AF37 0%,#F2D27A 55%,#A8822A 100%); transition:width .25s ease;}
+  .progressbox .pcount{flex:none; font-size:12.5px; font-weight:800; color:var(--gold-deep); font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .progressbox .pmsg{display:none; flex:none; font-size:12px; font-weight:800; color:var(--gold-deep); white-space:nowrap;}
+  .progressbox.is-done{border-color:var(--gold); background:linear-gradient(180deg,#FFFDF5,#fff);}
+  .progressbox.is-done .pmsg{display:inline;}
+  .progressbox .preset{
+    flex:none; min-height:34px; padding:5px 10px; border-radius:999px;
+    border:1.4px solid var(--navy); background:#fff; color:var(--navy);
+    font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; font-family:inherit;
+  }
+  .progressbox .preset:active{transform:scale(.97);}
+
+  .ckbtn{
+    display:inline-flex; align-items:center; gap:6px; flex:none;
+    min-height:34px; padding:4px 10px; border-radius:999px;
+    border:1.5px solid var(--line); background:#fff; color:var(--muted);
+    font-size:12px; font-weight:800; line-height:1.2; cursor:pointer; white-space:nowrap;
+    transition:background .15s ease, border-color .15s ease, color .15s ease;
+    font-family:inherit; -webkit-tap-highlight-color:transparent;
+  }
+  .ckbtn .ckbox{
+    width:17px; height:17px; border-radius:6px; border:1.6px solid #BFB9AA;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:11.5px; font-weight:900; line-height:1; color:transparent; background:#fff; flex:none;
+  }
+  .ckbtn[aria-pressed="true"]{border-color:var(--navy); color:var(--navy); background:#F6F1E3;}
+  .ckbtn[aria-pressed="true"] .ckbox{background:var(--navy); border-color:var(--navy); color:var(--gold-2);}
+  .bhead .ckbtn{margin-left:auto; align-self:center; margin-top:2px;}
+  .qcard{position:relative;}
+  .qcard > .ckbtn{position:absolute; top:10px; right:10px; z-index:2;}
+  .qhow{
+    margin:9px 1px 0; padding:7px 10px; border-radius:10px; background:var(--fill);
+    font-size:13px; line-height:1.55; color:var(--body); font-weight:600;
+  }
+  .qhow b{color:var(--navy); font-weight:800;}
+  .qhow .ar{color:var(--gold-deep); font-weight:800; margin:0 1px;}
+
+  /* ---- 데스크톱: 오른쪽 고정 레일 ---- */
+  .jump-rail{display:none;}
+  @media (min-width:960px){
+    .jump-rail{
+      display:flex; flex-direction:column; gap:3px;
+      position:fixed; right:10px; top:50%; transform:translateY(-50%);
+      width:142px; z-index:40;
+      background:linear-gradient(165deg,#0F213B 0%,#17325A 100%);
+      border:1px solid rgba(242,210,122,.42);
+      border-radius:18px; padding:11px 9px 10px;
+      box-shadow:0 10px 28px rgba(15,33,59,.28);
+    }
+    .jump-rail .jr-title{
+      font-size:10.5px; font-weight:800; letter-spacing:.14em; color:var(--gold-2);
+      padding:0 4px 6px; border-bottom:1px solid rgba(242,210,122,.22); margin-bottom:3px;
+    }
+    .jump-rail .jr-list{display:flex; flex-direction:column; gap:2px;}
+    .jump-rail .jr-item{
+      display:flex; align-items:center; gap:6px; width:100%;
+      border:0; background:transparent; color:rgba(255,255,255,.8);
+      font-size:12px; font-weight:700; line-height:1.25; text-align:left;
+      padding:7px 6px; border-radius:9px; cursor:pointer; font-family:inherit;
+    }
+    .jump-rail .jr-item .jr-dot{flex:none; width:6px; height:6px; border-radius:50%; background:rgba(242,210,122,.45);}
+    .jump-rail .jr-item:hover{background:rgba(255,255,255,.07); color:#fff;}
+    .jump-rail .jr-item.is-active{background:rgba(242,210,122,.17); color:#fff;}
+    .jump-rail .jr-item.is-active .jr-dot{background:var(--gold-2); box-shadow:0 0 0 3px rgba(242,210,122,.22);}
+    .jump-rail .jr-item .jr-t{flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+    .jump-rail .jr-item .jr-ck{flex:none; font-size:10.5px; font-weight:800; color:var(--gold-2); display:none;}
+    .jump-rail .jr-item.is-done .jr-ck{display:inline;}
+    .jump-rail .jr-prog{margin-top:6px; padding:7px 5px 1px; border-top:1px solid rgba(242,210,122,.22);}
+    .jump-rail .jr-prog .jr-pnum{font-size:10.5px; font-weight:800; color:var(--gold-2); font-variant-numeric:tabular-nums;}
+    .jump-rail .jr-prog .jr-ptrack{height:5px; background:rgba(255,255,255,.14); border-radius:99px; margin-top:4px; overflow:hidden;}
+    .jump-rail .jr-prog .jr-pfill{height:100%; width:0%; background:linear-gradient(90deg,#D4AF37,#F2D27A); border-radius:99px; transition:width .25s ease;}
+    .main{padding-right:166px !important;}
+  }
+
+  /* ---- 모바일: 가로 스크롤 칩 스트립 (sticky 탭바 안) ---- */
+  .jump-strip-wrap{margin-top:7px; max-width:980px; margin-left:auto; margin-right:auto;}
+  @media (min-width:960px){ .jump-strip-wrap{display:none;} }
+  .jump-strip{
+    display:flex; gap:6px; overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:1px 1px 3px; max-width:100%;
+  }
+  .jump-strip::-webkit-scrollbar{display:none;}
+  .jchip{
+    flex:none; display:inline-flex; align-items:center; gap:5px;
+    border:1px solid var(--line); background:#fff; color:var(--navy);
+    font-size:12.5px; font-weight:800; letter-spacing:-0.01em; line-height:1.2;
+    border-radius:999px; padding:7px 11px; white-space:nowrap; cursor:pointer; font-family:inherit;
+  }
+  .jchip .jcdot{width:5px; height:5px; border-radius:50%; background:#C7B580;}
+  .jchip.is-active{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .jchip.is-active .jcdot{background:var(--gold-2);}
+  .jchip .jck{color:var(--gold-deep); font-size:11px; display:none;}
+  .jchip.is-done .jck{display:inline;}
+  .jchip.is-active .jck{color:var(--gold-2);}
+
+  /* ---- 오늘 배울 것 (목표) ---- */
+  .goalbox{
+    margin-top:14px; background:linear-gradient(180deg,#FFFDF6 0%,#FFFFFF 70%);
+    border:1.5px solid var(--gold); border-radius:18px; padding:16px; box-shadow:var(--shadow);
+  }
+  .goalbox .gtag{
+    display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.1em;
+    color:var(--gold-deep); background:var(--gold-soft); border:1px solid #E6D2A2;
+    border-radius:999px; padding:3px 10px; line-height:1.4;
+  }
+  .goalbox h3{margin-top:8px; font-size:clamp(18px,4.6vw,21px); font-weight:800; letter-spacing:-0.025em; color:var(--navy); line-height:1.35;}
+  .goals{margin-top:10px; display:grid; gap:8px;}
+  .goals li{
+    display:grid; grid-template-columns:30px minmax(0,1fr); gap:9px; align-items:start;
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 12px;
+  }
+  .goals .gnum{
+    width:26px; height:26px; border-radius:8px; background:var(--navy); color:var(--gold-2);
+    display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; margin-top:1px;
+  }
+  .goals b{display:block; font-size:15px; color:var(--navy); font-weight:800; line-height:1.4;}
+  .goals span{display:block; font-size:13.8px; line-height:1.6; color:var(--body); margin-top:2px;}
+  .goalnote{margin-top:10px; font-size:13.2px; line-height:1.55; color:var(--muted);}
+
+  /* ---- 오늘의 마무리 ---- */
+  .wrapup{
+    background:linear-gradient(160deg,#0F213B 0%,#1A355D 100%);
+    border-radius:20px; padding:18px 16px 16px; color:#fff; position:relative; overflow:hidden;
+  }
+  .wrapup::before{content:""; position:absolute; left:0; right:0; top:0; height:3px; background:linear-gradient(90deg,#D4AF37,#F2D27A,#A8822A);}
+  .wrapup .bhead{margin-bottom:6px;}
+  .wrapup .bnum{background:linear-gradient(135deg,#D4AF37,#A8822A); color:#fff;}
+  .wrapup .bhead h3{color:#fff; margin-top:2px;}
+  .wrapup .bdesc{color:rgba(255,255,255,.8); margin:2px 2px 10px;}
+  .wrapgrid{display:grid; gap:8px;}
+  @media (min-width:740px){ .wrapgrid{grid-template-columns:repeat(3,minmax(0,1fr));} }
+  .wrapitem{
+    position:relative; background:rgba(255,255,255,.07); border:1px solid rgba(242,210,122,.32);
+    border-radius:14px; padding:12px 12px 48px;
+  }
+  .wrapitem .wnum{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg,#D4AF37,#A8822A); color:#fff; font-size:12.5px; font-weight:800;}
+  .wrapitem p{margin-top:8px; font-size:14.4px; line-height:1.65; color:#fff; font-weight:600;}
+  .wrapitem > .ckbtn{position:absolute; left:12px; bottom:10px; background:rgba(255,255,255,.08); border-color:rgba(242,210,122,.5); color:#fff;}
+  .wrapitem > .ckbtn[aria-pressed="true"]{background:var(--gold-2); border-color:var(--gold-2); color:var(--navy);}
+  .wrapitem > .ckbtn[aria-pressed="true"] .ckbox{background:var(--navy); border-color:var(--navy); color:var(--gold-2);}
+  .wrapnext{margin-top:12px; display:grid; gap:6px; background:rgba(255,255,255,.06); border:1px dashed rgba(242,210,122,.45); border-radius:14px; padding:12px 14px; font-size:13.6px; line-height:1.64; color:rgba(255,255,255,.94);}
+  .wrapnext b{color:var(--gold-2);}
+  .wrapnext a{color:var(--gold-2); font-weight:800; text-decoration:underline; text-underline-offset:2px;}
+
+
+  /* ================= Premium polish ================= */
+  ::selection{background:#F2D27A; color:#0F213B;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(900px 470px at 8% -4%, rgba(212,175,55,.075), transparent 62%),
+      radial-gradient(820px 430px at 100% 4%, rgba(26,53,93,.07), transparent 62%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  .masthead{overflow:hidden; box-shadow:0 10px 30px rgba(15,33,59,.14);}
+  .masthead::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(520px 320px at 88% 8%, rgba(242,210,122,.16), transparent 62%),
+      radial-gradient(420px 280px at 0% 100%, rgba(36,70,111,.55), transparent 70%);
+  }
+  .masthead-inner{position:relative; z-index:2;}
+  .hero-mark{
+    position:absolute; z-index:1; right:-34px; bottom:-58px;
+    width:clamp(200px, 30vw, 360px); height:auto; pointer-events:none;
+    opacity:.16; transform:rotate(-10deg);
+    filter:drop-shadow(0 8px 24px rgba(0,0,0,.25));
+  }
+  .masthead h1{font-family:"Noto Serif KR","Pretendard Variable",Pretendard,"Malgun Gothic",serif; font-weight:900; letter-spacing:-0.035em;}
+  .phead h2{font-family:"Noto Serif KR","Pretendard Variable",Pretendard,"Malgun Gothic",serif; font-weight:800; letter-spacing:-0.03em;}
+  .topbar{box-shadow:0 1px 0 rgba(15,33,59,.04);}
+  .topbar-logo{filter:drop-shadow(0 2px 4px rgba(15,33,59,.16));}
+
+  .tabbar{box-shadow:0 6px 18px rgba(15,33,59,.06);}
+  .tabbar-inner{box-shadow:inset 0 1px 2px rgba(15,33,59,.08);}
+  .tab[aria-selected="true"]{background:linear-gradient(140deg,#0F213B 0%,#1E3A63 100%);}
+  .tab{transition:transform 120ms ease-out, color .15s ease;}
+
+  .card,.tile,.mcard,.opt,.pm,.tipcard,.qcard,.mrow,.wk,.goalbox,.progressbox{
+    box-shadow:0 1px 2px rgba(15,33,59,.04), 0 10px 24px rgba(15,33,59,.06);
+  }
+  .tile,.pm,.tipcard,.qcard,.wk,.opt,.mrow{
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  @media (hover:hover){
+    .tile:hover,.pm:hover,.tipcard:hover,.qcard:hover,.wk:hover,.opt:hover,.mrow:hover{
+      transform:translateY(-2px);
+      box-shadow:0 2px 4px rgba(15,33,59,.05), 0 16px 34px rgba(15,33,59,.10);
+      border-color:#D9C48B;
+    }
+  }
+  .bnum{
+    background:linear-gradient(140deg,#0F213B 0%,#23436C 100%);
+    box-shadow:inset 0 0 0 1px rgba(242,210,122,.35);
+  }
+  .tile::before,.pm::before,.tipcard::before{
+    content:""; display:block; height:3px; margin:-14px -14px 11px;
+    border-radius:16px 16px 0 0;
+    background:linear-gradient(90deg,#D4AF37 0%,#F2D27A 55%,#A8822A 100%);
+    opacity:.0; transition:opacity .18s ease;
+  }
+  .tipcard::before{margin:-16px -16px 13px; border-radius:18px 18px 0 0;}
+  .pm::before{margin:-13px -14px 10px;}
+  .tile:hover::before,.pm:hover::before,.tipcard:hover::before{opacity:.9;}
+  .tbl{box-shadow:0 1px 2px rgba(15,33,59,.04), 0 10px 24px rgba(15,33,59,.06);}
+  .trow.th{background:linear-gradient(120deg,#0F213B 0%,#1B3760 100%); border-bottom:2px solid var(--gold);}
+  .summary-strip{
+    background:linear-gradient(120deg,#0F213B 0%,#1A355D 60%,#24466F 100%);
+    box-shadow:inset 0 0 0 1px rgba(242,210,122,.28), 0 8px 20px rgba(15,33,59,.2);
+  }
+  .opt.highlight{box-shadow:0 1px 2px rgba(15,33,59,.04), 0 14px 30px rgba(168,130,42,.16);}
+  .wk.cur{box-shadow:0 2px 4px rgba(168,130,42,.08), 0 16px 34px rgba(168,130,42,.16);}
+  .goalbox{position:relative; overflow:hidden;}
+  .goalbox::after{
+    content:""; position:absolute; right:-46px; top:-46px; width:150px; height:150px; border-radius:50%;
+    background:radial-gradient(circle, rgba(242,210,122,.28), transparent 68%); pointer-events:none;
+  }
+  .foot{position:relative; border-top:0; padding-top:20px;}
+  .foot::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:2px; border-radius:2px;
+    background:linear-gradient(90deg, rgba(212,175,55,.65), rgba(242,210,122,.25) 55%, transparent);
+  }
+  /* 체크 완료 상태 */
+  .qcard.is-checked, .wrapitem.is-checked{border-color:#D9C48B;}
+  .qcard.is-checked{background:linear-gradient(180deg,#FFFDF6 0%,#FFFFFF 65%);}
+  .block.is-checked > .bhead .bnum{background:linear-gradient(135deg,#D4AF37,#A8822A); box-shadow:none;}
+  .block.is-checked > .bhead h3{color:#2A3E5C;}
+  .wk.is-checked{border-color:#D9C48B; background:linear-gradient(180deg,#FFFDF6,#fff);}
+
+
+  /* ---------- 실제 폰 캡처 카드 (무료 ↔ 유료 나란히) ---------- */
+  .duo{display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin:12px 0 0;}
+  @media (min-width:760px){ .duo{grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch;} }
+  .shotcard{
+    margin:0; display:grid; grid-template-columns:minmax(0,1fr); gap:10px;
+    background:linear-gradient(168deg,#FFFDF7 0%,#FFFFFF 62%);
+    border:1px solid var(--line); border-radius:18px; padding:15px 14px 14px;
+    box-shadow:0 1px 2px rgba(15,33,59,.04), 0 10px 24px rgba(15,33,59,.06);
+    min-width:0;
+  }
+  .shotcard.paid{border-color:#E2D3A6; background:linear-gradient(168deg,#FFFBF0 0%,#FFFFFF 62%);}
+  .shot-top{display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .shottag{display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.02em; border-radius:999px; padding:3px 10px; line-height:1.5;}
+  .shottag.free{background:var(--navy); color:#fff;}
+  .shottag.paid{background:linear-gradient(120deg,#D4AF37 0%,#A8822A 100%); color:#fff;}
+  .shottag-sub{font-size:11.5px; font-weight:700; color:var(--muted);}
+  .shotimg{
+    display:block; margin:4px auto 0; width:100%; max-width:238px; text-decoration:none;
+    border-radius:18px; overflow:hidden;
+    box-shadow:0 12px 28px rgba(15,33,59,.26), 0 0 0 1px rgba(15,33,59,.10);
+  }
+  .shotimg img{display:block; width:100%; height:auto;}
+  .shotcap{min-width:0;}
+  .shothead{display:block; margin-top:2px; font-size:15.5px; color:var(--navy); font-weight:800; line-height:1.42; letter-spacing:-0.02em;}
+  .shotlist{margin-top:8px; display:grid; gap:5px;}
+  .shotlist li{display:flex; gap:8px; align-items:flex-start; font-size:13.8px; line-height:1.55; color:var(--body);}
+  .shotlist .n{flex:none; width:20px; height:20px; border-radius:50%; background:#E11D2E; color:#fff; font-size:11.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; margin-top:2px;}
+  .shotlist b{color:var(--navy); font-weight:800;}
+  .shotfoot{margin-top:9px; font-size:12.6px; line-height:1.55; color:var(--muted);}
+  .shotfoot b{color:var(--navy);}
+  .lockpill{display:inline-block; font-size:11px; font-weight:800; color:var(--muted); background:var(--fill); border:1px solid var(--line); border-radius:6px; padding:0 5px; line-height:1.5; vertical-align:1px;}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <img class="topbar-logo" src="../assets/withssaem-logo.png" alt="위드쌤 디지털 클래스" />
+    <span class="topbar-divider" aria-hidden="true"></span>
+    <span class="topbar-title">디지털 함께해요 <span class="by">(by 정주쌤)</span></span>
+    <span class="topbar-spacer"></span>
+    <a class="topbar-link" href="../2026-12-23-gemini-week1-3w/">1주차 실습 노트 →</a>
+  </div>
+</header>
+
+<section class="masthead">
+  <img class="hero-mark" src="../assets/withssaem-mark-gold.png" alt="" aria-hidden="true" />
+  <div class="masthead-inner">
+    <span class="kick">공통 기능 지도 · 2026년 12월 화면 기준</span>
+    <h1>제미나이 <span class="gold">전체 기능 지도</span>와<br />3주 총정리 로드맵</h1>
+    <p class="sub">1주차부터 3주차까지, 설명 + 시연 1~2개로 깔끔하게 정리하는 제미나이 사용 설명서예요. 화면에 보이는 메뉴가 어디에 있고, 언제 쓰는지, 최신 업데이트는 무엇인지 한 장에 담았습니다.</p>
+    <div class="hero-actions">
+      <button class="btn btn-gold" type="button" data-goto="2">3주 총정리 로드맵 보기</button>
+      <a class="btn btn-ghost" href="../2026-12-23-gemini-week1-3w/">1주차 실습 노트 바로가기 →</a>
+    </div>
+    <p class="meta-line">아래 탭을 눌러 ① 화면·메뉴 지도 → ② 비교·현장 꿀팁 → ③ 3주 총정리 로드맵 순서로 따라오세요.</p>
+  </div>
+</section>
+
+<nav class="tabbar" aria-label="전체 기능 지도 탭">
+  <div class="tabbar-inner" role="tablist" aria-label="전체 기능 지도 목차">
+    <button class="tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-tab="0">
+      <span class="tnum">탭 1</span>
+      <span class="tname">화면·메뉴 지도</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-tab="1">
+      <span class="tnum">탭 2</span>
+      <span class="tname">비교·현장 꿀팁</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-tab="2">
+      <span class="tnum">탭 3</span>
+      <span class="tname">3주 총정리 로드맵</span>
+    </button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ============================================ TAB 1 : 화면·메뉴 지도 -->
+  <section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+    <div class="wrap">
+      <div class="phead">
+        <span class="pnum">탭 1 · 화면·메뉴 전체 지도</span>
+        <h2>제미나이 화면에는 무엇이 있고, 언제 쓰나요?</h2>
+        <p>2026년 12월 제미나이 화면 기준이에요. 계정·요금제·기기에 따라 메뉴 순서와 이름이 조금 다를 수 있고, 보이는 이름으로 찾으면 됩니다.</p>
+      </div>
+
+      <!-- 01 입력창 4요소 -->
+      <section class="block" id="m1-01" data-jump="입력창 4요소" data-check="t1-01" aria-labelledby="h-01">
+        <div class="bhead"><span class="bnum">01</span><h3 id="h-01">입력창 4요소 — 첫 화면에서 이 4개만 먼저 알아요</h3></div>
+        <div class="grid grid-4">
+          <article class="tile">
+            <div class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></div>
+            <h4>＋ 버튼</h4>
+            <p>사진·파일을 올리고, 이미지 만들기·Canvas·Deep Research 같은 기능을 켜는 문이에요.</p>
+            <span class="mini">업로드 및 도구</span>
+          </article>
+          <article class="tile">
+            <div class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M9 21h6"/></svg></div>
+            <h4>마이크</h4>
+            <p>키보드 대신 말로 질문을 적어 넣어요. 타자가 느릴 때 아주 편해요.</p>
+            <span class="mini">음성 입력</span>
+          </article>
+          <article class="tile">
+            <div class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 10v4"/><path d="M8 7v10"/><path d="M12 4v16"/><path d="M16 7v10"/><path d="M20 10v4"/></svg></div>
+            <h4>라이브 (Live)</h4>
+            <p>전화하듯 말로 대화해요. 카메라로 보여 주거나 화면을 공유하면 그걸 보고 답해 줘요.</p>
+            <span class="mini">1주차 오늘 · 핵심 훑기</span>
+          </article>
+          <article class="tile">
+            <div class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15"/><path d="M15 4l4 4-4 4"/><path d="M20 16H5"/><path d="M9 12l-4 4 4 4"/></svg></div>
+            <h4>채팅 ↔ 태스크</h4>
+            <p>짧게 물어 답받기(채팅)와, 오래 걸리는 일을 맡겨 두기(태스크)를 골라요.</p>
+            <span class="mini">탭 2 비교표 참고</span>
+          </article>
+        </div>
+        <div class="note info">
+          <span class="nt">2026년 12월 달라진 점</span>
+          새로 생긴 <b>에이전트</b> 탭에서는 채팅과 태스크가 하나의 이어지는 대화로 합쳐져요. 일반 채팅 화면에서는 아직 채팅↔태스크 전환 버튼으로 골라요. 앞으로 일반 채팅에도 차차 합쳐집니다.
+        </div>
+
+      <div class="duo">
+      <figure class="shotcard">
+        <div class="shot-top"><span class="shottag free">무료 계정 · 실제 폰 화면</span><span class="shottag-sub">다크 테마</span></div>
+        <a class="shotimg" href="../assets/gemini-screens/free-01-home.png" target="_blank" rel="noopener" aria-label="무료 계정 첫 화면 — ① 왼쪽 메뉴, ② 모드 선택기, ③ 임시 채팅 연필, ④ 채팅·태스크와 ＋·마이크·라이브 크게 보기"><img src="../assets/gemini-screens/free-01-home.png" width="1134" height="2227" loading="lazy" alt="무료 계정 첫 화면 — ① 왼쪽 메뉴, ② 모드 선택기, ③ 임시 채팅 연필, ④ 채팅·태스크와 ＋·마이크·라이브" /></a>
+        <figcaption class="shotcap">
+          <b class="shothead">첫 화면 — 무료 계정</b>
+          <ul class="shotlist"><li><span class="n">1</span><div><b>왼쪽 메뉴 ≡</b> — 메뉴 열기</div></li><li><span class="n">2</span><div><b>모드 선택기 ∨</b> — 지금은 <b>자동 모드</b> 하나, 나머지는 잠금(유료)</div></li><li><span class="n">3</span><div><b>임시 채팅(연필 아이콘)</b> — 민감한 대화는 72시간까지만 보관</div></li><li><span class="n">4</span><div><b>채팅 ↔ 태스크</b> 전환과 입력창의 <b>＋ · 마이크 · 라이브</b></div></li></ul>
+          <p class="shotfoot">빨간 테두리의 <b>업그레이드</b> 버튼은 누르지 않아요. · 사진을 누르면 크게 볼 수 있어요.</p>
+        </figcaption>
+      </figure>
+      <figure class="shotcard paid">
+        <div class="shot-top"><span class="shottag paid">유료(AI Pro) 계정 · 실제 폰 화면</span><span class="shottag-sub">라이트 테마</span></div>
+        <a class="shotimg" href="../assets/gemini-screens/paid-01-home.png" target="_blank" rel="noopener" aria-label="유료 AI Pro 계정 첫 화면 — ① 왼쪽 메뉴, ② Gemini 헬륨 모드 선택기, ③ 임시 채팅 연필, ④ 채팅·태스크와 ＋·마이크·라이브 크게 보기"><img src="../assets/gemini-screens/paid-01-home.png" width="972" height="1872" loading="lazy" alt="유료 AI Pro 계정 첫 화면 — ① 왼쪽 메뉴, ② Gemini 헬륨 모드 선택기, ③ 임시 채팅 연필, ④ 채팅·태스크와 ＋·마이크·라이브" /></a>
+        <figcaption class="shotcap">
+          <b class="shothead">첫 화면 — 유료(AI Pro) 계정</b>
+          <ul class="shotlist"><li><span class="n">1</span><div><b>왼쪽 메뉴 ≡</b> — 메뉴 열기</div></li><li><span class="n">2</span><div><b>모드 선택기</b> — <b>Gemini 헬륨 ∨</b>처럼 지금 쓰는 모델이 보여요</div></li><li><span class="n">3</span><div><b>임시 채팅(연필 아이콘)</b> — 민감한 대화는 72시간까지만 보관</div></li><li><span class="n">4</span><div><b>채팅 ↔ 태스크</b> 전환과 입력창의 <b>＋ · 마이크 · 라이브</b></div></li></ul>
+          <p class="shotfoot">유료 계정에는 <b>업그레이드 버튼이 없어요</b>. 인사말의 이름(tyche님)은 흐리게 가렸어요.</p>
+        </figcaption>
+      </figure>
+      </div>
+      </section>
+
+      <!-- 02 왼쪽 메뉴 -->
+      <section class="block" id="m1-02" data-jump="왼쪽 메뉴" data-check="t1-02" aria-labelledby="h-02">
+        <div class="bhead"><span class="bnum">02</span><h3 id="h-02">왼쪽 메뉴(≡) 완전 정리 — 8가지</h3></div>
+        <p class="bdesc">≡ 를 누르면 나오는 메뉴예요. 위에서부터 순서대로 읽어 보세요. 오른쪽 딱지는 이 기능을 깊게 다루는 회차예요.</p>
+
+        <article class="mcard">
+          <div class="mtop">
+            <h4>에이전트 (Agent)</h4>
+            <span class="mtag">2026. 12. 14 출시 · 한국 포함 4개국 · 무료</span>
+            <span class="mtag where">1주차 · 2주차</span>
+          </div>
+          <p class="mlead">왼쪽 메뉴 맨 위의 <b>에이전트</b> 탭. 새 대화를 계속 만들지 않고, <b>하나의 이어지는 대화</b>에서 질문·진행 중인 계획·백그라운드 작업을 한꺼번에 처리해요. 개인화되고 능동적으로 움직이는 비서예요.</p>
+          <ul class="bullets">
+            <li><b>아침 브리핑:</b> Gmail·캘린더를 바탕으로 오늘 우선순위, 겹치는 일정, 주요 소식을 대화창에 정리해 줘요.</li>
+            <li><b>중요한 일만 알림:</b> 미납 청구서, 일정이 겹칠 때, 답장이 급한 메일, 아직 예약 못 한 렌터카처럼 빠뜨린 일을 알려 줘요.</li>
+            <li><b>백그라운드 작업:</b> 최대 15건까지 동시에 맡길 수 있어요. 진행 상황은 '활동'에서 보고, 메시지 전송·일정 변경·예약·결제는 꼭 내 확인을 받아요.</li>
+            <li><b>라이브에도:</b> 말로 맡기고 통화를 끊어도 작업을 계속해요. 카메라·화면으로 보여 주면 표나 문서로 정리해 줘요.</li>
+            <li><b>쓰려면:</b> 만 18세 이상 개인 Google 계정, Gmail·캘린더 연결(개인 인텔리전스)이 필요해요. 한국에서는 업체 전화·Google Pay 결제는 아직 빠져 있어요.</li>
+          </ul>
+        </article>
+
+        <article class="mcard">
+          <div class="mtop">
+            <h4>맞춤설정 (Customize)</h4>
+            <span class="mtag">2026. 10. 13 순차 적용 · 모든 요금제</span>
+            <span class="mtag where">1주차 · 2주차</span>
+          </div>
+          <p class="mlead">제미나이를 내 방식대로 바꾸는 것을 <b>한곳에서</b> 관리해요. 안에는 발견(추천), 커넥터(연결된 앱), 스킬 탭이 있어요.</p>
+          <ul class="bullets">
+            <li><b>답변 스타일·개인 인텔리전스:</b> 내가 원하는 말투·형식, 내 Gmail·캘린더·드라이브 같은 구글 앱 정보를 제미나이가 함께 이해하도록 설정해요. 처음엔 꺼져 있고, 켜기로 한 앱만 연결해요.</li>
+            <li><b>연결된 앱:</b> 40개 이상의 앱·서비스를 이어서 한 대화에서 일을 처리해요. 대화 중 @ 를 입력해 앱을 부를 수 있어요. 연결할 앱은 내가 고르고, 언제든 연결을 끊을 수 있어요.</li>
+            <li><b>스킬(Skills):</b> 자주 쓰는 지침을 저장해 두는 곳이에요(바로 아래 카드).</li>
+            <li><b>참고:</b> 메뉴는 전 세계·모든 요금제에 열려 있지만, 연결된 앱은 대부분 미국·영어 중심이라 한국 계정에서 보이는 목록은 다를 수 있어요.</li>
+          </ul>
+        </article>
+
+        <article class="mcard">
+          <div class="mtop">
+            <h4>스킬 (Skills)</h4>
+            <span class="mtag">2026. 9. 30 공개 · 구 Gems</span>
+            <span class="mtag where">1주차 오늘</span>
+          </div>
+          <p class="mlead">자주 쓰는 지침을 한 번 저장해 두고 <b>반복해서 쓰는 기능</b>이에요. 예: '내 말투로 블로그 초안 쓰기', '회의 준비 정리하기', '여러 관점 3가지로 답하기'.</p>
+          <ul class="bullets">
+            <li><b>부르기:</b> 입력창에 / 를 입력하고 스킬 이름을 써요(곧 @ 로 바뀔 예정). 질문과 맞으면 제미나이가 알맞은 스킬을 자동으로 골라 쓰기도 해요.</li>
+            <li><b>겹쳐 쓰기:</b> '내 말투' 스킬 + '기관 양식' 스킬처럼 여러 스킬을 한 번에 함께 쓸 수 있어요.</li>
+            <li><b>대화로 만들기:</b> 제미나이가 내 대화 내용을 보고 맞춤 스킬 초안을 만들어 주기도 해요.</li>
+            <li><b>아직 안 되는 것:</b> Canvas, Deep Research, 가이드 학습, 동영상·음악 만들기에는 스킬이 아직 함께 쓰이지 않아요.</li>
+          </ul>
+          <div class="note">
+            <span class="nt">Gem에서 스킬로 넘어가는 중이에요</span>
+            예전의 Gem은 스킬로 바뀌고 있어요. 개인 계정은 2026년 11월부터 스킬로 전환되며, 남아 있는 Gem은 스킬이 완전히 자리 잡을 때 자동으로 스킬로 옮겨져요. 직장·학교 계정은 2027년 3월·6월 순서예요. 화면에 'Gems'가 아직 보여도 정상이에요.
+          </div>
+        </article>
+
+        <article class="mcard">
+          <div class="mtop">
+            <h4>메모리 (Memory)</h4>
+            <span class="mtag">2026. 3. 26 이름 변경 · 구 '과거 채팅'</span>
+            <span class="mtag where">1주차 오늘</span>
+          </div>
+          <p class="mlead">'과거 채팅'이 <b>메모리</b>로 이름이 바뀌었어요. 예전 대화에서 배운 내 취향·관계·상황을 기억해 다음 대답에 활용해요.</p>
+          <ul class="bullets">
+            <li><b>다른 AI에서 옮겨 오기:</b> 설정의 '메모리 가져오기'에서 제미나이가 주는 질문을 다른 AI에 붙여넣고, 돌아온 답을 제미나이에 붙여넣으면 끝나요.</li>
+            <li><b>대화 기록 통째로:</b> 다른 AI의 대화 기록을 ZIP 파일(최대 5GB)로 올려 이어서 쓸 수도 있어요.</li>
+            <li><b>내가 관리:</b> 기억한 내용은 언제든 보고 지울 수 있어요.</li>
+          </ul>
+        </article>
+
+        <div class="mlist" aria-label="나머지 왼쪽 메뉴 4가지">
+          <div class="mrow">
+            <div class="mname">라이브러리 <span class="mtag where">2주차</span></div>
+            <div class="mdesc">내가 만든 문서·그림·영상(Canvas 결과물 등)을 모아 보는 곳이에요.</div>
+          </div>
+          <div class="mrow">
+            <div class="mname">동영상 <span class="mtag where">2주차 · 유료</span></div>
+            <div class="mdesc">'동영상 만들기'로 바로 가는 자리예요. 유료 요금제에서 열려요.</div>
+          </div>
+          <div class="mrow">
+            <div class="mname">Notebooks <span class="mtag where">3주차</span></div>
+            <div class="mdesc">자료와 대화를 한 주제로 묶어 두는 노트북이에요(예전 NotebookLM). 3주차에 깊게 다뤄요.</div>
+          </div>
+          <div class="mrow">
+            <div class="mname">예약 (Scheduled) <span class="mtag where">2주차</span></div>
+            <div class="mdesc">정해 둔 시간에 태스크를 다시 실행해 주는 예약이에요. 대화에서 시간을 함께 말해 만들거나 예약 화면에서 만들어요. 요금제에 따라 개수·횟수가 달라요.</div>
+          </div>
+        </div>
+
+      <div class="duo">
+      <figure class="shotcard">
+        <div class="shot-top"><span class="shottag free">무료 계정 · 실제 폰 화면</span><span class="shottag-sub">다크 테마</span></div>
+        <a class="shotimg" href="../assets/gemini-screens/free-02-menu.png" target="_blank" rel="noopener" aria-label="무료 계정 왼쪽 메뉴 — ① 에이전트 신규, ② 라이브러리, ③ 이미지, ④ 예약, ⑤ 맞춤설정, ⑥ 동영상, ⑦ Notebooks, ⑧ 설정 크게 보기"><img src="../assets/gemini-screens/free-02-menu.png" width="1134" height="2227" loading="lazy" alt="무료 계정 왼쪽 메뉴 — ① 에이전트 신규, ② 라이브러리, ③ 이미지, ④ 예약, ⑤ 맞춤설정, ⑥ 동영상, ⑦ Notebooks, ⑧ 설정" /></a>
+        <figcaption class="shotcap">
+          <b class="shothead">왼쪽 메뉴(≡) — 무료 계정</b>
+          <ul class="shotlist"><li><span class="n">1</span><div><b>에이전트</b> <span style='color:var(--gold-deep); font-weight:800;'>[신규]</span> — 하나의 이어지는 비서 대화</div></li><li><span class="n">2</span><div><b>라이브러리</b> — 내가 만든 문서·그림·영상 모아 보기</div></li><li><span class="n">3</span><div><b>이미지</b> — 내가 만든 이미지 모아 보기</div></li><li><span class="n">4</span><div><b>예약</b> — 정해 둔 시간에 태스크 다시 실행</div></li><li><span class="n">5</span><div><b>맞춤설정</b> — 답변 스타일·개인 인텔리전스·연결된 앱·스킬</div></li><li><span class="n">6</span><div><b>동영상</b> — 영상 만들기(유료)</div></li><li><span class="n">7</span><div><b>Notebooks · ＋ 새 노트북</b> — 자료 묶음 노트북(구 NotebookLM)</div></li><li><span class="n">8</span><div><b>설정(톱니)</b> — 사용량 한도·개인 인텔리전스 확인</div></li></ul>
+          <p class="shotfoot">계정·업데이트 시점에 따라 메뉴 이름이 조금 다를 수 있어요. 보이는 이름으로 찾으면 됩니다.</p>
+        </figcaption>
+      </figure>
+      <figure class="shotcard paid">
+        <div class="shot-top"><span class="shottag paid">유료(AI Pro) 계정 · 실제 폰 화면</span><span class="shottag-sub">라이트 테마</span></div>
+        <a class="shotimg" href="../assets/gemini-screens/paid-02-menu.png" target="_blank" rel="noopener" aria-label="유료 AI Pro 계정 왼쪽 메뉴 — ① 에이전트 신규, ② 라이브러리, ③ 이미지, ④ 예약, ⑤ 맞춤설정, ⑥ 동영상, ⑦ Notebooks, ⑧ 설정 크게 보기"><img src="../assets/gemini-screens/paid-02-menu.png" width="972" height="1872" loading="lazy" alt="유료 AI Pro 계정 왼쪽 메뉴 — ① 에이전트 신규, ② 라이브러리, ③ 이미지, ④ 예약, ⑤ 맞춤설정, ⑥ 동영상, ⑦ Notebooks, ⑧ 설정" /></a>
+        <figcaption class="shotcap">
+          <b class="shothead">왼쪽 메뉴(≡) — 유료(AI Pro) 계정</b>
+          <ul class="shotlist"><li><span class="n">1</span><div><b>에이전트</b> <span style='color:var(--gold-deep); font-weight:800;'>[신규]</span> — 하나의 이어지는 비서 대화</div></li><li><span class="n">2</span><div><b>라이브러리</b> — 내가 만든 문서·그림·영상 모아 보기</div></li><li><span class="n">3</span><div><b>이미지</b> — 내가 만든 이미지 모아 보기</div></li><li><span class="n">4</span><div><b>예약</b> — 정해 둔 시간에 태스크 다시 실행</div></li><li><span class="n">5</span><div><b>맞춤설정</b> — 답변 스타일·개인 인텔리전스·연결된 앱·스킬</div></li><li><span class="n">6</span><div><b>동영상</b> — 영상 만들기(유료)</div></li><li><span class="n">7</span><div><b>Notebooks · ＋ 새 노트북</b> — 자료 묶음 노트북(구 NotebookLM)</div></li><li><span class="n">8</span><div><b>설정(톱니)</b> — 사용량 한도·개인 인텔리전스 확인</div></li></ul>
+          <p class="shotfoot">구성은 무료와 같고, 하단에 <b>업그레이드 버튼이 없어요</b>. 노트북 목록만 계정마다 달라요.</p>
+        </figcaption>
+      </figure>
+      </div>
+      </section>
+
+      <!-- 03 모드 선택기 -->
+      <section class="block" id="m1-03" data-jump="모드 선택기" data-check="t1-03" aria-labelledby="h-03">
+        <div class="bhead"><span class="bnum">03</span><h3 id="h-03">상단 모드 선택기 — 자동 모드 vs 잠금 표시 모델</h3></div>
+        <p class="bdesc">입력창 쪽에 지금 쓰는 모드·모델 이름이 보여요. 무료 계정은 '자동 모드'만 보여도 정상이에요.</p>
+        <div class="grid grid-2">
+          <article class="opt highlight">
+            <h4>자동 모드 (Auto) <span class="obadge gold">무료 기본</span></h4>
+            <p>모든 요금제에서 쓸 수 있어요. 질문마다 제미나이가 알맞은 모델(Helium 또는 빠른 경량 모델)과 생각 깊이를 알아서 골라요. 사용량을 아껴 줘요.</p>
+          </article>
+          <article class="opt">
+            <h4>잠금 표시 모델 <span class="obadge">유료 구독자</span></h4>
+            <p>내가 직접 모델을 고르고, 사고 수준(낮음·보통·높음)을 정해요. 높을수록 꼼꼼하지만 사용량을 더 써요.</p>
+            <div class="planlines">
+              <div class="planline"><span>일상생활 지원</span><span>헬륨 · AI Plus</span></div>
+              <div class="planline"><span>심층 분석</span><span>Neon · AI Pro</span></div>
+              <div class="planline"><span>코드 및 복잡한 작업</span><span>카본 · AI Ultra</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="note info">
+          <span class="nt">모델 이름이 바뀌었어요 · 업데이트 vs 업그레이드</span>
+          2026년 12월 18일부터 Helium이 Hydrogen 자리를 이어받았어요. 무료 계정은 모델 메뉴에 '자동 모드'만 보이고 다른 모델에는 자물쇠가 붙어 있어요. 실제 폰에는 <b>일상생활 지원(헬륨) · 심층 분석(Neon) · 코드 및 복잡한 작업(카본)</b>으로 보여요 — 유료(AI Pro)는 헬륨·Neon까지 열리고, 카본은 AI Ultra 전용이에요. 화면의 파란 <b>업그레이드</b>는 '유료로 신분 상승'이라는 소리이고, <b>업데이트</b>는 기능이 새로 좋아진 것이라 기억하면 쉬워요. 업그레이드 버튼은 누르지 않아요.
+        </div>
+
+        <div class="tbl" role="table" aria-label="질문별 모드 추천" style="margin-top:10px;">
+          <div class="trow th c2" role="row"><span class="tc" role="columnheader">이런 질문이면</span><span class="tc" role="columnheader">이렇게 쓰세요</span></div>
+          <div class="trow c2" role="row">
+            <div class="tc key" role="cell"><span class="sl">질문</span>날씨·간단한 검색·짧은 요약·상식</div>
+            <div class="tc" role="cell"><b>자동 모드</b>로 충분해요. 빠르고 사용량을 아껴요.</div>
+          </div>
+          <div class="trow c2" role="row">
+            <div class="tc key" role="cell"><span class="sl">질문</span>여행 일정·비교표·긴 안내문 초안·복잡한 계산</div>
+            <div class="tc" role="cell">자동 모드부터 써 보고, 더 깊게 파고들 때는 <b>잠금 모델 + 사고 수준 높음</b>(유료)을 써요.</div>
+          </div>
+          <div class="trow c2" role="row">
+            <div class="tc key" role="cell"><span class="sl">질문</span>급하게 짧게 끝내고 싶을 때</div>
+            <div class="tc" role="cell">유료 모델을 골랐다면 <b>사고 수준 낮음</b>.</div>
+          </div>
+          <div class="trow c2" role="row">
+            <div class="tc key" role="cell"><span class="sl">질문</span>꼼꼼히 따지고 검토할 때</div>
+            <div class="tc" role="cell">유료 모델을 골랐다면 <b>사고 수준 높음</b>.</div>
+          </div>
+        </div>
+
+      <div class="duo">
+      <figure class="shotcard">
+        <div class="shot-top"><span class="shottag free">무료 계정 · 실제 폰 화면</span><span class="shottag-sub">다크 테마</span></div>
+        <a class="shotimg" href="../assets/gemini-screens/free-03-mode.png" target="_blank" rel="noopener" aria-label="무료 계정 모드 선택기 — ① 자동 모드(무료, 체크), ② 잠금 일상생활 지원 헬륨, ③ 잠금 심층 분석 Neon, ④ 잠금 코드 및 복잡한 작업 카본 크게 보기"><img src="../assets/gemini-screens/free-03-mode.png" width="1134" height="2227" loading="lazy" alt="무료 계정 모드 선택기 — ① 자동 모드(무료, 체크), ② 잠금 일상생활 지원 헬륨, ③ 잠금 심층 분석 Neon, ④ 잠금 코드 및 복잡한 작업 카본" /></a>
+        <figcaption class="shotcap">
+          <b class="shothead">모드 선택기 — 무료 계정</b>
+          <ul class="shotlist"><li><span class="n">1</span><div><b>자동 모드 ✓</b> — 무료 계정에서 열려 있는 유일한 모드. 질문마다 알맞게 골라요.</div></li><li><span class="n">2</span><div><span class='lockpill'>잠금</span> <b>일상생활 지원 — 헬륨</b> (Helium)</div></li><li><span class="n">3</span><div><span class='lockpill'>잠금</span> <b>심층 분석 — Neon</b></div></li><li><span class="n">4</span><div><span class='lockpill'>잠금</span> <b>코드 및 복잡한 작업 — 카본</b> (Carbon)</div></li></ul>
+          <p class="shotfoot">자물쇠 = 무료 계정은 사용할 수 없음. 눌러도 업그레이드 안내만 나와요.</p>
+        </figcaption>
+      </figure>
+      <figure class="shotcard paid">
+        <div class="shot-top"><span class="shottag paid">유료(AI Pro) 계정 · 실제 폰 화면</span><span class="shottag-sub">라이트 테마</span></div>
+        <a class="shotimg" href="../assets/gemini-screens/paid-03-mode.png" target="_blank" rel="noopener" aria-label="유료 AI Pro 계정 모드 선택기 — ① 자동 모드, ② 일상생활 지원 헬륨 신규 선택됨, ③ 심층 분석 Neon, ④ 잠금 코드 및 복잡한 작업 카본, ⑤ 사고 수준 크게 보기"><img src="../assets/gemini-screens/paid-03-mode.png" width="972" height="1872" loading="lazy" alt="유료 AI Pro 계정 모드 선택기 — ① 자동 모드, ② 일상생활 지원 헬륨 신규 선택됨, ③ 심층 분석 Neon, ④ 잠금 코드 및 복잡한 작업 카본, ⑤ 사고 수준" /></a>
+        <figcaption class="shotcap">
+          <b class="shothead">모드 선택기 — 유료(AI Pro) 계정</b>
+          <ul class="shotlist"><li><span class="n">1</span><div><b>자동 모드</b> — 질문마다 알아서 조절</div></li><li><span class="n">2</span><div><b>✓ 일상생활 지원 — 헬륨</b> <span style='color:var(--gold-deep); font-weight:800;'>[신규]</span> (지금 선택됨)</div></li><li><span class="n">3</span><div><b>심층 분석 — Neon</b> — 체크가 풀려 있어 직접 고를 수 있어요</div></li><li><span class="n">4</span><div><span class='lockpill'>잠금</span> <b>코드 및 복잡한 작업 — 카본</b> — AI Ultra 전용</div></li><li><span class="n">5</span><div><b>사고 수준 ∨</b> — 펼쳐서 낮음·보통·높음을 고를 수 있어요</div></li></ul>
+          <p class="shotfoot">AI Pro는 헬륨·Neon까지, 카본은 AI Ultra 전용. 2026. 12. 18부터 헬륨이 Hydrogen 자리를 이어받았어요.</p>
+        </figcaption>
+      </figure>
+      </div>
+      </section>
+
+      <!-- 04 ＋ 메뉴 8가지 -->
+      <section class="block" id="m1-04" data-jump="＋ 메뉴 8가지" data-check="t1-04" aria-labelledby="h-04">
+        <div class="bhead"><span class="bnum">04</span><h3 id="h-04">＋ 버튼 안의 8가지 — 3주 동안 어디까지 가나요?</h3></div>
+        <p class="bdesc">＋ 를 누르면 나오는 도구예요. 오른쪽 딱지로 3주 중 어느 주차에 깊게 파는지 표시했어요.</p>
+        <div class="grid grid-4">
+          <article class="pm">
+            <div class="pmtop"><h4>사진·카메라</h4><span class="week now">1주차 · 오늘</span></div>
+            <p>사진을 찍거나 올려서 사진 속 글·물건·풍경을 읽고 물어봐요.</p>
+          </article>
+          <article class="pm">
+            <div class="pmtop"><h4>파일</h4><span class="week next">1주차 기본 · 3주차 소스</span></div>
+            <p>PDF·문서·표를 올려 요약하고 내용을 물어봐요. 3주차 제미나이 노트북 소스로도 이어져요.</p>
+          </article>
+          <article class="pm">
+            <div class="pmtop"><h4>이미지 만들기</h4><span class="week next">2주차</span></div>
+            <p>말로 설명하면 그림·사진을 만들어 줘요. 무료 계정도 쓸 수 있어요.</p>
+          </article>
+          <article class="pm">
+            <div class="pmtop"><h4>동영상 만들기</h4><span class="week next">2주차 · 유료</span></div>
+            <p>앱 표기 그대로 <b>Veo로 생성하기</b> — 10초 안팎의 짧은 영상이에요. 무료 계정에는 [업그레이드]가 붙고, 유료(AI Pro)에서는 '동영상 만들기 — 아이디어 실현하기'로 열려요. 예전 Veo 자리는 지금 Gemini Omni 모델이에요.</p>
+          </article>
+          <article class="pm">
+            <div class="pmtop"><h4>음악 만들기</h4><span class="week next">2주차</span></div>
+            <p>가사와 분위기를 말하면 노래·음악을 만들어 줘요.</p>
+          </article>
+          <article class="pm">
+            <div class="pmtop"><h4>Canvas</h4><span class="week next">2주차</span></div>
+            <p>옆 화면에 문서·슬라이드·코드를 띄워 놓고 함께 고쳐요.</p>
+          </article>
+          <article class="pm">
+            <div class="pmtop"><h4>Deep Research</h4><span class="week next">1주차</span></div>
+            <p>여러 웹 자료를 찾아 읽고, 출처가 붙은 보고서로 정리해 줘요.</p>
+          </article>
+          <article class="pm">
+            <div class="pmtop"><h4>가이드 학습</h4><span class="week next">1주차</span></div>
+            <p>답을 바로 주지 않고, 단계별로 차근차근 가르쳐 줘요.</p>
+          </article>
+        </div>
+        <div class="note">
+          <span class="nt">메뉴가 조금 달라도 괜찮아요</span>
+          계정·요금제·기기에 따라 메뉴 순서와 이름이 조금 다르고, 무료 계정은 동영상 만들기에 자물쇠가 붙어 있을 수 있어요. 보이는 이름으로 찾으면 돼요.
+        </div>
+
+      <div class="duo">
+      <figure class="shotcard">
+        <div class="shot-top"><span class="shottag free">무료 계정 · 실제 폰 화면</span><span class="shottag-sub">다크 테마</span></div>
+        <a class="shotimg" href="../assets/gemini-screens/free-04-plus.png" target="_blank" rel="noopener" aria-label="무료 계정 ＋ 메뉴 — ① 사진, ② 카메라, ③ 이미지 만들기, ④ 동영상 Veo로 생성하기 업그레이드, ⑤ 음악 만들기, ⑥ Canvas, ⑦ Deep Research, ⑧ 가이드 학습 크게 보기"><img src="../assets/gemini-screens/free-04-plus.png" width="1134" height="2227" loading="lazy" alt="무료 계정 ＋ 메뉴 — ① 사진, ② 카메라, ③ 이미지 만들기, ④ 동영상 Veo로 생성하기 업그레이드, ⑤ 음악 만들기, ⑥ Canvas, ⑦ Deep Research, ⑧ 가이드 학습" /></a>
+        <figcaption class="shotcap">
+          <b class="shothead">＋ 메뉴 — 무료 계정</b>
+          <ul class="shotlist"><li><span class="n">1</span><div><b>사진</b> · <b>카메라</b> — 오늘 실습에서 쓸 도구</div></li><li><span class="n">2</span><div><b>이미지 만들기</b> — 말로 설명해 그림 만들기</div></li><li><span class="n">3</span><div><b>동영상 — Veo로 생성하기</b> <span style='color:#E11D2E; font-weight:800;'>[업그레이드]</span> (유료)</div></li><li><span class="n">4</span><div><b>음악 만들기</b> · <b>Canvas</b></div></li><li><span class="n">5</span><div><b>Deep Research</b> · <b>가이드 학습</b>(맨 아래)</div></li></ul>
+          <p class="shotfoot">무료 계정에서 [업그레이드] 표시가 붙은 건 <b>동영상</b>뿐이에요. 나머지는 눌러볼 수 있고 사용 한도가 있어요.</p>
+        </figcaption>
+      </figure>
+      <figure class="shotcard paid">
+        <div class="shot-top"><span class="shottag paid">유료(AI Pro) 계정 · 실제 폰 화면</span><span class="shottag-sub">라이트 테마</span></div>
+        <a class="shotimg" href="../assets/gemini-screens/paid-04-plus.png" target="_blank" rel="noopener" aria-label="유료 AI Pro 계정 ＋ 메뉴 — ① 사진, ② 카메라, ③ 이미지 만들기, ④ 동영상 만들기 아이디어 실현하기, ⑤ 음악 만들기, ⑥ Canvas, ⑦ Deep Research, ⑧ 가이드 학습 크게 보기"><img src="../assets/gemini-screens/paid-04-plus.png" width="972" height="1872" loading="lazy" alt="유료 AI Pro 계정 ＋ 메뉴 — ① 사진, ② 카메라, ③ 이미지 만들기, ④ 동영상 만들기 아이디어 실현하기, ⑤ 음악 만들기, ⑥ Canvas, ⑦ Deep Research, ⑧ 가이드 학습" /></a>
+        <figcaption class="shotcap">
+          <b class="shothead">＋ 메뉴 — 유료(AI Pro) 계정</b>
+          <ul class="shotlist"><li><span class="n">1</span><div><b>사진</b> · <b>카메라</b> — 오늘 실습에서 쓸 도구</div></li><li><span class="n">2</span><div><b>이미지 만들기</b> — 말로 설명해 그림 만들기</div></li><li><span class="n">3</span><div><b>동영상 만들기 — 아이디어 실현하기</b> — 업그레이드 표시 없음!</div></li><li><span class="n">4</span><div><b>음악 만들기</b> · <b>Canvas</b></div></li><li><span class="n">5</span><div><b>Deep Research</b> · <b>가이드 학습</b>(맨 아래)</div></li></ul>
+          <p class="shotfoot">유료(AI Pro)는 동영상이 <b>동영상 만들기 — 아이디어 실현하기</b>로 열려요. 무료 화면의 'Veo로 생성하기 [업그레이드]'와 비교해 보세요.</p>
+        </figcaption>
+      </figure>
+      </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============================================ TAB 2 : 비교·현장 꿀팁 -->
+  <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+    <div class="wrap">
+      <div class="phead">
+        <span class="pnum">탭 2 · 핵심 비교 &amp; 현장 꿀팁</span>
+        <h2>채팅 · 태스크 · 에이전트, 그리고 수업에서 바로 쓰는 꿀팁</h2>
+        <p>가장 헷갈리는 세 가지를 나란히 놓고 보고, 실제 수업에서 알려 준 현장 꿀팁 3가지를 정리했어요.</p>
+      </div>
+
+      <!-- 01 3줄 비교표 -->
+      <section class="block" id="m2-01" data-jump="3가지 비교" data-check="t2-01" aria-labelledby="h-11">
+        <div class="bhead"><span class="bnum">01</span><h3 id="h-11">핵심 비교 — 채팅 vs 태스크 vs 에이전트</h3></div>
+        <div class="tbl" role="table" aria-label="채팅 태스크 에이전트 비교">
+          <div class="trow c3 th" role="row"><span class="tc" role="columnheader">구분</span><span class="tc" role="columnheader">한 줄 정의</span><span class="tc" role="columnheader">이럴 때 · 시작하는 곳</span></div>
+          <div class="trow c3" role="row">
+            <div class="tc key" role="cell">채팅 <span style="font-weight:700; color:var(--muted); font-size:13px;">Chat</span></div>
+            <div class="tc" role="cell"><span class="sl">정의</span>묻고 답하는 기본 대화</div>
+            <div class="tc" role="cell"><span class="sl">이럴 때</span>바로 답이 필요한 질문, 글 초안, 아이디어 정리.<span class="sub">시작: 새 채팅에서 질문 입력</span></div>
+          </div>
+          <div class="trow c3" role="row">
+            <div class="tc key" role="cell">태스크 <span style="font-weight:700; color:var(--muted); font-size:13px;">Task</span></div>
+            <div class="tc" role="cell"><span class="sl">정의</span>시간이 걸리는 일을 맡기고 알림 받기</div>
+            <div class="tc" role="cell"><span class="sl">이럴 때</span>이메일·자료 정리, 여행 일정, 되풀이 조사처럼 여러 단계 일.<span class="sub">2026. 11. 17 한국 무료 · 백그라운드 처리 · 최대 15건 동시<br />시작: 화면의 채팅↔태스크 전환 버튼</span></div>
+          </div>
+          <div class="trow c3" role="row">
+            <div class="tc key" role="cell">에이전트 <span style="font-weight:700; color:var(--muted); font-size:13px;">Agent</span></div>
+            <div class="tc" role="cell"><span class="sl">정의</span>하나의 대화에서 비서처럼 이어서</div>
+            <div class="tc" role="cell"><span class="sl">이럴 때</span>아침 브리핑, 일정 충돌·미납 청구서 알림, 채팅과 태스크를 한 흐름에.<span class="sub">2026. 12. 14 한국 포함 4개국 무료<br />시작: 왼쪽 메뉴 ≡ → 에이전트</span></div>
+          </div>
+        </div>
+        <div class="summary-strip">짧게 묻고 답받기 = <b>채팅</b> · 오래 걸리는 일 맡기기 = <b>태스크</b> · 하루 전체를 비서처럼 = <b>에이전트</b></div>
+      </section>
+
+      <!-- 02 현장 꿀팁 3 -->
+      <section class="block" id="m2-02" data-jump="현장 꿀팁 3가지" data-check="t2-02" aria-labelledby="h-12">
+        <div class="bhead"><span class="bnum">02</span><h3 id="h-12">현장 꿀팁 3가지 — 수업에서 꼭 알려 주는 것</h3></div>
+        <p class="bdesc">실제 수업 시간에 강사가 먼저 짚어 주면 좋은 안전·절약 습관 세 가지예요.</p>
+        <div class="grid grid-3">
+          <article class="tipcard">
+            <span class="tipno">1</span>
+            <h4>임시 채팅 (연필 아이콘) — 72시간</h4>
+            <p class="tlead">새 채팅 옆 <b>연필(⋯ 옆) 아이콘</b>을 누르면 '임시 채팅'이 열려요. 민감한 대화는 저장되지 않게 할 때 써요. 제미나이는 사용자 안전을 위해 <b>72시간까지만</b> 보관하고, 그 뒤에는 흔적도 없이 삭제해요.</p>
+            <p class="tfoot">이럴 때: 남에게 보이면 안 되는 상담·개인 이야기</p>
+          </article>
+          <article class="tipcard">
+            <span class="tipno">2</span>
+            <h4>설정 → 사용량 한도 — 새 창으로 갈아타기</h4>
+            <p class="tlead"><b>설정 → 사용량 한도</b>에서 지금 쓴 양과 초기화 시간, 주간 한도를 볼 수 있어요. 대화가 길어지면 한도 소모가 커지니 <b>주제가 바뀌면 새 창</b>으로 갈아타세요. 질문은 한꺼번에 구체적으로 쓰는 게 횟수를 아껴요.</p>
+            <p class="tfoot">한도에 닿으면 몇 시간 뒤 자동으로 다시 채워져요</p>
+          </article>
+          <article class="tipcard">
+            <span class="tipno">3</span>
+            <h4>태스크 안전 체크 — 인계받기 → 반환하기</h4>
+            <p class="tlead"><b>쿠팡·네이버 쇼핑·아마존</b> 장바구니는 보안상 자동 접속이 차단돼요. 로그인이 필요하면 <b>직접 제어(인계받기)</b>로 내가 로그인하고, <b>반환하기</b>로 다시 맡겨요. 결제·글 발행·메일 발송은 꼭 내가 확인해요.</p>
+            <p class="tfoot">아이디·비밀번호는 AI에게 알려 주지 않아요</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03 무료 vs 유료 -->
+      <section class="block" id="m2-03" data-jump="무료 vs 유료" data-check="t2-03" aria-labelledby="h-13">
+        <div class="bhead"><span class="bnum">03</span><h3 id="h-13">무료 vs 유료 한 줄 정리</h3></div>
+        <div class="card">
+          <ul class="bullets" style="margin-top:0;">
+            <li><b>무료로 되는 것:</b> 자동 모드, 태스크, 에이전트, 스킬, 연결된 앱(일부), 이미지·음악 만들기, Canvas, Deep Research.</li>
+            <li><b>유료에서 열리는 것:</b> 동영상 만들기, 예약된 작업, 일일 브리핑, 나노 바나나 프로로 이미지 다시 만들기, 신기능 우선 이용.</li>
+            <li><b>사용 한도:</b> 무료도 5시간마다 갱신되는 사용 한도와 주간 한도가 있어요. 한도에 닿으면 가벼운 모델로 계속 답해 줘요.</li>
+            <li><b>업데이트 vs 업그레이드:</b> 업데이트는 기능이 새로 좋아진 것, 업그레이드는 무료에서 유료로 가는 '신분 상승'. 화면의 파란 업그레이드는 누르지 않아요.</li>
+          </ul>
+        </div>
+        <div class="note">
+          <span class="nt">근거와 기준</span>
+          Google Gemini 공식 출시 노트와 도움말 기준 — 에이전트 2026. 12. 14, 태스크 2026. 11. 17, 맞춤설정 2026. 10. 13, 스킬 2026. 9. 30, 메모리 2026. 3. 26 (2026. 12. 22 확인). 요금제와 기능은 시기에 따라 달라질 수 있어요. 화면에 보이는 메뉴와 안내를 기준으로 따라오세요.
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ============================================ TAB 3 : 3주 총정리 로드맵 -->
+  <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+    <div class="wrap">
+      <div class="phead">
+        <span class="pnum">탭 3 · 3주 총정리 커리큘럼 로드맵</span>
+        <h2>한눈에 보는 3주 총정리 여정</h2>
+        <p>이미 제미나이를 한 번 배우신 분들을 위해, 3주 동안 최신 업데이트와 전체 기능을 설명 + 시연 1~2개로 깔끔하게 정리합니다. 나머지 복습·실습은 녹화본과 실습 노트(HTML)로 각자 편하게 해 보세요.</p>
+      </div>
+
+      <section class="block" id="m3-01" data-check="t3-01" style="margin-top:16px;">
+        <div class="bhead"><span class="bnum">01</span><h3 id="h-30">3주 총정리 로드맵 카드 3장 — 주차별로 내 것으로 만들기</h3></div>
+      <div class="roadmap">
+        <article class="wk cur" id="wk-1" data-jump="1주차">
+          <span class="wkh" aria-hidden="true">1</span>
+          <div class="wk-top">
+            <span class="wknum">1주차</span>
+            <span class="wkdate">2026. 12. 23 (수) · 오늘</span>
+          </div>
+          <h4>전체 기능 지도 &amp; 최신 업데이트</h4>
+          <p class="wksub">오늘 바뀐 것부터 먼저 짚어요. 입력창 4요소·왼쪽 메뉴 8가지·＋ 메뉴 8종, 에이전트·태스크·맞춤설정·스킬(구 Gems)·메모리, 무료 vs 유료(헬륨·Neon·카본·사고 수준), 4요소 질문 설계(★ 시연 1), 사진 분석(★ 시연 2), Gemini Live·카메라·화면 공유, Deep Research·가이드 학습까지 핵심만 훑어요.</p>
+          <div class="chips">
+            <span class="chip">전체 기능 지도</span><span class="chip">최신 업데이트(에이전트·태스크·맞춤설정·스킬·메모리)</span><span class="chip">무료 vs 유료</span><span class="chip">4요소 질문 설계</span><span class="chip">★ 시연 1 · A vs B</span><span class="chip">★ 시연 2 · 사진 분석</span><span class="chip">Live·카메라·화면 공유</span><span class="chip">Deep Research·가이드 학습</span>
+          </div>
+          <p class="out"><b>목표 산출물</b>내 화면 지도 완성 · 시연 2개 따라 하기 · 녹화본·실습 노트로 나머지 복사 카드 자습</p>
+          <a class="golink" href="../2026-12-23-gemini-week1-3w/">1주차 실습 노트 바로가기 <span>→</span></a>
+        </article>
+
+        <article class="wk" id="wk-2" data-jump="2주차">
+          <span class="wkh" aria-hidden="true">2</span>
+          <div class="wk-top">
+            <span class="wknum">2주차</span>
+            <span class="wkdate">다음 주 · 2회차</span>
+          </div>
+          <h4>창작 3종 · Canvas · 연결된 앱 · 태스크 실전</h4>
+          <p class="wksub">이미지·음악·동영상(Veo/Omni) 창작 3종과 Canvas를 한 번에 훑고, 연결된 앱(워크스페이스)과 태스크 실전 시연으로 넘어가요. 쿠팡·네이버가 차단될 때 인계받기 → 반환하기로 내가 로그인하는 모습도 직접 보여 드려요.</p>
+          <div class="chips">
+            <span class="chip">창작 3종(이미지·음악·동영상[Veo/Omni])</span><span class="chip">Canvas 집중</span><span class="chip">연결된 앱(워크스페이스)</span><span class="chip">태스크 실전 시연</span><span class="chip">인계받기 → 반환하기</span><span class="chip">쿠팡·네이버 차단</span>
+          </div>
+          <p class="out"><b>목표 산출물</b>내 이미지 1장·노래 1곡 · Canvas 문서 1편 · 연결된 앱 점검 · 태스크 1건 인계·반환 시연 확인</p>
+        </article>
+
+        <article class="wk" id="wk-3" data-jump="3주차">
+          <span class="wkh" aria-hidden="true">3</span>
+          <div class="wk-top">
+            <span class="wknum">3주차</span>
+            <span class="wkdate">그다음 주 · 3회차 · 마무리</span>
+          </div>
+          <h4>제미나이 노트북(구 NotebookLM) 총정리</h4>
+          <p class="wksub">노트북에 자료를 넣고 근거 번호표로 확인하는 법, 스튜디오의 네 컷 만화·인포그래픽·오디오 오버뷰·슬라이드·바나나 NL, 공유 권한까지 싹 정리하고 3주 총정리 Q&amp;A로 마무리해요.</p>
+          <div class="chips">
+            <span class="chip">소스 3종(PDF·유튜브·복사 텍스트)</span><span class="chip">근거 번호표</span><span class="chip">스튜디오: 네 컷 만화·인포그래픽</span><span class="chip">오디오 오버뷰·슬라이드·바나나 NL</span><span class="chip">공유 권한</span><span class="chip">3주 총정리 Q&amp;A</span>
+          </div>
+          <p class="out"><b>목표 산출물</b>내 자료 노트북 1개 · 스튜디오 결과물 2종 · 공유 링크 1개 · 3주 총정리</p>
+        </article>
+      </div>
+      </section>
+
+      <section class="block" id="m3-02" data-jump="평생 저장 꺼내기" aria-labelledby="h-31">
+        <div class="bhead"><span class="bnum">02</span><h3 id="h-31">수업 노트 평생 저장 &amp; 꺼내 보는 법</h3></div>
+        <div class="grid grid-2">
+          <article class="mcard" style="margin-top:0;">
+            <div class="mtop"><h4>PC (크롬)</h4><span class="mtag">Ctrl + D</span></div>
+            <ul class="bullets">
+              <li>링크를 열고 <b>Ctrl + D</b> → <b>북마크 바</b>에 저장</li>
+              <li>또는 주소창 오른쪽 <b>⋮ → 바로가기 만들기</b></li>
+            </ul>
+          </article>
+          <article class="mcard" style="margin-top:0;">
+            <div class="mtop"><h4>스마트폰</h4><span class="mtag">홈 화면에 추가</span></div>
+            <ul class="bullets">
+              <li>카톡에서 <b>다른 브라우저로 열기</b></li>
+              <li><b>크롬</b> ⋮ → <b>홈 화면에 추가</b></li>
+              <li><b>삼성 인터넷</b> ≡ → 현재 페이지 추가 → 홈 화면</li>
+              <li><b>아이폰</b> 공유(□↑) → 홈 화면에 추가</li>
+            </ul>
+          </article>
+        </div>
+        <div class="note info" style="margin-top:10px;">
+          <span class="nt">카톡 꿀팁 — 나와의 채팅 + 공지</span>
+          <b>나와의 채팅</b>에 수업 링크 모음 글을 올리고 <b>공지</b>로 걸어 두세요. 새 자료가 생길 때마다 공지에 추가하면 나만의 수업 서랍으로 평생 꺼내 봅니다!
+        </div>
+        <div class="summary-strip">주차별 링크 다 저장 말고, <b>전체 기능 지도</b> 링크 딱 1개만 저장하세요!</div>
+      </section>
+
+      <div class="note info" style="margin-top:14px;">
+        <span class="nt">수업 운영 안내 · 시연·정리형</span>
+        매주 수요일 줌 수업 · 60분(설명 + 시연 1~2개) · 줌에서는 질질 끌지 않고 핵심만 짚고, 나머지 질문 카드는 <b>녹화본</b>과 <b>실습 노트(HTML)</b>로 직접 해 보세요. 각 회차가 끝나면 그 주의 실습 노트 링크가 이 로드맵에 차례로 연결됩니다.
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><b>디지털 함께해요 (by 정주쌤)</b> · 제미나이 전체 기능 지도와 3주 총정리 로드맵 · 2026. 12. 22 정리</p>
+    <p>화면과 메뉴 구조는 Google Gemini 공식 출시 노트와 도움말(2026년 12월)을 기준으로 정리했어요. 계정·기기·요금제에 따라 화면이 조금 다를 수 있어요. · <a href="../2026-12-23-gemini-week1-3w/">1주차 실습 노트</a> · <a href="../">AI 카드뉴스 모음</a></p>
+  </footer>
+</div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var TAB_KEY = "gemini-map-3w:tab";
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+
+  function setTab(i, opts) {
+    opts = opts || {};
+    i = Math.max(0, Math.min(tabs.length - 1, i));
+    tabs.forEach(function (t, j) {
+      var on = j === i;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+    });
+    if (opts.persist !== false) {
+      try { sessionStorage.setItem(TAB_KEY, String(i)); } catch (e) {}
+    }
+    var hash = "#tab" + (i + 1);
+    try { if (history.replaceState) history.replaceState(null, "", hash); } catch (e) {}
+    if (opts.focus) tabs[i].focus();
+    if (opts.scroll) {
+      var bar = document.querySelector(".tabbar");
+      var y = bar ? (bar.getBoundingClientRect().top + window.pageYOffset) : 0;
+      window.scrollTo(0, Math.max(0, y));
+    }
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () {
+      if (t.getAttribute("aria-selected") === "true") return;
+      setTab(i, { scroll: true });
+    });
+    t.addEventListener("keydown", function (e) {
+      var ni = null;
+      if (e.key === "ArrowRight") ni = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") ni = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") ni = 0;
+      else if (e.key === "End") ni = tabs.length - 1;
+      if (ni !== null) { e.preventDefault(); setTab(ni, { focus: true, scroll: true }); }
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var i = parseInt(btn.getAttribute("data-goto"), 10);
+      if (!isNaN(i)) setTab(i, { scroll: true });
+    });
+  });
+
+  var startTab = 0;
+  var hash = (location.hash || "").toLowerCase();
+  if (hash === "#tab2") startTab = 1;
+  else if (hash === "#tab3") startTab = 2;
+  else if (hash === "#tips") startTab = 1;
+  else if (hash === "#roadmap") startTab = 2;
+  else {
+    try {
+      var saved = parseInt(sessionStorage.getItem(TAB_KEY), 10);
+      if (!isNaN(saved) && saved >= 0 && saved < tabs.length) startTab = saved;
+    } catch (e) {}
+  }
+  setTab(startTab, { persist: false });
+
+  /* deep link: #tab3 등으로 들어온 경우 스크롤 위치를 탭바에 맞춤 */
+  if (hash === "#tab2" || hash === "#tab3" || hash === "#tips" || hash === "#roadmap") {
+    window.addEventListener("load", function () {
+      var bar = document.querySelector(".tabbar");
+      if (bar) window.scrollTo(0, Math.max(0, bar.getBoundingClientRect().top + window.pageYOffset));
+    });
+  }
+})();
+</script>
+
+<script>
+/* ================= UX upgrade script (수업 이동 · 완료 체크 · 진행률 · 복사 안내) ================= */
+(function () {
+  "use strict";
+  var KEY = "gemini-map-3w:done:v1";
+  var PASTE_HINTS = false;
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  var tabbar = document.querySelector(".tabbar");
+
+  /* ---------- 1) 완료 체크 버튼 자동 생성 ---------- */
+  var checks = Array.prototype.slice.call(document.querySelectorAll("[data-check]"));
+  function makeCk(id, label) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "ckbtn"; b.setAttribute("data-ck", id);
+    b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<span class="ckbox" aria-hidden="true">✓</span><span class="cktxt">' + label + "</span>";
+    b.setAttribute("aria-label", label + " 완료 체크");
+    b.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      state[id] = !state[id];
+      save(); render();
+    });
+    return b;
+  }
+  checks.forEach(function (el) {
+    var id = el.getAttribute("data-check");
+    var label = el.getAttribute("data-check-label") || (el.classList.contains("qcard") ? "해 봤어요" : el.classList.contains("wrapitem") ? "했어요" : "완료");
+    var btn = makeCk(id, label);
+    if (el.classList.contains("qcard") || el.classList.contains("wrapitem")) {
+      el.appendChild(btn);
+    } else {
+      var head = el.querySelector(".bhead") || el;
+      head.appendChild(btn);
+    }
+  });
+
+  /* ---------- 2) 복사·붙여넣기 우선 안내 (실습 카드) ---------- */
+  if (PASTE_HINTS) {
+    Array.prototype.forEach.call(document.querySelectorAll(".qcard"), function (card) {
+      if (card.querySelector(".qhow")) return;
+      var q = card.querySelector(".qtext");
+      if (!q) return;
+      var p = document.createElement("p");
+      p.className = "qhow";
+      p.innerHTML = card.getAttribute("data-hint") ||
+        '<b>복사하는 법</b> <span class="ar">①</span> 질문 복사 누르기 <span class="ar">→</span> <span class="ar">②</span> 제미나이 입력창을 1초 길게 눌러 붙여넣기 <span class="ar">→</span> <span class="ar">③</span> 보내기';
+      q.insertAdjacentElement("afterend", p);
+    });
+  }
+
+  /* ---------- 3) 진행률 박스 / 레일 / 칩 스트립 DOM ---------- */
+  var mainEl = document.querySelector(".main");
+  var wrap = document.createElement("div");
+  wrap.className = "wrap";
+  wrap.innerHTML = '<div class="progressbox" id="progressBox" role="group" aria-label="학습 진행률">' +
+    '<span class="plabel">학습 진행률</span>' +
+    '<div class="ptrack" aria-hidden="true"><div class="pfill" id="pFill"></div></div>' +
+    '<span class="pcount" id="pCount">0 / 0</span>' +
+    '<span class="pmsg" id="pMsg">모두 완료!</span>' +
+    '<button type="button" class="preset" id="pReset">초기화</button>' +
+    "</div>";
+  mainEl.insertBefore(wrap, mainEl.firstChild);
+
+  var rail = document.createElement("aside");
+  rail.className = "jump-rail"; rail.id = "jumpRail"; rail.setAttribute("aria-label", "수업 이동");
+  rail.innerHTML = '<div class="jr-title">수업 이동</div><div class="jr-list" id="jrList"></div>' +
+    '<div class="jr-prog"><div class="jr-pnum" id="jrPnum">완료 0 / 0</div><div class="jr-ptrack"><div class="jr-pfill" id="jrPfill"></div></div></div>';
+  document.body.appendChild(rail);
+
+  var stripWrap = document.createElement("div");
+  stripWrap.className = "jump-strip-wrap";
+  stripWrap.innerHTML = '<div class="jump-strip" id="jumpStrip" role="navigation" aria-label="수업 이동 칩"></div>';
+  if (tabbar) tabbar.appendChild(stripWrap);
+
+  var jrList = document.getElementById("jrList");
+  var jumpStrip = document.getElementById("jumpStrip");
+  var jumpItems = [];
+
+  function activePanel() {
+    for (var i = 0; i < panels.length; i++) if (!panels[i].hidden) return panels[i];
+    return document;
+  }
+  function checkIdFor(el) {
+    if (el.hasAttribute("data-check")) return el.getAttribute("data-check");
+    var inner = el.querySelector("[data-check]");
+    return inner ? inner.getAttribute("data-check") : null;
+  }
+
+  function buildJumps() {
+    jrList.innerHTML = ""; jumpStrip.innerHTML = ""; jumpItems = [];
+    var scope = activePanel();
+    var els = Array.prototype.slice.call(scope.querySelectorAll("[data-jump]"));
+    els.forEach(function (el, idx) {
+      var label = el.getAttribute("data-jump");
+      if (!el.id) el.id = "jump-target-" + idx;
+      var cid = checkIdFor(el);
+      jumpItems.push({ el: el, id: el.id, cid: cid });
+      var rb = document.createElement("button");
+      rb.type = "button"; rb.className = "jr-item"; rb.setAttribute("data-jump-btn", el.id);
+      rb.innerHTML = '<span class="jr-dot" aria-hidden="true"></span><span class="jr-t">' + label + '</span><span class="jr-ck" aria-hidden="true">✓</span>';
+      rb.addEventListener("click", function () { jumpTo(el); });
+      jrList.appendChild(rb);
+      var cb = document.createElement("button");
+      cb.type = "button"; cb.className = "jchip"; cb.setAttribute("data-jump-btn", el.id);
+      cb.innerHTML = '<span class="jcdot" aria-hidden="true"></span>' + label + '<span class="jck" aria-hidden="true">✓</span>';
+      cb.addEventListener("click", function () { jumpTo(el); });
+      jumpStrip.appendChild(cb);
+    });
+    render();
+    updateActive();
+  }
+  function jumpTo(el) {
+    try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { el.scrollIntoView(); }
+  }
+
+  var rafPending = false;
+  function updateActive() {
+    if (!jumpItems.length) return;
+    var tb = tabbar ? tabbar.getBoundingClientRect().bottom : 0;
+    var threshold = tb + 56;
+    var activeId = jumpItems[0].id;
+    for (var i = 0; i < jumpItems.length; i++) {
+      var r = jumpItems[i].el.getBoundingClientRect();
+      if (r.top <= threshold) activeId = jumpItems[i].id;
+    }
+    // 바닥에 닿으면 마지막 항목 활성화
+    if (window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4) activeId = jumpItems[jumpItems.length - 1].id;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-jump-btn]"), function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-jump-btn") === activeId);
+      if (b.classList.contains("jchip") && b.getAttribute("data-jump-btn") === activeId) {
+        try { b.scrollIntoView({ block: "nearest", inline: "center" }); } catch (e) {}
+      }
+    });
+  }
+  window.addEventListener("scroll", function () {
+    if (rafPending) return; rafPending = true;
+    window.requestAnimationFrame(function () { rafPending = false; updateActive(); });
+  }, { passive: true });
+  window.addEventListener("resize", updateActive);
+
+  /* ---------- 4) render : 체크 상태·진행률 반영 ---------- */
+  function render() {
+    var done = 0;
+    checks.forEach(function (el) {
+      var id = el.getAttribute("data-check");
+      var on = !!state[id];
+      if (on) done++;
+      var btn = el.querySelector(':scope > .ckbtn'); // qcard/wrapitem
+      if (!btn) btn = (el.querySelector(".bhead") || el).querySelector(".ckbtn");
+      if (btn) btn.setAttribute("aria-pressed", on ? "true" : "false");
+      el.classList.toggle("is-checked", on);
+    });
+    var total = checks.length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var f = document.getElementById("pFill"); if (f) f.style.width = pct + "%";
+    var c = document.getElementById("pCount"); if (c) c.textContent = done + " / " + total;
+    var box = document.getElementById("progressBox"); if (box) box.classList.toggle("is-done", total > 0 && done === total);
+    var jp = document.getElementById("jrPnum"); if (jp) jp.textContent = "수업 진행 " + done + " / " + total;
+    var jf = document.getElementById("jrPfill"); if (jf) jf.style.width = pct + "%";
+    jumpItems.forEach(function (it) {
+      var on = it.cid ? !!state[it.cid] : false;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-jump-btn="' + it.id + '"]'), function (b) {
+        b.classList.toggle("is-done", on);
+      });
+    });
+  }
+
+  var resetBtn = document.getElementById("pReset");
+  if (resetBtn) resetBtn.addEventListener("click", function () {
+    state = {}; save(); render();
+  });
+
+  /* ---------- 5) 탭 전환 시 이동 목록 다시 만들기 ---------- */
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { setTimeout(buildJumps, 0); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Home" || e.key === "End") setTimeout(buildJumps, 0);
+    });
+  });
+
+  buildJumps();
+})();
+</script>
+
+</body>
+</html>
