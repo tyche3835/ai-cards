@@ -543,6 +543,29 @@
     color:var(--navy);
   }
 
+  /* ---------- 원문과 대조하기 (details) ---------- */
+  .cmpnote{
+    margin-top:10px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--fill);
+    padding:0 13px;
+    font-size:15px; line-height:1.6; color:var(--body);
+  }
+  .cmpnote summary{
+    cursor:pointer; list-style:none;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding:11px 0;
+    font-size:15.5px; font-weight:800; color:var(--navy);
+  }
+  .cmpnote summary::-webkit-details-marker{display:none;}
+  .cmpnote summary::after{content:"＋"; font-weight:800; color:var(--gold-deep);}
+  .cmpnote[open] summary::after{content:"－";}
+  .cmpnote ul{margin:0 0 12px; padding-top:10px; border-top:1px solid var(--line);}
+  .cmpnote li{position:relative; padding-left:14px; margin-top:6px;}
+  .cmpnote li::before{content:""; position:absolute; left:2px; top:.62em; width:5px; height:5px; border-radius:50%; background:var(--gold);}
+  .cmpnote b{color:var(--navy); font-weight:800;}
+
   /* ---------- formula ---------- */
   .formula{
     display:grid;
@@ -1126,6 +1149,8 @@
   .qtext{font-size:18px; line-height:1.72;}
   .qhint{font-size:16px;}
   .qhow{font-size:16.5px; line-height:1.6; margin-top:10px; padding:10px 12px;}
+  .cmpnote{font-size:16px; line-height:1.64; padding:0 15px;}
+  .cmpnote summary{font-size:16.5px; padding:12px 0;}
   .copy-btn{font-size:17px; min-height:52px; margin-top:14px;}
   .fnum{font-size:17px; width:34px; height:34px;}
   .fitem{padding:16px 15px; gap:12px;}
@@ -1247,6 +1272,8 @@
     .progressbox .preset{font-size:14px;}
     .ckbtn{font-size:14px;}
     .qhow{font-size:16.5px;}
+    .cmpnote{font-size:17px;}
+    .cmpnote summary{font-size:17px;}
     .goalbox .gtag{font-size:13.5px;}
     .goalbox h3{font-size:22px;}
     .goals b{font-size:18.5px;}
@@ -1429,7 +1456,7 @@
             <h4>스킬 (Skills)</h4>
             <span class="mtag">2026. 9. 30 공개 · 구 Gems</span>
           </div>
-          <p class="mlead">자주 쓰는 지침을 한 번 저장해 두고 <b>반복해서 쓰는 기능</b>이에요. 예: '내 말투로 블로그 초안 쓰기', '회의 준비 정리하기', '여러 관점 3가지로 답하기'.</p>
+          <p class="mlead">자주 쓰는 지침을 한 번 저장해 두고 <b>반복해서 쓰는 기능</b>이에요. 예: '내 말투로 블로그 초안 쓰기', '모임 공지 초안 쓰기', '여러 관점 3가지로 답하기'.</p>
           <ul class="bullets">
             <li><b>부르기:</b> 입력창에 / 를 입력하고 스킬 이름을 써요(곧 @ 로 바뀔 예정). 질문과 맞으면 제미나이가 알맞은 스킬을 자동으로 골라 쓰기도 해요.</li>
             <li><b>겹쳐 쓰기:</b> '내 말투' 스킬 + '기관 양식' 스킬처럼 여러 스킬을 한 번에 함께 쓸 수 있어요.</li>
@@ -1729,11 +1756,11 @@
         <div class="formula">
           <article class="fitem">
             <div class="fnum" aria-hidden="true">1</div>
-            <div><h4>나·상황 (맥락)</h4><p>나는 누구이고, 지금 어떤 상황인가요?<span class="ex">예: 요리 초보, 자취 중</span></p></div>
+            <div><h4>나·상황 (맥락)</h4><p>나는 누구이고, 지금 어떤 상황인가요?<span class="ex">예: 60대, 혈압 관리 중</span></p></div>
           </article>
           <article class="fitem">
             <div class="fnum" aria-hidden="true">2</div>
-            <div><h4>원하는 결과</h4><p>무엇을 받고 싶은가요?<span class="ex">예: 20분 안에 끓이는 김치찌개 레시피</span></p></div>
+            <div><h4>원하는 결과</h4><p>무엇을 받고 싶은가요?<span class="ex">예: 평일 저녁 2인분 저염 집밥 메뉴 3가지</span></p></div>
           </article>
           <article class="fitem">
             <div class="fnum" aria-hidden="true">3</div>
@@ -1741,7 +1768,7 @@
           </article>
           <article class="fitem">
             <div class="fnum" aria-hidden="true">4</div>
-            <div><h4>조건·주의점</h4><p>빼거나 꼭 지킬 것은 무엇인가요?<span class="ex">예: 실패하기 쉬운 포인트 3가지, 어려운 말 없이</span></p></div>
+            <div><h4>조건·주의점</h4><p>빼거나 꼭 지킬 것은 무엇인가요?<span class="ex">예: 조리시간 20분 이내, 실패하기 쉬운 포인트 3가지</span></p></div>
           </article>
         </div>
       </section>
@@ -1753,7 +1780,7 @@
         <div class="grid grid-2">
           <article class="qcard cmp-a" data-q="1a" data-check="q-1a">
             <span class="qtag">1-A · 단순 질문</span>
-            <p class="qtext">김치찌개 레시피 알려 줘</p>
+            <p class="qtext">저녁 반찬 메뉴 추천해 줘</p>
             <button class="copy-btn" type="button" data-copy="1a">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
               질문 복사
@@ -1761,7 +1788,7 @@
           </article>
           <article class="qcard cmp-b" data-q="1b" data-check="q-1b">
             <span class="qtag">1-B · 4요소 설계 질문</span>
-            <p class="qtext">나는 요리 초보이고 자취 중이야. 돼지고기와 묵은지로 20분 안에 끓이는 김치찌개 레시피를 알려 줘. 재료 분량(밥숟가락 기준), 순서별 시간, 실패하기 쉬운 포인트 3가지를 표로 정리해 줘.</p>
+            <p class="qtext">나는 60대이고 혈압을 조금 신경 쓰는 중이야. 이번 주 평일 저녁에 먹을 2인분 저염·단백질 집밥 식단 3가지를 알려 줘. 재료와 분량, 간 맞추는 팁, 조리 순서를 표로 정리하고, 실패하기 쉬운 포인트 3가지도 함께 알려 줘. 조리 시간은 20분 이내로 해 줘.</p>
             <button class="copy-btn" type="button" data-copy="1b">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
               질문 복사
@@ -1776,24 +1803,24 @@
         <p class="bdesc">꼭 같은 대화창에서 이어서 보내세요. 앞 답을 기억하고 다듬어 줍니다.</p>
         <div class="stack">
           <article class="qcard" data-q="2-1" data-check="q-2-1">
-            <span class="qtag">2-1 · 쉽게 줄이기</span>
-            <p class="qtext">방금 내용을 초등학생도 한 번에 이해할 수 있게 비유를 넣어서 3줄로 줄여 줘.</p>
+            <span class="qtag">2-1 · 양념·나트륨 줄이기</span>
+            <p class="qtext">방금 메뉴들에서 나트륨을 더 줄일 수 있는 양념·재료 대체 팁을 5가지 알려 줘. 바꿔 쓰면 맛이 어떻게 달라지는지도 함께 알려 줘.</p>
             <button class="copy-btn" type="button" data-copy="2-1">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
               질문 복사
             </button>
           </article>
           <article class="qcard" data-q="2-2" data-check="q-2-2">
-            <span class="qtag">2-2 · 표로 바꾸기</span>
-            <p class="qtext">이번엔 마트에서 장 볼 때 볼 수 있게 '재료 · 대략 양 · 대체 재료' 3칸 표로 바꿔 줘.</p>
+            <span class="qtag">2-2 · 장보기 표로 바꾸기</span>
+            <p class="qtext">이번엔 주말에 마트에서 장 볼 때 바로 쓸 수 있게 코너(채소·정육·수산·양념)별로 '재료 · 대략 양 · 대체 재료' 3칸 표로 정리해 줘.</p>
             <button class="copy-btn" type="button" data-copy="2-2">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
               질문 복사
             </button>
           </article>
           <article class="qcard" data-q="2-3" data-check="q-2-3">
-            <span class="qtag">2-3 · 주의점 콕 집기</span>
-            <p class="qtext">방금 답에서 내가 놓치기 쉬운 실수나 주의할 점 3가지만 콕 집어 줘.</p>
+            <span class="qtag">2-3 · 가족과 함께 먹기</span>
+            <p class="qtext">이 중에서 손주나 가족이 같이 먹어도 맛있는 메뉴 1개만 골라 주고, 덜 짜게 만들면서도 맛있게 먹는 변형 팁을 알려 줘.</p>
             <button class="copy-btn" type="button" data-copy="2-3">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
               질문 복사
@@ -1804,7 +1831,7 @@
 
       <!-- 04 실습 3 -->
       <section class="block" id="w2-04" data-jump="실습 3 질문 틀" aria-labelledby="h-14">
-        <div class="bhead"><span class="bnum">04</span><h3 id="h-14">실습 3 · 내 업무·생활 질문 틀</h3></div>
+        <div class="bhead"><span class="bnum">04</span><h3 id="h-14">실습 3 · 내 생활·모임 질문 틀</h3></div>
         <p class="bdesc">대괄호 [ ] 안을 내 이야기로 바꿔 쓰는 4요소 템플릿이에요. 그대로 복사한 뒤 내 상황에 맞게 고쳐 보세요.</p>
         <div class="stack">
           <article class="qcard cmp-b" data-q="3-tpl" data-check="q-3-tpl" data-check-label="내 질문 완성">
@@ -1818,15 +1845,15 @@
           <div class="grid grid-2">
             <article class="qcard" data-q="3-ex1" data-check="q-3-ex1">
               <span class="qtag">예시 1 · 여행 계획</span>
-              <p class="qtext">나는 50대 직장인이고, 다음 달에 70대 부모님과 3박 4일 제주 여행을 가려고 해. 부모님이 걷기 편한 날짜별 여행 일정을 짜 줘. 오전·오후·저녁 일정과 이동 시간을 표로 정리해 줘. 오르막이 많은 곳은 빼고, 미리 예약해야 하는 곳은 따로 알려 줘.</p>
+              <p class="qtext">나는 60대이고, 다음 달에 부부·친구 4명이서 2박 3일 여수 여행을 가려고 해. 오래 걷는 걸 힘들어하는 일행도 있어서 무리 없는 날짜별 여행 일정을 짜 줘. 오전·오후·저녁 일정과 이동 시간을 표로 정리해 줘. 계단이나 오르막이 많은 곳은 빼고, 미리 예약해야 하는 곳은 따로 알려 줘.</p>
               <button class="copy-btn" type="button" data-copy="3-ex1">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                 질문 복사
               </button>
             </article>
             <article class="qcard" data-q="3-ex2" data-check="q-3-ex2">
-              <span class="qtag">예시 2 · 강사·직장 안내문</span>
-              <p class="qtext">나는 동네 복지관에서 스마트폰 강의를 하는 강사야. 다음 주 수강생에게 보낼 개강 안내 문자를 쓰려고 해. 수업 일시, 장소, 준비물, 문의 방법이 담긴 안내문을 써 줘. 핵심 일정은 표로 정리하고, 문자 본문은 150자 안팎의 친근한 말투로 써 줘. 어려운 한자어는 쓰지 말아 줘.</p>
+              <span class="qtag">예시 2 · 복지관 강좌 찾기</span>
+              <p class="qtext">나는 60대이고, 새해에 배울 만한 강좌를 찾고 있어. 남양주·구리 지역 복지관과 평생교육원에서 겨울·봄에 접수하는 강좌를 정리해 줘. '기관명 · 강좌명 · 요일·시간 · 수강료 · 접수 마감' 5칸 표로 비교해 줘. 전화 접수만 되는 곳은 '전화 접수'라고 표시하고, 접수 마감이 빠른 순서로 정렬해 줘. 확인되지 않은 내용은 '확인 필요'라고 적어 줘.</p>
               <button class="copy-btn" type="button" data-copy="3-ex2">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                 질문 복사
@@ -1842,7 +1869,7 @@
         <p class="bdesc">채팅·태스크·스킬을 어떻게 나눠 쓰면 좋을지 내 생활에 맞춰 물어보세요.</p>
         <article class="qcard cmp-b" data-q="4" data-check="q-4">
           <span class="qtag">실습 4 질문</span>
-          <p class="qtext">내가 지금 쓰는 제미나이에서 자주 반복하는 일을 자동화하고 싶어. 어떤 건 채팅, 어떤 건 태스크, 어떤 건 스킬로 만들어 두면 좋은지 내 생활 예시 5가지로 나눠서 추천해 줘.</p>
+          <p class="qtext">나는 60대이고, 동창회·모임 총무 일과 가족 일정 챙기는 일을 자주 해. 내가 지금 쓰는 제미나이에서 반복되는 일을 자동화하고 싶어. 어떤 건 채팅, 어떤 건 태스크, 어떤 건 스킬로 만들어 두면 좋은지 내 생활 예시 5가지로 나눠서 추천해 줘. 각 예시마다 스킬 이름과 저장해 둘 지침 한 줄도 함께 알려 줘.</p>
           <button class="copy-btn" type="button" data-copy="4">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             질문 복사
@@ -1856,7 +1883,7 @@
         <p class="bdesc">내 말투와 형식을 어디에 적어 두면 좋은지 제미나이에게 직접 물어보세요.</p>
         <article class="qcard cmp-b" data-q="5" data-check="q-5">
           <span class="qtag">실습 5 질문</span>
-          <p class="qtext">내 말투와 답변 형식을 항상 일정하게 맞추려면 맞춤설정과 스킬에 각각 무엇을 적어 두는 게 좋을지 쉬운 예시 3개와 함께 알려 줘.</p>
+          <p class="qtext">나는 60대이고, 모임 공지·가족 안부 문자·여행 계획을 제미나이에 자주 물어. 내 말투와 답변 형식을 항상 일정하게 맞추려면 맞춤설정과 스킬에 각각 무엇을 적어 두는 게 좋을지 내 상황 3가지 예시와 함께 알려 줘. 각각에 실제로 붙여 넣을 문장 예시도 짧게 보여 줘.</p>
           <button class="copy-btn" type="button" data-copy="5">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             질문 복사
@@ -1924,11 +1951,24 @@
           </article>
           <article class="qcard cmp-b" data-q="6b" data-check="q-6b" data-hint="<b>사진 먼저, 질문 다음</b> <span class='ar'>①</span> ＋ → 사진·카메라로 예시 사진 올리기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
             <span class="qtag">6-B · 조건 질문</span>
-            <p class="qtext">이 안내문에서 내가 꼭 챙겨야 할 날짜, 준비물, 신청 마감일, 취소 기준을 표로 정리하고, 맨 아래에 '내가 당장 할 일' 3가지를 체크리스트로 만들어 줘.</p>
+            <p class="qtext">이 안내문에서 내가 꼭 챙겨야 할 강좌명, 일시, 장소, 준비물, 신청 마감일, 취소 기준을 표로 정리하고, 맨 아래에 '내가 당장 할 일' 3가지를 체크리스트로 만들어 줘.</p>
             <button class="copy-btn" type="button" data-copy="6b">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
               질문 복사
             </button>
+            <details class="cmpnote">
+              <summary>원문과 대조하기 — 안내문 핵심 정리</summary>
+              <ul>
+                <li><b>강좌명</b> 스마트폰과 AI 함께 배우기 (입문반)</li>
+                <li><b>일시</b> 2027년 1월 5일(화) ~ 2월 11일(목) · 매주 화·목 오전 10시 ~ 12시 (총 12회)</li>
+                <li><b>장소</b> 행복마을 평생학습관 2층 디지털 교실 (별내동)</li>
+                <li><b>대상</b> 지역 주민 20명 (선착순)</li>
+                <li><b>준비물</b> 필기도구, 개인 텀블러, 신분증(본인 확인용)</li>
+                <li><b>신청 마감</b> 2026년 12월 30일(수) 오후 6시까지 · 방문 또는 전화 접수</li>
+                <li><b>문의 전화</b> 031-555-0123 (평생학습관 사무실) · 평일 오전 9시 ~ 오후 6시</li>
+                <li><b>취소·환불</b> 개강 3일 전까지 전액 환불 / 개강 후 3회 차 이전까지 수강료의 50% 환불 / 4회 차부터 환불 불가(양도 불가) · 취소 접수는 방문 또는 전화만 가능(수업 당일 취소 불가)</li>
+              </ul>
+            </details>
           </article>
         </div>
       </section>
@@ -1939,7 +1979,7 @@
         <p class="bdesc">차림표 사진을 올리고, 조건을 붙여 추천을 받아 보세요.</p>
         <article class="qcard cmp-b" data-q="7" data-check="q-7" data-hint="<b>사진 먼저, 질문 다음</b> <span class='ar'>①</span> ＋ → 사진·카메라로 예시 사진 올리기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
           <span class="qtag">실습 7 질문</span>
-          <p class="qtext">이 메뉴판 사진에서 70대 어르신과 같이 먹기 좋은 부드럽고 덜 매운 메뉴 3가지를 추천해 줘. 가격, 추천 이유, 같이 곁들이면 좋은 조합까지 알려 줘.</p>
+          <p class="qtext">이 차림표 사진에서 맵기 표시를 참고해 부드럽고 덜 매운 메뉴 3가지를 추천해 줘. 가격, 추천 이유, 같이 곁들이면 좋은 조합까지 알려 줘. 국이나 찌개는 덜 짜게 해 달라고 부탁할 메뉴도 표시해 줘.</p>
           <button class="copy-btn" type="button" data-copy="7">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             질문 복사
@@ -1959,7 +1999,7 @@
           </ol>
           <article class="qcard cmp-b" data-q="8" data-check="q-8" data-hint="<b>올리고 질문하기</b> <span class='ar'>①</span> ＋ → 사진·카메라로 내 사진 1장 올리기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기" style="margin-top:12px; box-shadow:none;">
             <span class="qtag">실습 8 질문 예시</span>
-            <p class="qtext">이 사진에 적힌 내용을 읽고, 내가 꼭 챙겨야 할 날짜·장소·할 일을 표로 정리해 줘. 맨 아래에 '내가 당장 할 일' 3가지를 체크리스트로 만들어 줘.</p>
+            <p class="qtext">이 사진에 적힌 내용을 읽고, 내가 꼭 챙겨야 할 날짜·장소·할 일을 표로 정리해 줘. 맨 아래에 '내가 당장 할 일' 3가지를 체크리스트로 만들어 줘. 글자가 흐려서 읽기 어려운 부분은 추측하지 말고 '확인 필요'라고 적어 줘.</p>
             <button class="copy-btn" type="button" data-copy="8">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
               질문 복사
@@ -1990,7 +2030,7 @@
           <div class="grid grid-2" style="margin-top:10px;">
             <article class="qcard" data-q="live1" data-check="q-live1" data-hint="<b>말로 해 보기</b> <span class='ar'>①</span> 라이브 아이콘을 누르고 마이크 허용 <span class='ar'>→</span> <span class='ar'>②</span> 이 질문을 그대로 말해 보기">
               <span class="qtag">라이브 질문 1</span>
-              <p class="qtext">오늘 저녁 뭐 해 먹을까?</p>
+              <p class="qtext">냉장고에 두부랑 달걀이 있는데 오늘 저녁 뭐 해 먹을까?</p>
               <button class="copy-btn" type="button" data-copy="live1">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                 질문 복사
