@@ -42,3 +42,13 @@ git push origin main:gh-pages
    `https://tyche3835.github.io/ai-cards/YYYY-MM-DD-슬러그/...` 로 바꿉니다.
 3. 루트 `index.html` 의 "최근 카드뉴스" 목록 맨 위에 새 항목을 추가합니다.
 4. 위 배포 명령으로 두 브랜치에 push 한 뒤, 사이트에서 이미지까지 열리는지 확인합니다.
+
+## 디지털 함께해요 (by 정주쌤) 공통 자산
+
+- `gemini-map/` — 제미나이 전체 기능 지도 · 6회차 커리큘럼 로드맵 (모든 회차 공용 허브)
+- `2026-12-23-gemini-week1/` — 1주차 수강생 실습 노트 (3탭 · 복사용 질문 16개 · 완료 체크)
+- `assets/withssaem-logo.png` — 위드쌤 디지털 클래스 바람개비 로고 (투명 PNG, 640×640)
+- `assets/withssaem-mark-gold.png` — 골드 워터마크용 마크
+- `assets/gemini-screens/` — 무료(다크)·유료 AI Pro(라이트) 실제 폰 캡처 + 빨간 번호 콜아웃 (free-0N / paid-0N)
+
+공통 규칙: 헤더는 **로고 이미지 + `디지털 함께해요 (by 정주쌤)`**, 색은 딥 네이비 `#0F213B` · 골드 그라데이션 `#D4AF37 → #F2D27A → #A8822A` · 웜 화이트 `#F8F7F4`.
