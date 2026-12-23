@@ -928,6 +928,41 @@
     margin-top:10px; padding-top:9px; border-top:1px dashed var(--line);
     font-size:12.8px; line-height:1.58; color:var(--gold-deep); font-weight:700;
   }
+  /* 06 꿀팁 보충: 한도 아끼는 새 창 10초 비법 */
+  .newchat-tip{
+    margin-top:12px; min-width:0;
+    background:#FAF6EE; border:1px solid #EADFC4; border-left:4px solid var(--gold);
+    border-radius:16px; padding:15px 16px 16px;
+  }
+  .newchat-tip .nt-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .newchat-tip h4{
+    margin:0; font-size:18px; font-weight:800; letter-spacing:-0.02em;
+    color:var(--navy); line-height:1.4;
+  }
+  .newchat-tip .nt-tag{
+    font-size:12px; font-weight:800; letter-spacing:.01em; color:var(--gold-deep);
+    background:var(--gold-soft); border:1px solid #E6D2A2; border-radius:999px;
+    padding:2px 9px; line-height:1.45; white-space:nowrap;
+  }
+  .newchat-tip p{margin:6px 0 0; font-size:15px; line-height:1.66; color:var(--body);}
+  .newchat-tip p b{color:var(--navy); font-weight:800;}
+  .newchat-tip .nt-sub{
+    margin-top:10px; padding-top:9px; border-top:1px dashed var(--line);
+    font-size:15px; line-height:1.55; color:var(--navy); font-weight:800;
+  }
+  .newchat-tip ol.nt-steps{margin:6px 0 0; padding:0; list-style:none; counter-reset:ntstep; display:grid; gap:6px;}
+  .newchat-tip ol.nt-steps li{
+    counter-increment:ntstep; position:relative; padding-left:31px;
+    font-size:15px; line-height:1.62; color:var(--body);
+  }
+  .newchat-tip ol.nt-steps li::before{
+    content:counter(ntstep); position:absolute; left:0; top:3px;
+    width:22px; height:22px; border-radius:50%;
+    background:linear-gradient(135deg,#D4AF37,#A8822A); color:#fff;
+    font-size:12.5px; font-weight:800; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .newchat-tip ol.nt-steps li b{color:var(--navy); font-weight:800;}
 
   /* ================= UX upgrade: 수업 이동 레일 · 완료 체크 · 진행률 ================= */
   [data-jump], .saveguide{scroll-margin-top:140px; scroll-margin-top:calc(var(--sticky-h, 120px) + 18px);}
@@ -1418,6 +1453,8 @@
     .tipcard h4{font-size:19.5px;}
     .tipcard .tlead{font-size:17.5px;}
     .tipcard .tfoot{font-size:16.5px;}
+    .newchat-tip h4{font-size:19.5px;}
+    .newchat-tip p, .newchat-tip .nt-sub, .newchat-tip ol.nt-steps li{font-size:17.5px;}
   }
 
   /* ================= 질문 카드 직접 수정 (눌러서 고치기 · 원문 되돌리기) ================= */
@@ -2114,6 +2151,18 @@
             <p class="tfoot">아이디·비밀번호는 AI에게 알려 주지 않아요</p>
           </article>
         </div>
+        <div class="newchat-tip">
+          <div class="nt-top">
+            <h4>한도 아끼는 새 창 10초 비법</h4>
+            <span class="nt-tag">5줄 요약 → 새 창 첫 줄</span>
+          </div>
+          <p><b>한 창에서 길게 쓰면 왜 한도가 빨리 닳을까?</b> AI는 새 질문을 받을 때마다 그 채팅방의 처음 대화부터 끝까지 매번 다시 읽고 답해요. (1쪽짜리 메모 vs 50쪽 공책 차이!) 주제가 바뀌거나 길어지면 <b>새 창</b>을 여는 게 한도도 아끼고 답도 더 또렷해요.</p>
+          <p class="nt-sub">새 창에서도 맥락 이어 가는 10초 비법</p>
+          <ol class="nt-steps">
+            <li>옛 창 마지막에 <b>"지금까지 정한 핵심 내용만 5줄로 요약해 줘."</b>라고 하기</li>
+            <li>그 5줄만 복사해서 <b>새 창 맨 위</b>에 붙여 넣고 다음 질문 이어 가기!</li>
+          </ol>
+        </div>
       </section>
 
       <!-- 오늘의 마무리 -->
@@ -2161,7 +2210,7 @@
         <div class="formula">
           <article class="fitem">
             <div class="fnum" aria-hidden="true">1</div>
-            <div><h4>나·상황 (맥락)</h4><p>나는 누구이고, 지금 어떤 상황인가요?<span class="ex">예: 60대, 혈압 관리 중</span></p></div>
+            <div><h4>나·상황 (맥락)</h4><p>나는 누구이고, 지금 어떤 상황인가요?<span class="ex">예: 50~60대, 혈압 관리 중</span></p></div>
           </article>
           <article class="fitem">
             <div class="fnum" aria-hidden="true">2</div>
@@ -2250,7 +2299,7 @@
           <div class="grid grid-2">
             <article class="qcard" data-q="3-ex1" data-check="q-3-ex1">
               <span class="qtag">예시 1 · 여행 계획</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">나는 60대이고, 다음 달에 부부·친구 4명이서 2박 3일 여수 여행을 가려고 해. 오래 걷는 걸 힘들어하는 일행도 있어서 무리 없는 날짜별 여행 일정을 짜 줘. 오전·오후·저녁 일정과 이동 시간을 표로 정리해 줘. 계단이나 오르막이 많은 곳은 빼고, 미리 예약해야 하는 곳은 따로 알려 줘.</p>
+              <p class="qtext" contenteditable="true" spellcheck="false">나는 60~70대이고, 다음 달에 부부·친구 4명이서 2박 3일 여수 여행을 가려고 해. 오래 걷는 걸 힘들어하는 일행도 있어서 무리 없는 날짜별 여행 일정을 짜 줘. 오전·오후·저녁 일정과 이동 시간을 표로 정리해 줘. 계단이나 오르막이 많은 곳은 빼고, 미리 예약해야 하는 곳은 따로 알려 줘.</p>
               <button class="copy-btn" type="button" data-copy="3-ex1">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                 질문 복사
@@ -2258,7 +2307,7 @@
             </article>
             <article class="qcard" data-q="3-ex2" data-check="q-3-ex2">
               <span class="qtag">예시 2 · 복지관 강좌 찾기</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">나는 60대이고, 새해에 배울 만한 강좌를 찾고 있어. 남양주·구리 지역 복지관과 평생교육원에서 겨울·봄에 접수하는 강좌를 정리해 줘. '기관명 · 강좌명 · 요일·시간 · 수강료 · 접수 마감' 5칸 표로 비교해 줘. 전화 접수만 되는 곳은 '전화 접수'라고 표시하고, 접수 마감이 빠른 순서로 정렬해 줘. 확인되지 않은 내용은 '확인 필요'라고 적어 줘.</p>
+              <p class="qtext" contenteditable="true" spellcheck="false">나는 70대이고, 새해에 배울 만한 강좌를 찾고 있어. 남양주·구리 지역 복지관과 평생교육원에서 겨울·봄에 접수하는 강좌를 정리해 줘. '기관명 · 강좌명 · 요일·시간 · 수강료 · 접수 마감' 5칸 표로 비교해 줘. 전화 접수만 되는 곳은 '전화 접수'라고 표시하고, 접수 마감이 빠른 순서로 정렬해 줘. 확인되지 않은 내용은 '확인 필요'라고 적어 줘.</p>
               <button class="copy-btn" type="button" data-copy="3-ex2">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                 질문 복사
@@ -2288,7 +2337,7 @@
         <p class="bdesc">내 말투와 형식을 어디에 적어 두면 좋은지 제미나이에게 직접 물어보세요.</p>
         <article class="qcard cmp-b" data-q="5" data-check="q-5">
           <span class="qtag">실습 5 질문</span>
-          <p class="qtext" contenteditable="true" spellcheck="false">나는 60대이고, 모임 공지·가족 안부 문자·여행 계획을 제미나이에 자주 물어. 내 말투와 답변 형식을 항상 일정하게 맞추려면 맞춤설정과 스킬에 각각 무엇을 적어 두는 게 좋을지 내 상황 3가지 예시와 함께 알려 줘. 각각에 실제로 붙여 넣을 문장 예시도 짧게 보여 줘.</p>
+          <p class="qtext" contenteditable="true" spellcheck="false">나는 50~60대이고, 모임 공지·가족 안부 문자·여행 계획을 제미나이에 자주 물어. 내 말투와 답변 형식을 항상 일정하게 맞추려면 맞춤설정과 스킬에 각각 무엇을 적어 두는 게 좋을지 내 상황 3가지 예시와 함께 알려 줘. 각각에 실제로 붙여 넣을 문장 예시도 짧게 보여 줘.</p>
           <button class="copy-btn" type="button" data-copy="5">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             질문 복사
@@ -2409,7 +2458,7 @@
           </article>
           <article class="qcard cmp-b" data-q="dr2" data-hint="<b>Deep Research 여는 법</b> <span class='ar'>①</span> 입력창 ＋ → Deep Research 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내고 5~10분 뒤 결과 확인 (무료는 한도 작음)">
             <span class="qtag">DR-2 · Deep Research (무료·유료 가능 · 5~10분)</span>
-            <p class="qtext" contenteditable="true" spellcheck="false">60대 부부가 2박 3일로 가기 좋은 여수·순천 여행 코스를 조사해 줘. 계단과 오르막이 적은 명소, 대중교통 이동 동선, 1인당 예상 비용, 공식 관광 안내 출처 링크를 정리해 줘.</p>
+            <p class="qtext" contenteditable="true" spellcheck="false">60~70대 부부가 2박 3일로 가기 좋은 여수·순천 여행 코스를 조사해 줘. 계단과 오르막이 적은 명소, 대중교통 이동 동선, 1인당 예상 비용, 공식 관광 안내 출처 링크를 정리해 줘.</p>
             <button class="copy-btn" type="button" data-copy="dr2">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
               질문 복사
