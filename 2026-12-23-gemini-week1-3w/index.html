@@ -233,6 +233,9 @@
   @media (min-width:740px){
     .grid-2{grid-template-columns:repeat(2, minmax(0,1fr)); align-items:start;}
   }
+  @media (min-width:1200px){
+    .grid-3{grid-template-columns:repeat(3, minmax(0,1fr)); align-items:stretch;}
+  }
   .stack{display:grid; gap:10px; grid-template-columns:minmax(0,1fr);}
 
   /* ---------- input tiles (4 elements) ---------- */
@@ -2428,20 +2431,28 @@
             <h4>추가 A · 제미나이 라이브, 말로 대화해 보기</h4>
             <span class="mtag">추가</span>
           </div>
-          <p class="mlead">라이브 아이콘을 누르고 전화하듯 말로 물어보세요. 손이 바쁠 때 특히 편해요. 두 질문 중 하나를 복사해 말해 보세요.</p>
-          <div class="grid grid-2" style="margin-top:10px;">
-            <article class="qcard" data-q="live1" data-check="q-live1" data-hint="<b>말로 해 보기</b> <span class='ar'>①</span> 라이브 아이콘을 누르고 마이크 허용 <span class='ar'>→</span> <span class='ar'>②</span> 이 질문을 그대로 말해 보기">
-              <span class="qtag">라이브 질문 1</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">냉장고에 두부랑 달걀이 있는데 오늘 저녁 뭐 해 먹을까?</p>
-              <button class="copy-btn" type="button" data-copy="live1">
+          <p class="mlead">라이브 아이콘을 누르고 전화하듯 말로 물어보세요. 손이 바쁠 때 특히 편해요. 아래 3단계를 차례로 말로 해 보세요 (복사해서 먼저 붙여 넣어도 돼요).</p>
+          <div class="grid grid-3" style="margin-top:10px;">
+            <article class="qcard" data-q="live-s1" data-check="q-live-s1" data-hint="<b>말로 해 보기</b> <span class='ar'>①</span> 라이브 아이콘을 누르고 마이크 허용 <span class='ar'>→</span> <span class='ar'>②</span> 이 질문을 그대로 말해 보기">
+              <span class="qtag">① 첫 마디 (주문)</span>
+              <p class="qtext" contenteditable="true" spellcheck="false">나 일본어 하나도 못 해! 일본 편의점에서 '이거 주세요'처럼 꼭 쓰는 아주 쉬운 말 1개만 한국어 발음이랑 같이 알려 줘. 내가 따라 해 볼 테니까 발음이나 뜻이 맞는지 들어 줘.</p>
+              <button class="copy-btn" type="button" data-copy="live-s1">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                 질문 복사
               </button>
             </article>
-            <article class="qcard" data-q="live2" data-check="q-live2" data-hint="<b>말로 해 보기</b> <span class='ar'>①</span> 라이브 아이콘을 누르고 마이크 허용 <span class='ar'>→</span> <span class='ar'>②</span> 이 질문을 그대로 말해 보기">
-              <span class="qtag">라이브 질문 2</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">국이 짜게 됐는데 어떻게 살려?</p>
-              <button class="copy-btn" type="button" data-copy="live2">
+            <article class="qcard" data-q="live-s2" data-check="q-live-s2" data-hint="<b>이어 말하기</b> <span class='ar'>①</span> 대답을 듣고 나서 <span class='ar'>→</span> <span class='ar'>②</span> 새 대화 말고 같은 라이브에서 이 질문을 말하기">
+              <span class="qtag">② 이어서 묻기 (계산)</span>
+              <p class="qtext" contenteditable="true" spellcheck="false">방금 거 잘 됐어! 이제 계산할 때 '카드 돼요?'나 '봉투 주세요' 중에 딱 1개만 한국어 발음으로 알려 주고, 내가 따라 말하면 들어 줘.</p>
+              <button class="copy-btn" type="button" data-copy="live-s2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                질문 복사
+              </button>
+            </article>
+            <article class="qcard" data-q="live-s3" data-check="q-live-s3" data-hint="<b>마무리 말하기</b> <span class='ar'>①</span> 대답을 듣고 나서 <span class='ar'>→</span> <span class='ar'>②</span> 같은 라이브에서 이 질문을 말하고 상황극 따라 하기">
+              <span class="qtag">③ 마무리 (인사+상황극)</span>
+              <p class="qtext" contenteditable="true" spellcheck="false">마지막으로 점원한테 인사하는 쉬운 표현 1개만 알려 주고, 방금 배운 3마디를 이어서 짧은 상황극으로 한 번만 연습시켜 줘.</p>
+              <button class="copy-btn" type="button" data-copy="live-s3">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                 질문 복사
               </button>
@@ -2466,34 +2477,6 @@
           </div>
         </article>
       </section>
-    </div>
-  </section>
-
-  <!-- ============================================================ 안전 확인 & 막혔을 때 대처법 (모든 탭 공통 · 페이지 맨 아래) -->
-  <section class="wrap saveguide" id="safety-guide" aria-labelledby="h-safety">
-    <div class="block">
-      <div class="bhead">
-        <span class="bnum" aria-hidden="true">안전</span>
-        <h3 id="h-safety">안전 확인 &amp; 막혔을 때 대처법</h3>
-      </div>
-      <div class="grid grid-2">
-        <article class="mcard" style="margin-top:0;">
-          <div class="mtop"><h4>안전·중단 기준</h4><span class="mtag">안전</span></div>
-          <ul class="bullets">
-            <li><b>삭제·초기화 멈추기:</b> 제미나이가 사진 삭제나 초기화를 제안하면 바로 누르지 말고 멈춰서 다른 방법을 물어보세요.</li>
-            <li><b>화면 공유 전 점검:</b> 알림 미리보기를 가리고, 개인 카톡이나 금융·은행 앱을 닫은 뒤 공유하세요.</li>
-            <li><b>공유 끝난 뒤 확인:</b> Live 화면 공유를 끄고, 상단 공유 표시가 완전히 사라진 걸 확인한 뒤 다른 앱을 여세요.</li>
-          </ul>
-        </article>
-        <article class="mcard" style="margin-top:0;">
-          <div class="mtop"><h4>중간에 막혔을 때</h4><span class="mtag">대처</span></div>
-          <ul class="bullets">
-            <li><b>복사가 안 돼요:</b> 질문 문장을 길게 눌러 전체 선택 → 복사한 뒤, 제미나이 입력창을 길게 눌러 붙여넣으세요.</li>
-            <li><b>Live 메뉴가 없어요:</b> 마이크로 말하거나 사진 한 장만 올려서 같은 대화 안에서 이어 물어보세요.</li>
-            <li><b>조사가 너무 길어져요:</b> 조사 계획의 지역·기간만 맞는지 보고, 공식 공고와 직접 대조해 확인하세요.</li>
-          </ul>
-        </article>
-      </div>
     </div>
   </section>
 
