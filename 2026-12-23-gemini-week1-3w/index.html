@@ -365,6 +365,68 @@
     min-width:0;
   }
 
+  /* ---------- nested sub-boxes inside menu cards (real menu tree) ---------- */
+  .mcard .msub{
+    margin-top:12px;
+    background:#FAF6EE;
+    border:1px solid #EADFC4;
+    border-left:4px solid var(--gold);
+    border-radius:14px;
+    padding:13px 15px 14px;
+    min-width:0;
+  }
+  .msub .msubtop{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  }
+  .msub h5{
+    margin:0; padding:0;
+    font-size:15.5px; font-weight:800; letter-spacing:-0.02em;
+    color:var(--navy); line-height:1.4;
+  }
+  .msub .msubtag{
+    font-size:11.5px; font-weight:800; letter-spacing:.01em;
+    color:var(--gold-deep);
+    background:var(--gold-soft);
+    border:1px solid #E6D2A2;
+    border-radius:999px;
+    padding:2px 8px;
+    line-height:1.4;
+  }
+  .msub .mlead{margin-top:6px; font-size:14.3px;}
+  .msub .bullets li{font-size:14px;}
+  .msub .note{margin-top:10px; background:#FFFDF8; border-color:#E4CF9B;}
+  .msub .mpath{
+    display:inline-block;
+    margin-top:8px;
+    font-size:13.2px; font-weight:800; letter-spacing:-.01em;
+    color:var(--navy);
+    background:#fff;
+    border:1px solid #E6D2A2;
+    border-radius:9px;
+    padding:5px 10px;
+    line-height:1.55;
+  }
+  .msub .exquote{
+    display:block;
+    margin-top:8px;
+    padding:9px 11px;
+    background:#fff;
+    border:1px solid #EADFC4;
+    border-radius:10px;
+    font-size:13.6px; line-height:1.6; font-weight:700;
+    color:var(--navy);
+  }
+  .mcard .mpoint{
+    margin-top:11px;
+    padding:9px 12px;
+    background:var(--gold-soft);
+    border:1px dashed #D9BE7E;
+    border-radius:11px;
+    font-size:13.7px; font-weight:700; line-height:1.55;
+    color:#584513;
+  }
+  .mcard .mpoint b{color:var(--navy); font-weight:800;}
+
   /* ---------- option cards (mode selector) ---------- */
   .opt{
     background:var(--card);
@@ -1766,46 +1828,76 @@
         <article class="mcard">
           <div class="mtop">
             <h4>맞춤설정 (Customize)</h4>
-            <span class="mtag">2026. 10. 13 순차 적용 · 모든 요금제</span>
+            <span class="mtag">왼쪽 메뉴 ⑤ · 2026. 10. 13 순차 적용 · 모든 요금제</span>
           </div>
-          <p class="mlead">제미나이에 연결할 앱과 스킬을 관리해요. 안에는 <b>Discover(발견·추천)</b>, <b>커넥터(연결된 앱)</b>, <b>스킬</b> 탭이 있어요. (외부 앱 연결 구경 코너라 수업에서는 가볍게 훑고 지나가시면 돼요.)</p>
+          <p class="mlead">제미나이에 연결할 앱과 스킬을 관리해요. 안에는 <b>Discover(발견·추천)</b>, <b>커넥터(연결된 앱)</b>, <b>스킬</b> 탭 세 개가 있어요. (외부 앱 연결 구경 코너라 수업에서는 가볍게 훑고 지나가시면 돼요.)</p>
           <ul class="bullets">
-            <li><b>답변 스타일(말투·형식 고정) 진짜 위치:</b> <b>왼쪽 메뉴(≡) → 맨 아래 설정(톱니바퀴) → 개인 인텔리전스 → Gemini 요청 사항</b>에 한 번만 적어 두면 앞으로 모든 채팅에 적용돼요. <b>예시:</b> "설명은 쉬운 말로 짧게, 중요한 내용은 번호나 표로 정리해 줘. 확실하지 않은 사실은 추측하지 말고 모른다고 말해 줘."</li>
-            <li><b>연결된 앱:</b> 40개 이상의 앱·서비스를 이어서 한 대화에서 일을 처리해요. 대화 중 @ 를 입력해 앱을 부를 수 있어요. 연결할 앱은 내가 고르고, 언제든 연결을 끊을 수 있어요.</li>
-            <li><b>스킬(Skills):</b> 자주 쓰는 지침을 저장해 두는 곳이에요(바로 아래 카드).</li>
+            <li><b>탭 ① Discover(발견·추천):</b> 인기·일상 도구·여행·홈 같은 카테고리로 나뉜 외부 앱(YouTube Music 등)을 구경하는 코너예요. 직접 적는 칸은 없고, 수업에서는 가볍게 훑고 지나가요.</li>
+            <li><b>탭 ② 커넥터(연결된 앱):</b> 40개 이상의 앱·서비스를 이어서 한 대화에서 일을 처리해요. 대화 중 @ 를 입력해 앱을 부를 수 있어요. 연결할 앱은 내가 고르고, 언제든 연결을 끊을 수 있어요.</li>
             <li><b>참고:</b> 메뉴는 전 세계·모든 요금제에 열려 있지만, 연결된 앱은 대부분 미국·영어 중심이라 한국 계정에서 보이는 목록은 다를 수 있어요.</li>
           </ul>
+
+          <div class="msub">
+            <div class="msubtop">
+              <h5>안의 탭 ③ · 스킬 (Skills · 구 Gems)</h5>
+              <span class="msubtag">2026. 9. 30 공개</span>
+            </div>
+            <p class="mlead">자주 쓰는 지침을 한 번 저장해 두고 <b>반복해서 쓰는 기능</b>이에요. 예: '내 말투로 블로그 초안 쓰기', '모임 공지 초안 쓰기', '여러 관점 3가지로 답하기'.</p>
+            <ul class="bullets">
+              <li><b>만들기:</b> 스킬 탭 위쪽 <b>＋ 버튼</b>을 누르면 <b>제미나이로 만들기</b>(목표를 설명해 대화로 만들기)와 <b>수동으로 만들기</b>(지침을 직접 쓰기)가 있어요.</li>
+              <li><b>부르기:</b> 입력창에 / 를 입력하고 스킬 이름을 써요(곧 @ 로 바뀔 예정). 질문과 맞으면 제미나이가 알맞은 스킬을 자동으로 골라 쓰기도 해요.</li>
+              <li><b>겹쳐 쓰기:</b> '내 말투' 스킬 + '기관 양식' 스킬처럼 여러 스킬을 한 번에 함께 쓸 수 있어요.</li>
+              <li><b>대화로 만들기:</b> 제미나이가 내 대화 내용을 보고 맞춤 스킬 초안을 만들어 주기도 해요.</li>
+              <li><b>아직 안 되는 것:</b> Canvas, Deep Research, 가이드 학습, 동영상·음악 만들기에는 스킬이 아직 함께 쓰이지 않아요.</li>
+            </ul>
+            <div class="note">
+              <span class="nt">Gem에서 스킬로 넘어가는 중이에요</span>
+              예전의 Gem은 스킬로 바뀌고 있어요. 개인 계정은 2026년 11월부터 스킬로 전환되며, 남아 있는 Gem은 스킬이 완전히 자리 잡을 때 자동으로 스킬로 옮겨져요. 직장·학교 계정은 2027년 3월·6월 순서예요. 화면에 'Gems'가 아직 보여도 정상이에요.
+            </div>
+          </div>
+
+          <p class="mpoint"><b>답변 스타일(말투·형식 고정)</b>은 여기가 아니라 <b>아래 '설정(톱니바퀴)' 안</b>에 있어요.</p>
         </article>
 
         <article class="mcard">
           <div class="mtop">
-            <h4>스킬 (Skills)</h4>
-            <span class="mtag">2026. 9. 30 공개 · 구 Gems</span>
+            <h4>설정 (톱니바퀴)</h4>
+            <span class="mtag">왼쪽 메뉴 ⑧ · 맨 아래 · 모든 요금제</span>
           </div>
-          <p class="mlead">자주 쓰는 지침을 한 번 저장해 두고 <b>반복해서 쓰는 기능</b>이에요. 예: '내 말투로 블로그 초안 쓰기', '모임 공지 초안 쓰기', '여러 관점 3가지로 답하기'.</p>
-          <ul class="bullets">
-            <li><b>부르기:</b> 입력창에 / 를 입력하고 스킬 이름을 써요(곧 @ 로 바뀔 예정). 질문과 맞으면 제미나이가 알맞은 스킬을 자동으로 골라 쓰기도 해요.</li>
-            <li><b>겹쳐 쓰기:</b> '내 말투' 스킬 + '기관 양식' 스킬처럼 여러 스킬을 한 번에 함께 쓸 수 있어요.</li>
-            <li><b>대화로 만들기:</b> 제미나이가 내 대화 내용을 보고 맞춤 스킬 초안을 만들어 주기도 해요.</li>
-            <li><b>아직 안 되는 것:</b> Canvas, Deep Research, 가이드 학습, 동영상·음악 만들기에는 스킬이 아직 함께 쓰이지 않아요.</li>
-          </ul>
-          <div class="note">
-            <span class="nt">Gem에서 스킬로 넘어가는 중이에요</span>
-            예전의 Gem은 스킬로 바뀌고 있어요. 개인 계정은 2026년 11월부터 스킬로 전환되며, 남아 있는 Gem은 스킬이 완전히 자리 잡을 때 자동으로 스킬로 옮겨져요. 직장·학교 계정은 2027년 3월·6월 순서예요. 화면에 'Gems'가 아직 보여도 정상이에요.
-          </div>
-        </article>
+          <p class="mlead">왼쪽 메뉴 맨 아래 <b>톱니바퀴</b> 모양의 설정이에요. 수업에서 자주 찾는 <b>답변 스타일·메모리·사용량 한도</b>가 모두 이 안에 있어요.</p>
 
-        <article class="mcard">
-          <div class="mtop">
-            <h4>메모리 (Memory)</h4>
-            <span class="mtag">2026. 3. 26 이름 변경 · 구 '과거 채팅'</span>
+          <div class="msub">
+            <div class="msubtop">
+              <h5>개인 인텔리전스 → Gemini 요청 사항 (답변 스타일)</h5>
+              <span class="msubtag">한 번만 적으면 모든 채팅에 적용</span>
+            </div>
+            <span class="mpath">왼쪽 메뉴(≡) → 맨 아래 설정(톱니바퀴) → 개인 인텔리전스 → Gemini 요청 사항</span>
+            <p class="mlead">여기에 한 번만 적어 두면 앞으로 모든 채팅에 같은 말투·형식으로 답해 줘요.</p>
+            <span class="exquote">"설명은 쉬운 말로 짧게, 중요한 내용은 번호나 표로 정리해 줘. 확실하지 않은 사실은 추측하지 말고 모른다고 말해 줘."</span>
           </div>
-          <p class="mlead">'과거 채팅'이 <b>메모리</b>로 이름이 바뀌었어요. 예전 대화에서 배운 내 취향·관계·상황을 기억해 다음 대답에 활용해요.</p>
-          <ul class="bullets">
-            <li><b>다른 AI에서 옮겨 오기:</b> 설정의 '메모리 가져오기'에서 제미나이가 주는 질문을 다른 AI에 붙여넣고, 돌아온 답을 제미나이에 붙여넣으면 끝나요.</li>
-            <li><b>대화 기록 통째로:</b> 다른 AI의 대화 기록을 ZIP 파일(최대 5GB)로 올려 이어서 쓸 수도 있어요.</li>
-            <li><b>내가 관리:</b> 기억한 내용은 언제든 보고 지울 수 있어요.</li>
-          </ul>
+
+          <div class="msub">
+            <div class="msubtop">
+              <h5>개인 인텔리전스 → 메모리 (과거 채팅 기억)</h5>
+              <span class="msubtag">2026. 3. 26 이름 변경 · 구 '과거 채팅'</span>
+            </div>
+            <p class="mlead">'과거 채팅'이 <b>메모리</b>로 이름이 바뀌었어요. 예전 대화에서 배운 내 취향·관계·상황을 기억해 다음 대답에 활용해요.</p>
+            <ul class="bullets">
+              <li><b>다른 AI에서 옮겨 오기:</b> 설정의 '메모리 가져오기'에서 제미나이가 주는 질문을 다른 AI에 붙여넣고, 돌아온 답을 제미나이에 붙여넣으면 끝나요.</li>
+              <li><b>대화 기록 통째로:</b> 다른 AI의 대화 기록을 ZIP 파일(최대 5GB)로 올려 이어서 쓸 수도 있어요.</li>
+              <li><b>내가 관리:</b> 기억한 내용은 언제든 보고 지울 수 있어요.</li>
+            </ul>
+          </div>
+
+          <div class="msub">
+            <div class="msubtop">
+              <h5>사용량 한도</h5>
+              <span class="msubtag">5시간 한도 · 주간 한도</span>
+            </div>
+            <ul class="bullets">
+              <li>왼쪽 메뉴(≡) → 설정(톱니바퀴) → <b>사용량 한도</b>에서 5시간마다 갱신되는 사용 한도와 주간 한도를 확인해요.</li>
+            </ul>
+          </div>
         </article>
 
         <div class="mlist" aria-label="나머지 왼쪽 메뉴">
