@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0F213B" />
 <meta name="description" content="2026년 12월 제미나이 전체 기능 지도 &amp; 최신 업데이트, 4요소 질문 설계, 사진 실전까지 — 1주차 디지털 함께해요 줌 수업 실습 노트 (3주 정리형)" />
-<title>제미나이 전체 기능 지도 &amp; 최신 업데이트 | 1주차 · 디지털 함께해요 실습 노트 (3주 정리형)</title>
+<title>제미나이 인터페이스 &amp; 실습 | 1주차 · 디지털 함께해요 실습 노트</title>
 
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="정주쌤 · 위드쌤 디지털 클래스" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://tyche3835.github.io/ai-cards/2026-12-23-gemini-week1-3w/" />
-<meta property="og:title" content="제미나이 전체 기능 지도 &amp; 최신 업데이트 | 1주차 실습 노트 (3주 정리형)" />
+<meta property="og:title" content="제미나이 인터페이스 &amp; 실습 | 1주차 · 디지털 함께해요 실습 노트" />
 <meta property="og:description" content="2026. 12. 23 (수) 줌 수업 · 설명 + 시연 2개 · 화면·메뉴 전체 지도, 질문 설계 심화, 사진 실전 3탭 실습 노트" />
 <meta property="og:image" content="https://tyche3835.github.io/ai-cards/2026-12-23-gemini-week1-3w/og-thumb.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="제미나이 전체 기능 지도 &amp; 최신 업데이트 — 1주차 디지털 함께해요 실습 노트 (3주 정리형)" />
+<meta property="og:image:alt" content="제미나이 인터페이스 &amp; 실습 | 1주차 · 디지털 함께해요 실습 노트" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="제미나이 전체 기능 지도 &amp; 최신 업데이트 | 1주차 실습 노트 (3주 정리형)" />
+<meta name="twitter:title" content="제미나이 인터페이스 &amp; 실습 | 1주차 · 디지털 함께해요 실습 노트" />
 <meta name="twitter:description" content="2026. 12. 23 (수) 줌 수업 · 설명 + 시연 2개 · 화면·메뉴 전체 지도, 질문 설계 심화, 사진 실전 3탭 실습 노트" />
 <meta name="twitter:image" content="https://tyche3835.github.io/ai-cards/2026-12-23-gemini-week1-3w/og-thumb.png" />
 
@@ -483,31 +483,35 @@
 
   /* ---------- + menu sub-groups (v5: 올리기·첨부 6 + 만들기·도구/모드 7) ---------- */
   .subgrp{margin-top:14px;}
+  /* v7 Level 2: 챕터 배너보다 한 단계 가벼운 웜 아이보리·골드 틴트 바 */
   .sghead{
     display:flex; align-items:center; gap:8px;
     margin:0 0 9px;
     padding:8px 12px 8px 10px;
-    background:linear-gradient(120deg,var(--navy) 0%,var(--navy-2) 65%,var(--navy-3) 100%);
-    border-left:4px solid var(--gold);
+    background:#F4EEE1;
+    border:1px solid #DFCFA9;
+    border-left:5px solid #C9A44C;
     border-radius:12px;
-    box-shadow:0 2px 8px rgba(15,33,59,.14);
+    color:#0D1F3C;
+    box-shadow:0 1px 4px rgba(15,33,59,.06);
     min-width:0;
   }
   .sgk{
     flex:none;
     display:inline-flex; align-items:center; justify-content:center;
     width:26px; height:26px; border-radius:8px;
-    background:var(--gold); color:var(--navy);
+    background:#0D1F3C; color:#F0D283;
     font-size:14px; font-weight:900; line-height:1;
   }
   .sgh{
     flex:1 1 auto; min-width:0;
     font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.35;
-    color:#fff;
+    color:#0D1F3C;
   }
   .sgc{
     flex:none;
-    background:var(--gold-2); color:var(--navy);
+    background:#FFFFFF; color:#162B4E;
+    border:1px solid #D9C79B;
     border-radius:999px; padding:3px 9px;
     font-size:12.5px; font-weight:800; letter-spacing:.01em; line-height:1.4;
     white-space:nowrap;
@@ -1098,8 +1102,8 @@
   /* 체크 완료 상태 */
   .qcard.is-checked, .wrapitem.is-checked{border-color:#D9C48B;}
   .qcard.is-checked{background:linear-gradient(180deg,#FFFDF6 0%,#FFFFFF 65%);}
-  .block.is-checked > .bhead .bnum{background:linear-gradient(135deg,#D4AF37,#A8822A); box-shadow:none;}
-  .block.is-checked > .bhead h3{color:#2A3E5C;}
+  .block.is-checked > .bhead .bnum{background:linear-gradient(135deg,#E2BE67,#C49A3E); box-shadow:none;}
+  .block.is-checked > .bhead h3{color:#FFFFFF;}
   .wk.is-checked{border-color:#D9C48B; background:linear-gradient(180deg,#FFFDF6,#fff);}
 
 
@@ -1384,6 +1388,119 @@
   .is-jump-target{animation:jumpPulse 1.1s ease-out;}
   @media (prefers-reduced-motion: reduce){ .is-jump-target{animation:none;} }
 
+  /* ================= v7: 3단계 섹션 위계 — Level 1 네이비 챕터 바 + 골드 구분선 ================= */
+  /* Level 1: 최상위 섹션(.block) — 위쪽 넓은 여백 + 골드 구분선 */
+  .block{
+    margin-top:64px;
+    padding-top:22px;
+    border-top:2px solid rgba(201,164,76,0.55);
+  }
+  /* 탭마다 첫 섹션은 탭 안내문 바로 아래라 구분선·큰 여백 생략 */
+  #w1-01, #w2-01, #w3-01{
+    margin-top:26px;
+    padding-top:0;
+    border-top:0;
+  }
+  /* 오늘의 마무리(네이비 카드)는 자체 골드 라인이 있어 구분선 생략 */
+  .block.wrapup{
+    padding-top:18px;
+    border-top:0;
+  }
+
+  /* Level 1: 챕터 배너 — 딥 네이비 풀폭 배너 + 골드 하단선 */
+  .block > .bhead:first-child{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+    padding:14px 18px;
+    background:linear-gradient(135deg, #0D1F3C 0%, #173059 100%);
+    border-bottom:3px solid #D4AE55;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(13,31,60,0.14);
+  }
+  .block > .bhead:first-child h2,
+  .block > .bhead:first-child h3{
+    flex:1 1 auto;
+    min-width:0;
+    margin-top:0;
+    padding-top:0;
+    font-size:20px;
+    font-weight:800;
+    line-height:1.32;
+    letter-spacing:-0.025em;
+    color:#FFFFFF;
+  }
+  .block > .bhead:first-child .bnum{
+    flex:none;
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:38px; height:auto;
+    padding:4px 11px;
+    margin-top:0;
+    border-radius:8px;
+    background:linear-gradient(135deg, #E2BE67 0%, #C49A3E 100%);
+    color:#0D1F3C;
+    font-size:14.5px; font-weight:900; letter-spacing:.02em; line-height:1.15;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.35), 0 2px 6px rgba(0,0,0,.16);
+  }
+
+  /* 완료 체크 버튼 — 네이비 위 유리 테두리, 체크되면 골드 채움 + 네이비 글자 */
+  .block > .bhead:first-child .ckbtn{
+    margin-left:auto;
+    align-self:center;
+    margin-top:0;
+    background:rgba(255,255,255,0.14);
+    color:#FFFFFF;
+    border:1.5px solid rgba(255,255,255,0.55);
+  }
+  .block > .bhead:first-child .ckbtn .ckbox{
+    background:rgba(255,255,255,0.94);
+    border-color:rgba(255,255,255,0.94);
+    color:transparent;
+  }
+  .block > .bhead:first-child .ckbtn[aria-pressed="true"]{
+    background:linear-gradient(135deg, #EFCF7F 0%, #D9B25A 100%);
+    border-color:#E9C877;
+    color:#0D1F3C;
+  }
+  .block > .bhead:first-child .ckbtn[aria-pressed="true"] .ckbox{
+    background:#0D1F3C;
+    border-color:#0D1F3C;
+    color:#F2D27A;
+  }
+
+  /* 오늘의 마무리(네이비 카드) 안의 배너는 유리 질감으로 구분 */
+  .wrapup > .bhead:first-child{
+    background:linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.06) 100%);
+    border:1px solid rgba(242,210,122,0.5);
+    border-bottom:3px solid #D4AE55;
+    box-shadow:0 4px 14px rgba(0,0,0,0.18);
+  }
+
+  /* 04 안의 번호 없는 보조 소제목(.bhead)은 챕터 배너와 경쟁하지 않게 가벼운 소제목으로 */
+  .block > .bhead:not(:first-child){
+    align-items:center;
+    margin-bottom:10px;
+    padding:2px 0 2px 11px;
+    border-left:4px solid #C9A44C;
+  }
+  .block > .bhead:not(:first-child) h3{
+    padding-top:0;
+    font-size:18px;
+    color:#0D1F3C;
+  }
+
+  @media (min-width:900px){
+    .block > .bhead:first-child h2,
+    .block > .bhead:first-child h3{font-size:22px;}
+  }
+  @media (max-width:720px){
+    .block{margin-top:48px;}
+    .block > .bhead:first-child{padding:12px 14px; gap:8px;}
+    .block > .bhead:first-child h2,
+    .block > .bhead:first-child h3{font-size:20px;}
+  }
+
 </style>
 </head>
 <body>
@@ -1399,9 +1516,9 @@
 <header class="masthead">
   <img class="hero-mark" src="../assets/withssaem-mark-gold.png" alt="" aria-hidden="true" />
   <div class="masthead-inner">
-    <h1>제미나이 인터페이스 완전 지도 <span class="amp">&amp;</span> 질문 심화</h1>
-    <p class="sub">1주차 · 디지털 함께해요 실습 노트 (3주 정리형)</p>
-    <p class="howto">2026. 12. 23 (수) 줌 수업 · 설명 + 시연 2개로 깔끔하게! 나머지 복사 카드는 녹화본과 이 노트로 직접 해 보세요.</p>
+    <h1>제미나이 인터페이스 <span class="amp">&amp;</span> 실습</h1>
+    <p class="sub">1주차 · 디지털 함께해요 실습 노트</p>
+    <p class="howto">2026. 12. 23 (수) 줌 수업 · 설명 + 시연 (탭 2 &amp; 탭 3) · 복사해서 직접 실습해 보세요.</p>
   </div>
 </header>
 
