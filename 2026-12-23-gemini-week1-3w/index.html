@@ -392,9 +392,14 @@
     padding:2px 8px;
     line-height:1.4;
   }
-  .msub .mlead{margin-top:6px; font-size:14.3px;}
-  .msub .bullets li{font-size:14px;}
+  .msub .mlead{margin-top:6px;}
   .msub .note{margin-top:10px; background:#FFFDF8; border-color:#E4CF9B;}
+  .msub .mnote{margin-top:10px; padding:10px 12px; font-size:14.5px; line-height:1.6; color:#334155; background:#FFFDF8; border-color:#E4CF9B;}
+  .msub .mnote .nt{font-size:14px; color:#475569; margin-bottom:2px;}
+  .msub .bullets .subbul{margin:4px 0 0; padding:0; list-style:none;}
+  .msub .bullets .subbul li{margin-top:5px; padding-left:13px; font-size:inherit;}
+  .msub .bullets .subbul li::before{width:5px; height:5px; top:.64em; left:1px; background:var(--gold-deep);}
+  .msub .bullets li .exquote{font-size:inherit; line-height:1.6;}
   .msub .mpath{
     display:inline-block;
     margin-top:8px;
@@ -1344,6 +1349,8 @@
     .mlead{font-size:17.5px;}
     .bullets li{font-size:17.5px;}
     .msub h5{font-size:17.5px;}
+    .msub .mnote{font-size:14px;}
+    .msub .mnote .nt{font-size:13.5px;}
     .note{font-size:17.5px;}
     .note .nt{font-size:15.5px;}
     .mrow{grid-template-columns:124px minmax(0,1fr);}
@@ -1857,19 +1864,25 @@
             </div>
             <p class="mlead">자주 쓰는 지침을 한 번 저장해 두고 <b>반복해서 쓰는 기능</b>이에요. 예: '내 말투로 블로그 초안 쓰기', '모임 공지 초안 쓰기', '여러 관점 3가지로 답하기'.</p>
             <ul class="bullets">
-              <li><b>만들기:</b> 스킬 탭 위쪽 <b>＋ 버튼</b>을 누르면 <b>제미나이로 만들기</b>(목표를 설명해 대화로 만들기)와 <b>수동으로 만들기</b>(지침을 직접 쓰기)가 있어요.</li>
+              <li><b>만들기:</b> 스킬 탭 위쪽 <b>＋ 버튼</b>을 누르면 2가지 방법이 있어요.
+                <ul class="subbul">
+                  <li><b>제미나이로 만들기:</b> 제미나이와 대화하면서 원하는 스킬을 만들어요. 처음 만들 때는 <b>태스크 설정 → 사용</b> → 민감한 작업 감독 안내 <b>체크 후 계속</b>을 눌러야 시작돼요.</li>
+                  <li><b>수동으로 만들기:</b> <b>스킬 이름</b> · <b>설명</b> · <b>요청 사항</b> 칸에 내가 직접 적어 넣어요.</li>
+                </ul>
+              </li>
+              <li><b>요청 사항 예시 (괄호 부분만 바꿔 쓰기):</b> <span class="exquote">"(나는 [모임 공지 초안]을 자주 써. [날짜·장소·회비]만 적으면 [카톡에 올릴 짧고 정중한 공지]로 정리해 줘.)"</span></li>
               <li><b>부르기:</b> 입력창에 / 를 입력하고 스킬 이름을 써요(곧 @ 로 바뀔 예정). 질문과 맞으면 제미나이가 알맞은 스킬을 자동으로 골라 쓰기도 해요.</li>
               <li><b>겹쳐 쓰기:</b> '내 말투' 스킬 + '기관 양식' 스킬처럼 여러 스킬을 한 번에 함께 쓸 수 있어요.</li>
               <li><b>대화로 만들기:</b> 제미나이가 내 대화 내용을 보고 맞춤 스킬 초안을 만들어 주기도 해요.</li>
               <li><b>아직 안 되는 것:</b> Canvas, Deep Research, 가이드 학습, 동영상·음악 만들기에는 스킬이 아직 함께 쓰이지 않아요.</li>
             </ul>
-            <div class="note">
+            <div class="note mnote">
               <span class="nt">Gem에서 스킬로 넘어가는 중이에요</span>
-              예전의 Gem은 스킬로 바뀌고 있어요. 개인 계정은 2026년 11월부터 스킬로 전환되며, 남아 있는 Gem은 스킬이 완전히 자리 잡을 때 자동으로 스킬로 옮겨져요. 직장·학교 계정은 2027년 3월·6월 순서예요. 화면에 'Gems'가 아직 보여도 정상이에요.
+              예전의 Gem은 스킬로 바뀌고 있어요. 개인 계정은 2026년 11월부터 스킬로 전환되며, 직장·학교 계정은 2027년 3월·6월 순서예요. 화면 안내 문구상 <b>2026년 12월 24일 전</b>까지 변환되지 않은 Gem 파일 다운로드 안내가 표시돼요.<br>
+              <b>내 Gem:</b> 하나씩 <b>검토 → 저장 및 설치</b>를 눌러야 스킬로 넘어가요. (점 세 개 메뉴엔 다운로드가 없고 <b>지금 사용 · 제미나이로 수정 · 직접 수정 · 설치 · 삭제</b>만 보여요.)<br>
+              <b>공유받은 Gem:</b> 내 것이 아니면 <b>저장 및 설치</b> 버튼이 안 뜨고 <b>"스킬을 로드할 수 없음"</b>으로 나올 수 있어요.
             </div>
           </div>
-
-          <p class="mpoint"><b>답변 스타일(말투·형식 고정)</b>은 여기가 아니라 <b>아래 '설정(톱니바퀴)' 안</b>에 있어요.</p>
         </article>
 
         <article class="mcard">
