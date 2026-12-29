@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0F213B" />
-<meta name="description" content="2026년 12월 제미나이 창작 3종의 엔진(Nano Banana 3 · Lyria 3.5 · Gemini Omni Flash·Veo 3.1), 이미지 6파트 39개·음악 5종 실습, Canvas, 태스크·에이전트, 12월 최신 업데이트(스킬 전환) — 2주차 디지털 함께해요 줌 수업 실습 노트" />
+<meta name="description" content="2026년 12월 제미나이 창작 3종의 엔진(Nano Banana 3 · Lyria 3.5 · Gemini Omni Flash·Veo 3.1), 이미지 6파트 36개·음악 5종 실습, Canvas, 태스크·에이전트, 12월 최신 업데이트(스킬 전환) — 2주차 디지털 함께해요 줌 수업 실습 노트" />
 <title>제미나이 창작 3종 &amp; Canvas · 태스크·에이전트 | 2주차 · 디지털 함께해요 실습 노트</title>
 
 <meta property="og:type" content="article" />
@@ -2790,6 +2790,81 @@
     font-size:16.5px; font-weight:700; line-height:1.58; color:#584513; letter-spacing:-.01em;
   }
   @media (max-width:899.98px){ .share-line{font-size:17.5px;} }
+
+  /* ================= v16: 원클릭 5프리셋 + 기초 ①·② 시그니처 카드 ================= */
+  .bpresets{
+    margin-top:12px; padding:11px 12px 12px; border-radius:15px;
+    background:rgba(255,255,255,.06); border:1.3px dashed rgba(242,210,122,.5);
+  }
+  .bpresets-label{
+    font-size:13px; font-weight:800; letter-spacing:.02em; color:var(--gold-2); line-height:1.5;
+  }
+  .bpresets-label b{color:#FFF4D6; font-weight:800;}
+  .bpresets-hint{margin-left:2px; font-size:12px; font-weight:700; color:#BFD0E6; letter-spacing:-.01em;}
+  .bpreset-row{display:flex; flex-wrap:wrap; gap:7px; margin-top:8px;}
+  .bpreset{
+    font-family:inherit; display:inline-flex; align-items:center; gap:5px;
+    padding:8px 12px 8px 9px; border-radius:999px; cursor:pointer;
+    background:rgba(255,255,255,.1); border:1.5px solid rgba(242,210,122,.55); color:#FFF4D6;
+    font-size:14.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .1s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .bpreset .bpn{
+    display:inline-flex; align-items:center; justify-content:center; flex:none;
+    width:21px; height:21px; border-radius:50%; font-size:12.5px; font-weight:900; line-height:1;
+    background:linear-gradient(135deg,#F6DD97 0%,#D4AF37 100%); color:#0D1F3C;
+  }
+  .bpreset:hover{background:rgba(242,210,122,.22);}
+  .bpreset:active{transform:scale(.96);}
+  .bpreset:focus-visible{outline:3px solid #F2D27A; outline-offset:2px;}
+  .bpreset.is-active{
+    background:linear-gradient(135deg,#F7E1A0 0%,#E2BE67 55%,#C49A3E 100%);
+    border-color:#FBEDC4; color:#0D1F3C;
+    box-shadow:0 4px 12px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .bpreset.is-active .bpn{background:#0F213B; color:var(--gold-2);}
+  .bp-stage.is-preset-flash{animation:bpPresetFlash .95s ease-out;}
+  @keyframes bpPresetFlash{
+    0%{border-color:#F7E1A0; box-shadow:0 0 0 0 rgba(242,210,122,.85), inset 0 0 30px rgba(242,210,122,.4);}
+    100%{border-color:rgba(242,210,122,.4); box-shadow:0 0 0 10px rgba(242,210,122,0), inset 0 0 0 rgba(242,210,122,0);}
+  }
+  .bp-live.is-flash{animation:bpLiveFlash .95s ease-out;}
+  @keyframes bpLiveFlash{
+    0%{background:#F7E1A0; color:#0D1F3C; border-color:#FFF4D6;}
+    100%{background:rgba(242,210,122,.2); color:#FFF4D6; border-color:rgba(242,210,122,.55);}
+  }
+  @media (max-width:899.98px){
+    .bpresets-label{font-size:14.5px;}
+    .bpresets-hint{display:block; margin:1px 0 0; font-size:13px;}
+    .bpreset{font-size:15.5px; padding:9px 13px 9px 9px;}
+  }
+
+  /* 기초 ①·② 시그니처 카드 — 네이비/블루 배지 + 상단 액센트 */
+  .qcard.fcard{
+    border:1.5px solid #BFD0E6; border-left:6px solid #16325C;
+    background:linear-gradient(180deg,#F5F9FF 0%,#FFFFFF 42%);
+    box-shadow:0 2px 4px rgba(15,33,59,.05), 0 14px 30px rgba(22,50,92,.13);
+    position:relative; overflow:hidden;
+  }
+  .qcard.fcard::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:4px;
+    background:linear-gradient(90deg,#0F213B 0%,#24466F 45%,#C9A24B 100%);
+    pointer-events:none;
+  }
+  .qcard.fcard > .qtag{
+    margin-top:5px; padding:4px 12px;
+    color:#FFF4D6; background:linear-gradient(135deg,#0F213B 0%,#1E3A63 60%,#24466F 100%);
+    border:1.5px solid #F2D27A; box-shadow:0 2px 8px rgba(15,33,59,.22);
+  }
+  .qcard.fcard > .qtag .fbadge{
+    display:inline-block; margin-right:6px; padding:0 7px; border-radius:999px;
+    background:var(--gold-2); color:#0D1F3C; font-weight:900; letter-spacing:-.01em;
+  }
+  .qcard.fcard.is-checked{border-color:#BFD0E6; border-left-color:#16325C; background:linear-gradient(180deg,#F5F9FF 0%,#FFFFFF 55%);}
+  @media (max-width:720px){
+    .qcard.fcard > .qtag{border-radius:14px; padding:5px 11px; line-height:1.45; max-width:calc(100% - 140px);}
+  }
 </style>
 </head>
 <body>
@@ -2851,7 +2926,7 @@
           <button type="button" class="qm-card" data-qmtab="2" aria-label="탭 2 · 이미지 실습으로 바로 가기">
             <span class="qm-tab">탭 2</span>
             <span class="qm-name">이미지 실습</span>
-            <span class="qm-desc">312단어 클릭 조립기 · 6파트 39실습 · 실전 백과</span>
+            <span class="qm-desc">312단어 클릭 조립기 · 6파트 36실습 · 실전 백과</span>
             <span class="qm-go" aria-hidden="true">열어 보기 →</span>
           </button>
           <button type="button" class="qm-card" data-qmtab="3" aria-label="탭 3 · 음악·동영상으로 바로 가기">
@@ -2882,7 +2957,7 @@
         <div class="tbl ovtbl" role="table" aria-label="오늘 수업 한눈에">
           <div class="trow" role="row">
             <div class="tc key" role="rowheader">배우는 내용</div>
-            <div class="tc" role="cell"><b>이미지 6파트(39개)</b> · <b>음악 5가지</b> · <b>짧은 영상</b> 만들기 <span class="ovsep">＋</span> Canvas 문서 다듬기 <span class="ovsep">＋</span> 아침 브리핑 맡기기</div>
+            <div class="tc" role="cell"><b>이미지 6파트(36개)</b> · <b>음악 5가지</b> · <b>짧은 영상</b> 만들기 <span class="ovsep">＋</span> Canvas 문서 다듬기 <span class="ovsep">＋</span> 아침 브리핑 맡기기</div>
           </div>
           <div class="trow" role="row">
             <div class="tc key" role="rowheader">탭 순서</div>
@@ -2962,7 +3037,7 @@
                 <p class="cv-use"><span class="cv-k">어디에 쓸까</span> 인사 그림 · 초대장 · 카드뉴스 배경</p>
                 <p class="cv-how"><span class="cv-k chat">그냥 채팅</span> “그려 줘” 한마디로도 그림은 나와요.</p>
                 <p class="cv-how"><span class="cv-k tool">도구 켜기</span> <b>스타일·사진 편집</b>을 바로 골라 써요.</p>
-                <span class="cv-ex">탭 2 · 이미지 6파트(39개)에서 실습</span>
+                <span class="cv-ex">탭 2 · 이미지 6파트(36개)에서 실습</span>
               </li>
               <li>
                 <div class="cv-top"><span class="n">2</span><b class="cv-name">음악 만들기</b><span class="cv-badge free">무료 가능</span></div>
@@ -3112,7 +3187,7 @@
           </article>
         </div>
 
-        <button type="button" class="bridge" data-goto="w2-img-part0">→ 탭 2에서 이미지 실습 6파트 39개 바로 해 보기</button>
+        <button type="button" class="bridge" data-goto="w2-img-part0">→ 탭 2에서 이미지 실습 6파트 36개 바로 해 보기</button>
       </section>
 
       <!-- 01-2 음악 만들기 -->
@@ -3321,31 +3396,41 @@
   <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
     <div class="wrap">
       <div class="phead">
-        <span class="pnum">탭 2 · 이미지 실습 (이미지 6파트 39개)</span>
+        <span class="pnum">탭 2 · 이미지 실습 (이미지 6파트 36개)</span>
         <h2>말로 설명해 그림을 만들어요</h2>
-        <p>전속 화가 <b>Nano Banana 3</b>로 이미지 6파트(39개)를 만들어 봐요. 먼저 <b>파트 0 · 톡톡 눌러 완성하는 마법 프롬프트 조립기</b>에서 단어를 눌러 문장을 완성해 보세요.</p>
+        <p>전속 화가 <b>Nano Banana 3</b>로 이미지 6파트(36개)를 만들어 봐요. 먼저 <b>파트 0 · 톡톡 눌러 완성하는 마법 프롬프트 조립기</b>에서 단어를 눌러 문장을 완성해 보세요.</p>
         <p>복사 버튼을 누르면 질문이 복사돼요. 제미나이 입력창에 길게 눌러 붙여넣기만 하면 됩니다.</p>
         <p class="edithint">✎ <b>질문을 눌러 내 상황에 맞게 고친 뒤 복사할 수 있어요.</b> 고친 카드에는 <b>원문 되돌리기</b>가 나타나요.</p>
-        <div class="summary-strip">이미지 <b>6파트(39개)</b> · 파트 0 <b>마법 프롬프트 조립기</b></div>
+        <div class="summary-strip">이미지 <b>6파트(36개)</b> · 파트 0 <b>마법 프롬프트 조립기</b></div>
         <p class="accordion-hint">이미지 파트는 제목을 누르면 <b>＋/－</b>로 열고 닫혀요. <b>파트 0</b>은 기본으로 펼쳐져 있어요.</p>
       </div>
 
       <details class="imgpart" id="w2-img-part0" data-jump="이미지" open>
         <summary class="ipart-head">
           <span class="ipnum">파트 0</span>
-          <span class="iptitle">마법의 단어장 &amp; 톡톡 조립기<span class="ipsub">단어를 톡톡 눌러 문장을 완성하는 마법 프롬프트 조립기 + 기초 실습 5개</span></span>
-          <span class="ipcount">5개 + 단어장</span>
+          <span class="iptitle">마법의 단어장 &amp; 톡톡 조립기<span class="ipsub">단어를 톡톡 눌러 문장을 완성하는 마법 프롬프트 조립기 + 원클릭 프리셋 5 &amp; 기초 실습 2개</span></span>
+          <span class="ipcount">2개 + 단어장</span>
           <span class="ipx" aria-hidden="true"></span>
         </summary>
         <div class="ipart-body">
-            <p class="bdesc">원하는 그림이 안 나올 때 꺼내 쓰는 <b>마법의 단어장</b>과 <b>한 줄 공식</b>(마지막에 <b>비율</b>까지!)이에요. 먼저 아래 <b>조립기</b>에서 단어를 톡톡 눌러 문장을 완성해 보고, 5개 기초 실습으로 말 한 마디가 그림을 어떻게 바꾸는지 몸으로 느껴 봐요.</p>
+            <p class="bdesc">원하는 그림이 안 나올 때 꺼내 쓰는 <b>마법의 단어장</b>과 <b>한 줄 공식</b>(마지막에 <b>비율</b>까지!)이에요. 먼저 아래 <b>조립기</b>에서 단어를 톡톡 눌러 문장을 완성해 보고, 급할 땐 <b>원클릭 프리셋 5가지</b>로 분위기를 한 번에 바꿔 봐요. 마지막엔 꼭 해 보는 <b>기초 실습 2개</b>로 말 한 마디가 그림을 어떻게 바꾸는지 몸으로 느껴 봐요.</p>
             <div class="wbcluster" id="w2-part0-bank">
             <div class="builder" id="bpBuilder">
               <span class="bp-kicker">톡톡 눌러 완성하는 마법 프롬프트 조립기</span>
-              <p class="bp-lead">아래 단어 상자에서 마음에 드는 말을 <b>톡톡</b> 누르면, 이 문장의 노란 칸이 그 말로 바뀌어요. 문장이 마음에 들면 <b>완성 문장 복사</b>를 눌러 제미나이 입력창에 붙여넣기만 하면 돼요!</p>
+              <p class="bp-lead">아래 단어 상자에서 마음에 드는 말을 <b>톡톡</b> 누르면, 이 문장의 노란 칸이 그 말로 바뀌어요. 문장이 마음에 들면 <b>완성 문장 복사</b>를 눌러 제미나이 입력창에 붙여넣기만 하면 돼요! 급할 땐 아래 <b>한 번에 바꿔 보기 프리셋 5가지</b>를 눌러 보세요.</p>
               <div class="bp-stage">
-                <div class="bp-label">지금 내 문장 <span class="bp-live">톡톡 바뀌어요</span></div>
+                <div class="bp-label">지금 내 문장 <span class="bp-live" id="bpLive" aria-live="polite">톡톡 바뀌어요</span></div>
                 <p class="bp-sentence" id="bpSentence"><button type="button" class="bp-slot" id="bpSlotStyle" data-cat="1" aria-label="화풍·스타일 단어 고르기">35mm 영화 스틸컷</button> 스타일로, <span class="bp-input" id="bpSubject" contenteditable="true" role="textbox" aria-label="주인공과 행동 (직접 고쳐 쓰기)" spellcheck="false">창가에서 커피 마시는 노란 고양이</span> <button type="button" class="bp-slot" id="bpSlotFrame" data-cat="2" aria-label="거리·구도 단어 고르기">클로즈업</button><span id="bpFrameJosa">으로</span> 그려 줘. <button type="button" class="bp-slot" id="bpSlotLight" data-cat="3" aria-label="빛·시간대 단어 고르기">비 오는 밤 창가 네온사인 보케</button><span id="bpLightJosa">가</span> 비치고, <button type="button" class="bp-slot" id="bpSlotMood" data-cat="4" aria-label="분위기·색감 단어 고르기">시네마틱 깊은 색감 대비</button> 분위기로, <button type="button" class="bp-slot" id="bpSlotRatio" data-cat="5" aria-label="비율 단어 고르기">16:9 가로 긴</button> 비율로, 글자 없이 깔끔하게.</p>
+              </div>
+              <div class="bpresets" id="bpPresets" role="group" aria-label="한 번에 바꿔 보기 — 5가지 완전 다른 분위기">
+                <div class="bpresets-label">한 번에 바꿔 보기 — <b>5가지 완전 다른 분위기</b><span class="bpresets-hint">누르면 다섯 칸이 한 번에 바뀌어요</span></div>
+                <div class="bpreset-row">
+                  <button type="button" class="bpreset" data-preset="0" aria-pressed="false"><span class="bpn" aria-hidden="true">①</span>🎬 영화 스틸컷</button>
+                  <button type="button" class="bpreset" data-preset="1" aria-pressed="false"><span class="bpn" aria-hidden="true">②</span>🧸 픽사 3D</button>
+                  <button type="button" class="bpreset" data-preset="2" aria-pressed="false"><span class="bpn" aria-hidden="true">③</span>🐯 한국 민화</button>
+                  <button type="button" class="bpreset" data-preset="3" aria-pressed="false"><span class="bpn" aria-hidden="true">④</span>🧶 양모 펠트</button>
+                  <button type="button" class="bpreset" data-preset="4" aria-pressed="false"><span class="bpn" aria-hidden="true">⑤</span>📷 80년대 필름</button>
+                </div>
               </div>
               <div class="bp-actions">
                 <button type="button" class="bp-copy" id="bpCopy">완성 문장 복사</button>
@@ -3794,10 +3879,10 @@
           </div>
         </details>
             </div>
-            <h4 class="wb-title">기초 실습 5개 — 말 한 마디로 달라지는 그림</h4>
+            <h4 class="wb-title">기초 실습 2개 — 꼭 해 보는 시그니처 연습</h4>
             <div class="qlist">
-            <article class="qcard cmp-b multiq" data-q="img-p0-1" data-check="img-p0-1" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
-              <span class="qtag">실습 0-1 · 짧게 → 밝은 정물 → 코닥 포트라 빈티지</span>
+            <article class="qcard cmp-b multiq fcard" data-q="img-p0-1" data-check="img-p0-1" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
+              <span class="qtag"><span class="fbadge">기초 ①</span>짧게 → 자세히 → 감성 (3단계 비교 체험)</span>
               <p class="slead">같은 주제를 <b>1단계 → 2단계 → 3단계</b>로 바꿔 보여 달라고 해 보세요. 단계마다 따로 복사할 수 있어요.</p>
               <div class="subq">
                 <span class="subq-label">1단계 · 짧게</span>
@@ -3828,59 +3913,8 @@
               <span class="nt">1단계와 3단계를 나란히 놓고 비교해 보세요</span>
               같은 ‘커피와 크루아상’인데도 1단계는 뭐가 그려질지 AI가 마음대로 정하고, 2단계는 밝은 자연광 정물, 3단계는 <b>1980년대 코닥 포트라 빈티지 필름 사진</b>까지 정해 주니 훨씬 원하는 그림에 가까워져요. 세 단계 모두 끝에 <b>‘가로 16:9 비율로’</b>를 붙여서, 그림이 세로로 나오지 않고 크기가 늘 같게 나와요.
             </div>
-            <article class="qcard cmp-b" data-q="img-p0-2" data-check="img-p0-2" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
-              <span class="qtag">실습 0-2 · 카메라 거리·구도(샷) 바꿔 보기</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">디즈니·픽사 3D 영화 스타일로, 가을 단풍길 위에 앉아 있는 노란 고양이를 [클로즈업]으로 그려 줘. 고양이의 동그란 눈과 수염, 빨간 단풍잎의 질감이 화면 가득 크게 보이게 해 줘. 부드러운 오후 자연광과 포근한 가을 분위기로, 가로 16:9 비율로, 글자 없이 그려 줘.</p>
-              <button class="copy-btn" type="button" data-copy="img-p0-2">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-                  질문 복사
-                </button>
-            </article>
-            <div class="note">
-              <span class="nt">[클로즈업] 자리에 이 말을 바꿔 넣어 보세요 — 스타일과 끝의 ‘가로 16:9 비율로’는 그대로 둬요</span>
-              <ul class="swap">
-                <li><b>[전신샷]</b> — 빨간 단풍잎 위에 앉아 있는 노란 고양이 온몸이 귀부터 꼬리 끝까지 다 보이게 그려 줘.</li>
-                <li><b>[와이드샷]</b> — 길게 뻗은 가을 단풍 공원 길 한가운데 작게 앉은 노란 고양이를 멀리서 넓게 담아 줘.</li>
-                <li><b>[탑샷]</b> — 단풍잎이 흩어진 돌바닥 위의 노란 고양이를 바로 위에서 수직으로 내려다본 모습으로 그려 줘.</li>
-                <li><b>[로우샷]</b> — 낮은 땅바닥에서 올려다본 노란 고양이 뒤로 파란 가을 하늘과 단풍나무 가지가 펼쳐지게 그려 줘.</li>
-              </ul>
-            </div>
-            <article class="qcard cmp-b" data-q="img-p0-3" data-check="img-p0-3" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
-              <span class="qtag">실습 0-3 · 그림 스타일(화풍) 6종 바꿔 보기</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">비 오는 저녁 동네 골목의 작은 서점을 [점토 클레이] 스타일로 그려 줘. 젖은 도로에 비치는 따뜻한 가게 불빛과 우산을 쓴 사람들, 창가에 쌓인 책들을 잔잔하게 담아 줘. 화면 안에 글씨는 또렷하게 넣지 말고, 가로 16:9 비율로 그려 줘.</p>
-              <button class="copy-btn" type="button" data-copy="img-p0-3">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-                  질문 복사
-                </button>
-            </article>
-            <div class="note">
-              <span class="nt">[점토 클레이] 자리에 이 말을 바꿔 넣어 보세요 — 6가지 화풍을 같은 장면으로 나란히 비교해요</span>
-              <ul class="swap">
-                <li><b>[두꺼운 유화(임파스토)]</b> — 두꺼운 붓터치가 살아 있는 유화 느낌으로 바꿔서 그려 줘.</li>
-                <li><b>[한국 민화]</b> — 장식적인 색감과 구도가 살아 있는 한국 민화풍으로 바꿔서 그려 줘.</li>
-                <li><b>[한국 웹툰]</b> — 깔끔한 선과 생생한 표정이 살아 있는 한국 웹툰 스타일로 바꿔서 그려 줘.</li>
-                <li><b>[양모 펠트 인형]</b> — 보송보송한 양모 펠트 인형으로 만든 세상처럼 바꿔서 그려 줘.</li>
-                <li><b>[실제 DSLR 사진]</b> — 진짜 DSLR 카메라로 찍은 실제 사진처럼 바꿔서 그려 줘.</li>
-              </ul>
-            </div>
-            <article class="qcard cmp-b" data-q="img-p0-4" data-check="img-p0-4" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
-              <span class="qtag">실습 0-4 · 빛·시간대 분위기 바꿔 보기</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">선명한 시네마틱 실사 스타일로, 바다가 보이는 창가에 놓인 나무 의자를 [맑은 아침 햇살] 속에서 그려 줘. 의자 등받이와 창틀에 밝은 햇살이 비치고, 창밖 바다가 눈부신 파란빛으로 반짝이게 해 줘. 상쾌하고 깨끗한 분위기로, 가로 16:9 비율로, 글자 없이 그려 줘.</p>
-              <button class="copy-btn" type="button" data-copy="img-p0-4">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-                  질문 복사
-                </button>
-            </article>
-            <div class="note">
-              <span class="nt">[맑은 아침 햇살] 자리에 이 말을 바꿔 넣어 보세요 — 맑은 아침 햇살 → 골든 아워 → 블루 아워 → 밤 스포트라이트 순서로 바꿔 봐요</span>
-              <ul class="swap">
-                <li><b>[골든 아워]</b> — 해 질 무렵 따뜻한 주황빛 노을이 창가와 의자를 감싸는 장면으로 바꿔서 그려 줘.</li>
-                <li><b>[블루 아워]</b> — 해가 막 진 뒤 짙은 남색 하늘과 가로등 불빛이 어우러지는 시간으로 바꿔서 그려 줘.</li>
-                <li><b>[밤 스포트라이트]</b> — 창밖은 까만 밤, 의자 위에만 따뜻한 스포트라이트가 떨어지는 장면으로 바꿔서 그려 줘.</li>
-              </ul>
-            </div>
-            <article class="qcard cmp-b" data-q="img-p0-5" data-check="img-p0-5" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
-              <span class="qtag">실습 0-5 · 새로 만들지 말고 ‘이어서 고치기’</span>
+            <article class="qcard cmp-b fcard" data-q="img-p0-5" data-check="img-p0-5" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
+              <span class="qtag"><span class="fbadge">기초 ②</span>새로 안 뽑고 ‘이어 고치기’</span>
               <p class="qtext" contenteditable="true" spellcheck="false">방금 만든 그림은 그대로 두고, 아까랑 같은 16:9 가로 비율로, 시간대만 밤 스포트라이트로 바꾸고 의자 옆에 작은 빨간 찻주전자 하나만 추가해 줘.</p>
               <button class="copy-btn" type="button" data-copy="img-p0-5">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
@@ -5494,8 +5528,18 @@
   var DEFAULTS = { "1": "35mm 영화 스틸컷", "2": "클로즈업", "3": "비 오는 밤 창가 네온사인 보케", "4": "시네마틱 깊은 색감 대비", "5": "16:9 가로 긴" };
   var SLOT_IDS = { "1": "bpSlotStyle", "2": "bpSlotFrame", "3": "bpSlotLight", "4": "bpSlotMood", "5": "bpSlotRatio" };
   var SIMPLE_TEXT = "창가에서 커피 마시는 고양이 그려줘, 가로 16:9 비율로";
+  /* v16: 원클릭 5프리셋 — [화풍·스타일, 거리·구도, 빛·시간대, 분위기·색감, 비율] (모두 실제 .bchip data-val 과 정확히 일치) */
+  var PRESETS = [
+    { name: "🎬 영화 스틸컷", v: ["35mm 영화 스틸컷", "클로즈업", "비 오는 밤 창가 네온사인 보케", "시네마틱 깊은 색감 대비", "16:9 가로 긴"] },
+    { name: "🧸 픽사 3D", v: ["픽사 3D", "바스트 샷", "맑은 아침 햇살", "화사한", "1:1 정사각형"] },
+    { name: "🐯 한국 민화", v: ["한국 민화", "정중앙 대칭", "부드러운 자연광(확산광)", "한지 질감", "3:4 세로 일반"] },
+    { name: "🧶 양모 펠트", v: ["양모 펠트 인형", "하이 앵글(부감)", "따뜻한 스탠드 조명", "포근한", "4:5 세로 인스타 피드"] },
+    { name: "📷 80년대 필름", v: ["코닥 포트라", "와이드 샷", "골든 아워", "필름 그레인", "3:2 가로 DSLR 표준"] }
+  ];
   var current = { "1": DEFAULTS["1"], "2": DEFAULTS["2"], "3": DEFAULTS["3"], "4": DEFAULTS["4"], "5": DEFAULTS["5"] };
   var subjectEl = document.getElementById("bpSubject");
+  var bpStageEl = builder.querySelector(".bp-stage");
+  var bpLiveEl = builder.querySelector(".bp-live");
 
   function slotEl(cat) { return document.getElementById(SLOT_IDS[cat]); }
   function toast(msg) { if (window.__w3Toast) window.__w3Toast(msg); }
@@ -5546,6 +5590,39 @@
     var f = document.getElementById("bpFrameJosa"), l = document.getElementById("bpLightJosa");
     if (f) f.textContent = josaRo(current["2"]);
     if (l) l.textContent = josaIga(current["3"]);
+    /* v16: 다섯 칸이 어떤 프리셋과 똑같으면 그 버튼을 활성 표시 */
+    Array.prototype.forEach.call(builder.querySelectorAll(".bpreset"), function (b) {
+      var p = PRESETS[parseInt(b.getAttribute("data-preset"), 10)];
+      var on = !!p && p.v.every(function (val, i) { return current[String(i + 1)] === val; });
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  /* v16: 원클릭 프리셋 — 다섯 칸 + 칩 .selected + 문장 + 골드 플래시를 한 번에 */
+  function applyPreset(idx) {
+    var p = PRESETS[idx];
+    if (!p) return;
+    Object.keys(SLOT_IDS).forEach(function (k) { current[k] = p.v[parseInt(k, 10) - 1]; });
+    paintSelection();
+    if (bpStageEl) {
+      bpStageEl.classList.remove("is-preset-flash"); void bpStageEl.offsetWidth;
+      bpStageEl.classList.add("is-preset-flash");
+      clearTimeout(bpStageEl._t);
+      bpStageEl._t = setTimeout(function () { bpStageEl.classList.remove("is-preset-flash"); }, 1100);
+    }
+    if (bpLiveEl) {
+      bpLiveEl.textContent = p.name + " 적용!";
+      bpLiveEl.classList.remove("is-flash"); void bpLiveEl.offsetWidth;
+      bpLiveEl.classList.add("is-flash");
+      clearTimeout(bpLiveEl._t);
+      bpLiveEl._t = setTimeout(function () {
+        bpLiveEl.textContent = "톡톡 바뀌어요";
+        bpLiveEl.classList.remove("is-flash");
+      }, 2200);
+    }
+    Object.keys(SLOT_IDS).forEach(function (k) { flash(slotEl(k)); });
+    announce(p.name + " 프리셋을 한 번에 적용했어요. 마음에 들면 완성 문장 복사를 눌러요.");
   }
 
   function fallbackCopy(text) {
@@ -5577,6 +5654,11 @@
   root.addEventListener("click", function (e) {
     var t = e.target;
     if (!t || typeof t.closest !== "function") return;
+    var pbtn = t.closest(".bpreset");
+    if (pbtn) {
+      applyPreset(parseInt(pbtn.getAttribute("data-preset"), 10));
+      return;
+    }
     var chip = t.closest(".bchip");
     if (chip) {
       var cat = chip.getAttribute("data-cat");
@@ -5607,6 +5689,11 @@
       subjectEl.textContent = DEFAULT_SUBJECT;
       paintSelection();
       Object.keys(SLOT_IDS).forEach(function (k) { flash(slotEl(k)); });
+      if (bpLiveEl) {
+        clearTimeout(bpLiveEl._t);
+        bpLiveEl.textContent = "톡톡 바뀌어요";
+        bpLiveEl.classList.remove("is-flash");
+      }
       toast("처음 문장으로 되돌렸어요.");
       return;
     }
@@ -5643,7 +5730,11 @@
 
   paintSelection();
   window.__bpState = function () {
-    return { current: { "1": current["1"], "2": current["2"], "3": current["3"], "4": current["4"], "5": current["5"] }, subject: subjectText(), sentence: buildSentence(), simple: SIMPLE_TEXT };
+    var activePreset = -1;
+    PRESETS.forEach(function (p, i) {
+      if (p.v.every(function (val, k) { return current[String(k + 1)] === val; })) activePreset = i;
+    });
+    return { current: { "1": current["1"], "2": current["2"], "3": current["3"], "4": current["4"], "5": current["5"] }, subject: subjectText(), sentence: buildSentence(), simple: SIMPLE_TEXT, activePreset: activePreset, presets: PRESETS };
   };
 })();
 </script>
