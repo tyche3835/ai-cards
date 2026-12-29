@@ -2865,6 +2865,19 @@
   @media (max-width:720px){
     .qcard.fcard > .qtag{border-radius:14px; padding:5px 11px; line-height:1.45; max-width:calc(100% - 140px);}
   }
+
+  /* v21: 01-2 음악 — 수업 멘트 한 줄 골드 인용 박스 */
+  #w1-02 .music-quote{
+    margin-top:12px;
+    background:#FAF6EE; border:1px solid #EADFC4; border-left:5px solid var(--gold);
+    border-radius:14px; padding:14px 16px;
+    font-size:18px; line-height:1.66; color:#584513; font-weight:600;
+    box-shadow:0 1px 2px rgba(15,33,59,.04), 0 8px 18px rgba(15,33,59,.05);
+  }
+  #w1-02 .music-quote b{color:var(--gold-deep); font-weight:800;}
+  @media (min-width:900px){
+    #w1-02 .music-quote{font-size:17.5px;}
+  }
 </style>
 </head>
 <body>
@@ -3208,47 +3221,42 @@
           </ul>
         </article>
 
-        <div class="subhead"><h4>제미나이(Lyria 3.5) vs 수노(Suno) — 한눈에 비교</h4></div>
+        <div class="subhead"><h4>제미나이 vs 수노(Suno) — 한눈에 비교</h4></div>
         <div class="tbl" role="table" aria-label="제미나이 음악과 수노 비교">
-          <div class="trow c3 th" role="row"><span role="columnheader">비교</span><span role="columnheader">제미나이 (Lyria 3.5)</span><span role="columnheader">수노 (Suno)</span></div>
+          <div class="trow c3 th" role="row"><span role="columnheader">구분</span><span role="columnheader">제미나이 (음악 만들기)</span><span role="columnheader">수노 (Suno)</span></div>
           <div class="trow c3" role="row">
-            <div class="tc key" role="cell"><span class="sl">비교</span>어디서 쓰나</div>
-            <div class="tc" role="cell"><span class="sl">제미나이</span><b>채팅창 안에서 바로</b> — 대화하다가 “노래 만들어 줘” 한마디</div>
-            <div class="tc" role="cell"><span class="sl">수노</span>음악 전용 스튜디오 <b>앱·웹</b>에서 따로</div>
+            <div class="tc key" role="cell"><span class="sl">구분</span>언제 쓰나?</div>
+            <div class="tc" role="cell"><span class="sl">제미나이</span>채팅하다 <b>“한 곡 뚝딱”</b> 필요할 때</div>
+            <div class="tc" role="cell"><span class="sl">수노</span><b>진짜 앨범처럼</b> 제대로 뽑고 싶을 때</div>
           </div>
           <div class="trow c3" role="row">
-            <div class="tc key" role="cell"><span class="sl">비교</span>잘 어울리는 용도</div>
-            <div class="tc" role="cell"><span class="sl">제미나이</span>가족 축하송·모임 오프닝처럼 <b>짧은 곡 뚝딱</b></div>
-            <div class="tc" role="cell"><span class="sl">수노</span><b>긴 완곡</b>·장르/보컬 세부 편집·곡 관리</div>
+            <div class="tc key" role="cell"><span class="sl">구분</span>장점</div>
+            <div class="tc" role="cell"><span class="sl">제미나이</span>따로 가입·설치 없이 <b>채팅창에서 바로</b> (초보 쉬움)</div>
+            <div class="tc" role="cell"><span class="sl">수노</span><b>한국어 발음이 자연스럽고</b> 긴 완곡 제작·편집 가능</div>
           </div>
           <div class="trow c3" role="row">
-            <div class="tc key" role="cell"><span class="sl">비교</span>길이·난이도</div>
-            <div class="tc" role="cell"><span class="sl">제미나이</span>간편하게 짧게(약 30초~3분, 계정에 따라 다름) · <b>초보도 쉬움</b></div>
-            <div class="tc" role="cell"><span class="sl">수노</span>옵션이 많아 <b>중급 이상</b>에 유리</div>
-          </div>
-          <div class="trow c3" role="row">
-            <div class="tc key" role="cell"><span class="sl">비교</span>한마디 선택법</div>
-            <div class="tc" role="cell"><span class="sl">제미나이</span><b>“오늘 바로 한 곡”</b>은 제미나이!</div>
-            <div class="tc" role="cell"><span class="sl">수노</span><b>“앨범처럼 제대로”</b>는 Suno!</div>
+            <div class="tc key" role="cell"><span class="sl">구분</span>아쉬운 점</div>
+            <div class="tc" role="cell"><span class="sl">제미나이</span>긴 한국어 가사는 발음이 뭉개지거나 기계음 느낌 남</div>
+            <div class="tc" role="cell"><span class="sl">수노</span>전용 앱·웹에서 따로 써야 하고 버튼·옵션이 많음</div>
           </div>
         </div>
 
-        <div class="subhead"><h4>잘하는 것 vs 힘들어하는 것</h4></div>
+        <div class="music-quote"><b>수업 멘트 한 줄:</b> “가볍게 축하송·배경음악(연주곡)을 바로 쓸 땐 제미나이, 가사가 긴 진짜 노래를 제대로 만들고 싶을 땐 수노(Suno)로 가시면 됩니다!”</div>
+
+        <div class="subhead"><h4>잘해요 vs 조심해요</h4></div>
         <div class="grid grid-2">
           <article class="opt good">
-            <h4>잘해요 <span class="obadge good">이런 건 척척</span></h4>
+            <h4>잘해요 (추천) <span class="obadge good">이런 건 척척</span></h4>
             <ul class="bullets">
-              <li>분위기 있는 반주</li>
-              <li>후렴이 반복되는 축하송</li>
-              <li>가사와 분위기를 말로 적어 바로 한 곡</li>
+              <li><b>가사 없는 배경음악(연주곡):</b> 영상이나 수업에 깔 잔잔한 피아노·어쿠스틱 반주</li>
+              <li><b>짧고 단순한 축하송·오프닝 곡:</b> 후렴이 짧게 반복되는 30초~1분짜리 곡</li>
             </ul>
           </article>
           <article class="opt hard">
-            <h4>힘들거나 확인이 필요해요 <span class="obadge hard">여긴 조심</span></h4>
+            <h4>조심해요 (아쉬운 점) <span class="obadge hard">여긴 조심</span></h4>
             <ul class="bullets">
-              <li>정확한 발음의 <b>긴 한국어 가사</b> — 한 번 들어 보고 고쳐요</li>
-              <li>특정 가수 목소리 모방</li>
-              <li>복잡한 박자 수정</li>
+              <li><b>긴 한국어 가사:</b> 발음이 어색하거나 박자가 밀릴 수 있어 꼭 먼저 들어봐야 해요.</li>
+              <li><b>특정 가수 목소리 모방·복잡한 박자 수정:</b> “임영웅 목소리로”, “3절만 박자 바꿔 줘” 같은 세밀한 요청은 안 됩니다.</li>
             </ul>
           </article>
         </div>
