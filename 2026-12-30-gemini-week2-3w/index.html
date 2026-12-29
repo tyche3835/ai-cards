@@ -12,14 +12,14 @@
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://tyche3835.github.io/ai-cards/2026-12-30-gemini-week2-3w/" />
 <meta property="og:title" content="제미나이 창작 3종 &amp; Canvas · 태스크·에이전트 | 2주차 · 디지털 함께해요 실습 노트" />
-<meta property="og:description" content="2026. 12. 30 (수) 줌 수업 · 이미지·음악·동영상(Veo) 창작 3종 + Canvas + 태스크·에이전트 3탭 실습 노트" />
+<meta property="og:description" content="2026. 12. 30 (수) 줌 수업 · 이미지·음악·동영상(Veo) 창작 3종 + Canvas + 태스크·에이전트 4탭 실습 노트" />
 <meta property="og:image" content="https://tyche3835.github.io/ai-cards/2026-12-30-gemini-week2-3w/og-thumb.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="제미나이 창작 3종 &amp; Canvas · 태스크·에이전트 | 2주차 · 디지털 함께해요 실습 노트" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="제미나이 창작 3종 &amp; Canvas · 태스크·에이전트 | 2주차 · 디지털 함께해요 실습 노트" />
-<meta name="twitter:description" content="2026. 12. 30 (수) 줌 수업 · 이미지·음악·동영상(Veo) 창작 3종 + Canvas + 태스크·에이전트 3탭 실습 노트" />
+<meta name="twitter:description" content="2026. 12. 30 (수) 줌 수업 · 이미지·음악·동영상(Veo) 창작 3종 + Canvas + 태스크·에이전트 4탭 실습 노트" />
 <meta name="twitter:image" content="https://tyche3835.github.io/ai-cards/2026-12-30-gemini-week2-3w/og-thumb.png" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -139,7 +139,7 @@
   .tabbar-inner{
     max-width:980px; margin:0 auto;
     display:grid;
-    grid-template-columns:repeat(3, minmax(0,1fr));
+    grid-template-columns:repeat(4, minmax(0,1fr));
     gap:5px;
     background:#E9E5DB;
     padding:4px;
@@ -2273,6 +2273,162 @@
   @media (max-width:899.98px){ .wb-tip{font-size:15.5px;} }
   @media (min-width:900px){ .wb-tip{font-size:14.5px;} }
 
+  /* ================= v13: 4탭 분리 · 탭 라벨 · 톡톡 마법 프롬프트 조립기 ================= */
+  .tab .t-long{display:inline;}
+  .tab .t-short{display:none;}
+  @media (max-width:899.98px){
+    .tab .t-long{display:none;}
+    .tab .t-short{display:inline;}
+    .tab .tname{line-height:1.2;}
+  }
+  .builder{
+    margin-top:4px; padding:18px 16px 14px; border-radius:20px;
+    background:linear-gradient(150deg,#0B1A31 0%,#12294B 58%,#183459 100%);
+    border:1px solid rgba(242,210,122,.45);
+    box-shadow:0 8px 22px rgba(15,33,59,.18);
+    color:#fff; position:relative; overflow:hidden;
+  }
+  .builder::after{
+    content:""; position:absolute; right:-44px; top:-44px; width:150px; height:150px; border-radius:50%;
+    background:radial-gradient(circle, rgba(242,210,122,.24), transparent 68%); pointer-events:none;
+  }
+  .bp-kicker{display:inline-block; font-size:13.5px; font-weight:800; letter-spacing:.04em; color:var(--gold-2);}
+  .bp-lead{margin-top:6px; font-size:14.5px; line-height:1.6; color:#DCE6F3; font-weight:600; letter-spacing:-.01em;}
+  .bp-lead b{color:#FFF4D6; font-weight:800;}
+  .bp-stage{
+    margin-top:11px; padding:13px 13px 14px; border-radius:15px;
+    background:rgba(255,255,255,.08); border:1.4px solid rgba(242,210,122,.4);
+  }
+  .bp-label{display:flex; align-items:center; flex-wrap:wrap; gap:7px; font-size:12.5px; font-weight:800; letter-spacing:.1em; color:var(--gold-2);}
+  .bp-live{
+    display:inline-block; padding:2px 9px; border-radius:999px; background:rgba(242,210,122,.2);
+    border:1px solid rgba(242,210,122,.55); color:#FFF4D6; font-size:11.5px; font-weight:800; letter-spacing:.02em;
+  }
+  .bp-sentence{
+    margin-top:9px; font-size:clamp(16.5px, 4.3vw, 20px); line-height:2.05; font-weight:700;
+    color:#F3F6FB; letter-spacing:-.02em; word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .bp-slot{
+    display:inline-block; font:inherit; font-weight:800; line-height:1.45; letter-spacing:-.02em;
+    color:#0D1F3C; background:linear-gradient(135deg,#F6DD97 0%,#D4AF37 100%);
+    border:0; border-radius:10px; padding:1px 9px 2px; cursor:pointer;
+    box-shadow:0 2px 7px rgba(0,0,0,.22), inset 0 0 0 1px rgba(255,255,255,.4);
+    -webkit-tap-highlight-color:transparent; vertical-align:baseline;
+    transition:transform .12s ease, filter .15s ease;
+  }
+  .bp-slot:hover{filter:brightness(1.05);}
+  .bp-slot:active{transform:scale(.96);}
+  .bp-slot.is-flash{animation:bpSlotFlash .75s ease-out;}
+  @keyframes bpSlotFlash{
+    0%{box-shadow:0 0 0 0 rgba(242,210,122,.95), inset 0 0 0 1px #fff; filter:brightness(1.25);}
+    100%{box-shadow:0 0 0 10px rgba(242,210,122,0), inset 0 0 0 1px rgba(255,255,255,.4);}
+  }
+  .bp-input{
+    display:inline; font:inherit; font-weight:800; letter-spacing:-.02em; color:#0D1F3C;
+    background:#FFF8E4; border:1.6px dashed #C49A3E; border-radius:10px; padding:1px 8px 2px;
+    box-shadow:inset 0 1px 3px rgba(168,130,42,.2); -webkit-box-decoration-break:clone; box-decoration-break:clone;
+  }
+  .bp-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .bp-copy, .bp-simple, .bp-reset{
+    font-family:inherit; font-weight:800; letter-spacing:-.02em; cursor:pointer; border-radius:13px;
+    -webkit-tap-highlight-color:transparent; transition:transform .12s ease, filter .15s ease;
+  }
+  .bp-copy{
+    flex:1 1 100%; min-height:56px; padding:12px 16px; font-size:18.5px;
+    color:#0D1F3C; background:linear-gradient(135deg,#F7E1A0 0%,#E2BE67 45%,#C49A3E 100%);
+    border:1.5px solid #FBEDC4; box-shadow:0 4px 14px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .bp-simple{
+    flex:1 1 auto; min-height:50px; padding:10px 14px; font-size:15px;
+    color:#FFF4D6; background:rgba(255,255,255,.1); border:1.5px solid rgba(242,210,122,.6);
+  }
+  .bp-reset{
+    flex:none; min-height:50px; padding:10px 15px; font-size:15px;
+    color:#DCE6F3; background:transparent; border:1.5px solid rgba(255,255,255,.32);
+  }
+  .bp-copy:active, .bp-simple:active, .bp-reset:active{transform:scale(.98);}
+  .bp-copy.is-copied, .bp-simple.is-copied, .bp-reset.is-copied{filter:brightness(1.12);}
+  .bp-copy.is-copied{background:linear-gradient(135deg,#FFF3CC 0%,#F2D27A 100%);}
+  .bp-foot{
+    margin-top:9px; padding-top:9px; border-top:1px dashed rgba(242,210,122,.38);
+    font-size:13.5px; line-height:1.55; color:#F6E7C2; font-weight:600; letter-spacing:-.01em;
+  }
+  @media (min-width:720px){
+    .bp-copy{flex:1 1 auto; font-size:19px;}
+    .bp-copy, .bp-simple, .bp-reset{min-height:54px;}
+    .bp-simple, .bp-reset{font-size:15.5px;}
+  }
+
+  /* 5묶음 접는 단어장 */
+  .bwbanks{margin-top:10px; display:grid; gap:9px;}
+  .bcat{
+    border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:var(--shadow);
+    overflow:hidden; scroll-margin-top:calc(var(--sticky-h, 120px) + 14px);
+  }
+  .bcat > summary.bcat-head{
+    list-style:none; cursor:pointer; display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+    position:relative; padding:11px 50px 11px 13px; background:#FAF6EE; border-bottom:1px solid #EADFC4;
+    -webkit-tap-highlight-color:transparent; transition:filter .15s ease;
+  }
+  .bcat > summary.bcat-head::-webkit-details-marker{display:none;}
+  .bcat > summary.bcat-head::marker{content:"";}
+  .bcat:not([open]) > summary.bcat-head{border-bottom:0;}
+  .bcat[open] > summary.bcat-head{border-bottom:3px solid #D4AE55;}
+  .bcat.is-callout > summary.bcat-head{animation:bcatCall 1s ease-out;}
+  @keyframes bcatCall{0%{background:#F7E7BC;}100%{background:#FAF6EE;}}
+  .bcat-ttl{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px;}
+  .bcat-ttl b{font-size:17.5px; font-weight:800; color:var(--navy); letter-spacing:-.02em; line-height:1.35;}
+  .bcat-ttl small{font-size:13px; font-weight:700; color:var(--gold-deep); line-height:1.4;}
+  .bcat-cur{
+    flex:0 1 auto; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    padding:3px 10px; border-radius:999px; background:var(--navy); color:var(--gold-2);
+    font-size:12.5px; font-weight:800; line-height:1.5;
+  }
+  .bcat-x{
+    position:absolute; right:11px; top:50%; transform:translateY(-50%);
+    width:30px; height:30px; border-radius:50%;
+    background:linear-gradient(135deg,#F2D27A 0%,#D4AF37 100%); color:#0D1F3C;
+    display:inline-flex; align-items:center; justify-content:center; font-size:18px; font-weight:900; line-height:1;
+  }
+  .bcat-x::before{content:"＋";}
+  .bcat[open] .bcat-x::before{content:"－";}
+  .bcat-body{padding:4px 13px 12px;}
+  .bsub{padding-top:10px;}
+  .bsub + .bsub{border-top:1px dashed #E4CF9B; margin-top:10px;}
+  .bsub-t{font-size:14px; font-weight:800; color:var(--gold-deep); line-height:1.45; margin-bottom:6px;}
+  .bchips{display:flex; flex-wrap:wrap; gap:6px;}
+  .bchip{
+    font-family:inherit; font-size:14px; font-weight:700; line-height:1.4; padding:6px 11px;
+    border-radius:999px; background:var(--gold-soft); border:1.5px solid #E4CF9B; color:#584513;
+    cursor:pointer; text-align:left; -webkit-tap-highlight-color:transparent;
+    transition:transform .1s ease, background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .bchip:hover{background:#FBEFD3;}
+  .bchip:active{transform:scale(.96);}
+  .bchip.selected{
+    background:linear-gradient(135deg,#12294B 0%,#1E3A63 100%); border-color:#F2D27A; color:#FFF4D6;
+    box-shadow:0 2px 8px rgba(15,33,59,.25), inset 0 0 0 1px rgba(242,210,122,.5);
+  }
+  .bchip.selected::before{content:"✓ "; color:var(--gold-2);}
+  .bchip .bchip-sub{display:inline-block; margin-left:5px; font-size:.86em; font-weight:600; opacity:.82;}
+  .bcat-body .wb-tip{margin:10px 0 2px;}
+  @media (max-width:899.98px){
+    .bchip{font-size:15px; padding:7px 12px;}
+    .bcat-ttl b{font-size:18.5px;}
+    .bcat-ttl small{font-size:14px;}
+    .bcat-cur{font-size:13px;}
+    .bsub-t{font-size:15px;}
+    .bp-lead{font-size:15.5px;}
+    .bp-foot{font-size:14.5px;}
+  }
+  @media (max-width:420px){
+    .builder{padding:15px 11px 12px;}
+    .bp-stage{padding:11px 10px 12px;}
+    .bcat-body{padding:4px 10px 11px;}
+    .bcat > summary.bcat-head{padding:10px 46px 10px 10px; gap:7px;}
+    .bcat-x{right:9px; width:28px; height:28px; font-size:17px;}
+  }
+
 </style>
 </head>
 <body>
@@ -2302,11 +2458,15 @@
     </button>
     <button class="tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-tab="1">
       <span class="tnum">탭 2</span>
-      <span class="tname">창작 3종 따라 하기</span>
+      <span class="tname"><span class="t-short">이미지</span><span class="t-long">이미지 실습</span></span>
     </button>
     <button class="tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-tab="2">
       <span class="tnum">탭 3</span>
-      <span class="tname">Canvas·태스크·에이전트</span>
+      <span class="tname">음악·<wbr>동영상</span>
+    </button>
+    <button class="tab" type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-tab="3">
+      <span class="tnum">탭 4</span>
+      <span class="tname"><span class="t-short">Canvas·<wbr>에이전트</span><span class="t-long">Canvas·태스크·에이전트</span></span>
     </button>
   </div>
 </nav>
@@ -2332,7 +2492,7 @@
           </div>
           <div class="trow" role="row">
             <div class="tc key" role="rowheader">구성</div>
-            <div class="tc" role="cell">탭 1 개념·엔진 이해 <span class="ovsep">/</span> 탭 2 창작 3종 실습 <span class="ovsep">/</span> 탭 3 Canvas·태스크·에이전트</div>
+            <div class="tc" role="cell">탭 1 개념·엔진 이해 <span class="ovsep">/</span> 탭 2 이미지 실습 <span class="ovsep">/</span> 탭 3 음악·동영상 <span class="ovsep">/</span> 탭 4 Canvas·태스크·에이전트</div>
           </div>
           <div class="trow" role="row">
             <div class="tc key" role="rowheader">준비물</div>
@@ -2343,7 +2503,7 @@
             <div class="tc" role="cell"><b>이미지·음악·Canvas는 무료 가능</b><span class="sub">동영상만 유료 전용 · 결제 화면 뜨면 닫기!</span></div>
           </div>
         </div>
-        <p class="goalnote">탭 1 → 탭 2 → 탭 3 순서로 내려가요. 각 칸의 <b>완료</b>·<b>해 봤어요</b>를 누르면 맨 위 진행률이 차올라요.</p>
+        <p class="goalnote">탭 1 → 탭 2 → 탭 3 → 탭 4 순서로 내려가요. 각 칸의 <b>완료</b>·<b>해 봤어요</b>를 누르면 맨 위 진행률이 차올라요.</p>
       </section>
 
       <!-- 00 1주차 30초 복습 & 최신 업데이트 1분 체크 -->
@@ -2415,21 +2575,21 @@
                 <p class="cv-use"><span class="cv-k">어디에 쓸까</span> 축하송 · 배경음악 · 오프닝 곡</p>
                 <p class="cv-how"><span class="cv-k chat">그냥 채팅</span> <b>가사 글만</b> 써 줄 때가 있어요.</p>
                 <p class="cv-how"><span class="cv-k tool">도구 켜기</span> 실제 노래가 더 빠르고 정확하게 나와요.</p>
-                <span class="cv-ex">탭 2 · 질문 6~10에서 실습</span>
+                <span class="cv-ex">탭 3 · 질문 6~10에서 실습</span>
               </li>
               <li>
                 <div class="cv-top"><span class="n">3</span><b class="cv-name">동영상</b><span class="cv-badge paid">유료 전용</span></div>
                 <p class="cv-use"><span class="cv-k">어디에 쓸까</span> 8~10초 계절 · 감성 영상</p>
                 <p class="cv-how"><span class="cv-k chat">그냥 채팅</span> 비율·스타일을 말로만 길게 적어야 해요.</p>
                 <p class="cv-how"><span class="cv-k tool">도구 켜기</span> <b>비율·참조 사진·스타일</b>을 버튼으로 골라요. 무료는 [업그레이드] 표시.</p>
-                <span class="cv-ex">탭 2 · 질문 11에서 실습</span>
+                <span class="cv-ex">탭 3 · 질문 11에서 실습</span>
               </li>
               <li>
                 <div class="cv-top"><span class="n">4</span><b class="cv-name">Canvas</b><span class="cv-badge free">무료 가능</span></div>
                 <p class="cv-use"><span class="cv-k">어디에 쓸까</span> 공지문 · 긴 글 문단 수정</p>
                 <p class="cv-how"><span class="cv-k chat">그냥 채팅</span> 답이 대화창에 줄줄 이어져요.</p>
                 <p class="cv-how"><span class="cv-k tool">도구 켜기</span> <b>오른쪽에 편집 종이 한 장</b>이 열려요.</p>
-                <span class="cv-ex">탭 3 · 질문 12~13에서 실습</span>
+                <span class="cv-ex">탭 4 · 질문 12~13에서 실습</span>
               </li>
             </ul>
             <p class="cv-tip">처음엔 <b>무료 가능</b>한 이미지·음악·Canvas부터 해 보고, <b>동영상</b>은 선생님 시연으로 함께 봐요.</p>
@@ -2623,7 +2783,7 @@
           </article>
         </div>
 
-        <button type="button" class="bridge" data-goto="w2-06">→ 탭 2에서 음악 실습 5가지 바로 해 보기</button>
+        <button type="button" class="bridge" data-goto="w2-06">→ 탭 3에서 음악 실습 5가지 바로 해 보기</button>
       </section>
 
       <!-- 01-3 동영상 만들기 -->
@@ -2668,7 +2828,7 @@
           무료 계정은 업그레이드 표시가 붙어 있어요. <b>결제 창이 뜨면 닫고 시연만 구경하셔도 충분해요.</b>
         </div>
 
-        <button type="button" class="bridge" data-goto="w2-11">→ 탭 2에서 동영상 실습 바로 해 보기</button>
+        <button type="button" class="bridge" data-goto="w2-11">→ 탭 3에서 동영상 실습 바로 해 보기</button>
       </section>
 
       <!-- 02 Canvas -->
@@ -2709,13 +2869,13 @@
             <div class="tc key" role="cell"><span class="sl">구분</span>태스크 <span style="font-weight:700; color:var(--muted);">Task</span></div>
             <div class="tc" role="cell"><span class="sl">정의</span>일 하나씩 맡기는 <b>단독 심부름꾼</b></div>
             <div class="tc" role="cell"><span class="sl">이럴 때</span>비교·조사·장보기 준비처럼 일 하나를 통째로 맡길 때.<span class="sub">2026. 11. 17 한국 무료 · 시작: 화면의 채팅↔태스크 전환</span></div>
-            <div class="tc txeg" role="cell">예: "서울 근교 1박 코스 3곳 비교해 줘" — 탭 3 질문 14</div>
+            <div class="tc txeg" role="cell">예: "서울 근교 1박 코스 3곳 비교해 줘" — 탭 4 질문 14</div>
           </div>
           <div class="trow c3" role="row">
             <div class="tc key" role="cell"><span class="sl">구분</span>에이전트 <span style="font-weight:700; color:var(--muted);">Agent</span></div>
             <div class="tc" role="cell"><span class="sl">정의</span>한 대화방에서 아침 브리핑·미리 알림까지 챙기는 <b>전담 비서</b></div>
             <div class="tc" role="cell"><span class="sl">이럴 때</span>매일 아침 날씨·브리핑, 잊은 일 알림을 한 대화에서 챙길 때.<span class="sub">2026. 12. 14 한국어 출시 · 시작: 왼쪽 메뉴 ≡ → 에이전트</span></div>
-            <div class="tc txeg" role="cell">예: "매일 아침 7시 30분에 어제보다 몇 도 차이인지 날씨와 AI 소식 5가지 알려 줘" — 탭 3 질문 15</div>
+            <div class="tc txeg" role="cell">예: "매일 아침 7시 30분에 어제보다 몇 도 차이인지 날씨와 AI 소식 5가지 알려 줘" — 탭 4 질문 15</div>
           </div>
         </div>
         <div class="summary-strip">채팅 · 태스크 · 예약 — 세 입구 모두 <b>같은 비서</b>, <b>같은 사용량 한도</b>(동시 최대 15개)를 써요</div>
@@ -2780,231 +2940,487 @@
   </section>
 
   <!-- ============================================================ TAB 2 -->
+  <!-- ============================================================ TAB 2 -->
   <section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
     <div class="wrap">
       <div class="phead">
-        <span class="pnum">탭 2 · 창작 3종 따라 하기 (이미지 6파트 39개 · 음악 5종 · 동영상 1종)</span>
-        <h2>말로 설명해 그림·노래·영상을 만들어요</h2>
-        <p>탭 1에서 배운 순서 그대로예요. 전속 화가 <b>Nano Banana 3</b>로 이미지 6파트(39개) → 작곡가 <b>Lyria 3.5</b>로 노래 5종 → 영상 감독 <b>Gemini Omni Flash · Veo 3.1</b>로 짧은 영상 1종을 만들어 봐요.</p>
+        <span class="pnum">탭 2 · 이미지 실습 (이미지 6파트 39개)</span>
+        <h2>말로 설명해 그림을 만들어요</h2>
+        <p>전속 화가 <b>Nano Banana 3</b>로 이미지 6파트(39개)를 만들어 봐요. 먼저 <b>파트 0 · 톡톡 눌러 완성하는 마법 프롬프트 조립기</b>에서 단어를 눌러 문장을 완성해 보세요.</p>
         <p>복사 버튼을 누르면 질문이 복사돼요. 제미나이 입력창에 길게 눌러 붙여넣기만 하면 됩니다.</p>
         <p class="edithint">✎ <b>질문을 눌러 내 상황에 맞게 고친 뒤 복사할 수 있어요.</b> 고친 카드에는 <b>원문 되돌리기</b>가 나타나요.</p>
-        <div class="summary-strip">이미지 <b>6파트(39개)</b> · 음악 <b>5종</b> · 동영상 <b>1종</b></div>
+        <div class="summary-strip">이미지 <b>6파트(39개)</b> · 파트 0 <b>마법 프롬프트 조립기</b></div>
         <p class="accordion-hint">이미지 파트는 제목을 누르면 <b>＋/－</b>로 열고 닫혀요. <b>파트 0</b>은 기본으로 펼쳐져 있어요.</p>
       </div>
 
       <details class="imgpart" id="w2-img-part0" data-jump="이미지" open>
         <summary class="ipart-head">
           <span class="ipnum">파트 0</span>
-          <span class="iptitle">마법의 단어장 &amp; 기초 공식<span class="ipsub">원하는 그림이 안 나올 때 꺼내 쓰는 단어 + 한 줄 공식</span></span>
+          <span class="iptitle">마법의 단어장 &amp; 톡톡 조립기<span class="ipsub">단어를 톡톡 눌러 문장을 완성하는 마법 프롬프트 조립기 + 기초 실습 5개</span></span>
           <span class="ipcount">5개 + 단어장</span>
           <span class="ipx" aria-hidden="true"></span>
         </summary>
         <div class="ipart-body">
-            <p class="bdesc">원하는 그림이 안 나올 때 꺼내 쓰는 <b>마법의 단어장</b>과 <b>한 줄 공식</b>(마지막에 <b>비율</b>까지!)이에요. 5개 기초 실습으로 말 한 마디가 그림을 어떻게 바꾸는지 먼저 몸으로 느껴 봐요.</p>
+            <p class="bdesc">원하는 그림이 안 나올 때 꺼내 쓰는 <b>마법의 단어장</b>과 <b>한 줄 공식</b>(마지막에 <b>비율</b>까지!)이에요. 먼저 아래 <b>조립기</b>에서 단어를 톡톡 눌러 문장을 완성해 보고, 5개 기초 실습으로 말 한 마디가 그림을 어떻게 바꾸는지 몸으로 느껴 봐요.</p>
             <div class="wbcluster" id="w2-part0-bank">
-            <div class="magicformula">
-              <span class="mf-kicker">한 줄 마법 공식 — 이 순서로만 말해 보세요</span>
-              <div class="mf-formula">
-                <span class="mf-chip">스타일</span><span class="mf-plus">＋</span>
-                <span class="mf-chip">주인공과 행동</span><span class="mf-plus">＋</span>
-                <span class="mf-chip">거리·구도</span><span class="mf-plus">＋</span>
-                <span class="mf-chip">빛·시간대</span><span class="mf-plus">＋</span>
-                <span class="mf-chip">분위기</span><span class="mf-tail"><span class="mf-plus">＋</span><span class="mf-chip ratio">비율</span></span>
+            <div class="builder" id="bpBuilder">
+              <span class="bp-kicker">톡톡 눌러 완성하는 마법 프롬프트 조립기</span>
+              <p class="bp-lead">아래 단어 상자에서 마음에 드는 말을 <b>톡톡</b> 누르면, 이 문장의 노란 칸이 그 말로 바뀌어요. 문장이 마음에 들면 <b>완성 문장 복사</b>를 눌러 제미나이 입력창에 붙여넣기만 하면 돼요!</p>
+              <div class="bp-stage">
+                <div class="bp-label">지금 내 문장 <span class="bp-live">톡톡 바뀌어요</span></div>
+                <p class="bp-sentence" id="bpSentence"><button type="button" class="bp-slot" id="bpSlotStyle" data-cat="1" aria-label="화풍·스타일 단어 고르기">35mm 영화 스틸컷</button> 스타일로, <span class="bp-input" id="bpSubject" contenteditable="true" role="textbox" aria-label="주인공과 행동 (직접 고쳐 쓰기)" spellcheck="false">창가에서 커피 마시는 노란 고양이</span> <button type="button" class="bp-slot" id="bpSlotFrame" data-cat="2" aria-label="거리·구도 단어 고르기">클로즈업</button><span id="bpFrameJosa">으로</span> 그려 줘. <button type="button" class="bp-slot" id="bpSlotLight" data-cat="3" aria-label="빛·시간대 단어 고르기">비 오는 밤 창가 네온사인 보케</button><span id="bpLightJosa">가</span> 비치고, <button type="button" class="bp-slot" id="bpSlotMood" data-cat="4" aria-label="분위기·색감 단어 고르기">시네마틱 깊은 색감 대비</button> 분위기로, <button type="button" class="bp-slot" id="bpSlotRatio" data-cat="5" aria-label="비율 단어 고르기">16:9 가로 긴</button> 비율로, 글자 없이 깔끔하게.</p>
               </div>
-              <div class="mf-exs">
-                <div class="mf-ex simple">
-                  <span class="mf-badge">단순</span>
-                  <p>“창가에서 커피 마시는 고양이 그려줘, 가로 16:9 비율로”</p>
-                </div>
-                <div class="mf-ex full">
-                  <span class="mf-badge">완성</span>
-                  <p>“따뜻한 투명 수채화 스타일로, 창가에서 커피를 마시는 노란 고양이를 바스트 샷(상반신)으로 그려줘. 골든 아워의 부드러운 햇살이 비치고, 아늑하고 파스텔 톤의 분위기로, 가로 16:9 비율로, 글자 없이 깔끔하게.”</p>
-                </div>
+              <div class="bp-actions">
+                <button type="button" class="bp-copy" id="bpCopy">완성 문장 복사</button>
+                <button type="button" class="bp-simple" id="bpCopySimple">단순 비교 복사</button>
+                <button type="button" class="bp-reset" id="bpReset">↺ 초기화</button>
               </div>
-              <p class="mf-tip"><b>비교 팁:</b> 단순·완성 둘 다 같은 비율(가로 16:9)을 적어야 액자 크기가 안 바뀌고, 화풍·빛·구도 차이만 딱 비교돼요!</p>
+              <p class="bp-foot">단순 비교 문장은 “창가에서 커피 마시는 고양이 그려줘, 가로 16:9 비율로”예요. 완성 문장과 같은 비율로 만들면 화풍·빛·구도 차이만 딱 비교돼요.</p>
             </div>
-            <h4 class="wb-title">5묶음 마법의 단어장 — 마음에 드는 단어만 하나씩 골라 섞어 보세요</h4>
-            <div class="wbank">
-              <div class="wb-head">
-                <span class="wb-num">①</span>
-                <h4>화풍·스타일</h4>
-                <span class="wb-q">어떤 재질·느낌으로 그릴까?</span>
-              </div>
-              <div class="wb-body">
-                <div class="wb-row two">
-                  <div class="wb-cat">전통·회화</div>
-                  <div>
-                    <div class="wb-words"><span class="wchip">투명 수채화</span><span class="wchip">유화·임파스토</span><span class="wchip">색연필 일러스트</span><span class="wchip">수묵화</span><span class="wchip">민화 스타일</span></div>
-                    <div class="wb-feel">손으로 직접 그린 듯한 따뜻하고 예술적인 느낌</div>
-                  </div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-cat">만화·캐릭터</div>
-                  <div>
-                    <div class="wb-words"><span class="wchip">한국 웹툰</span><span class="wchip">지브리 애니메이션풍</span><span class="wchip">디즈니·픽사 3D</span><span class="wchip">치비·SD 캐릭터</span></div>
-                    <div class="wb-feel">친근하고 귀엽거나 스토리텔링에 딱 맞는 느낌</div>
-                  </div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-cat">입체·공예</div>
-                  <div>
-                    <div class="wb-words"><span class="wchip">클레이 아트</span><span class="wchip">양모 펠트 인형</span><span class="wchip">페이퍼 컷</span><span class="wchip">미니어처 디오라마</span></div>
-                    <div class="wb-feel">손으로 만져질 듯 포근하고 아기자기한 입체감</div>
-                  </div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-cat">사진·실사</div>
-                  <div>
-                    <div class="wb-words"><span class="wchip">스튜디오 프로필</span><span class="wchip">필름 카메라·코닥 포트라</span><span class="wchip">폴라로이드</span><span class="wchip">패션 매거진 화보</span></div>
-                    <div class="wb-feel">진짜 카메라로 찍은 것처럼 생생하고 세련된 느낌</div>
-                  </div>
-                </div>
-              </div>
+            <h4 class="wb-title">5묶음 마법의 단어장 — 마음에 드는 단어를 톡톡 눌러 보세요</h4>
+            <div class="bwbanks" id="bpBanks">
+        <details class="bcat" data-cat="1" open>
+          <summary class="bcat-head">
+            <span class="wb-num">①</span>
+            <span class="bcat-ttl"><b>화풍·스타일</b><small>어떤 재질·느낌으로 그릴까?</small></span>
+            <span class="bcat-cur" data-cur="1">35mm 영화 스틸컷</span>
+            <span class="bcat-x" aria-hidden="true"></span>
+          </summary>
+          <div class="bcat-body">
+          <div class="bsub">
+            <div class="bsub-t">전통·회화</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip" data-cat="1" data-val="투명 수채화" aria-pressed="false">투명 수채화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="불투명 수채화(과슈)" aria-pressed="false">불투명 수채화(과슈)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="두꺼운 유화(임파스토)" aria-pressed="false">두꺼운 유화(임파스토)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="나이프 유화" aria-pressed="false">나이프 유화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="아크릴화" aria-pressed="false">아크릴화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="색연필 일러스트" aria-pressed="false">색연필 일러스트</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="오일 파스텔" aria-pressed="false">오일 파스텔</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="소프트 파스텔" aria-pressed="false">소프트 파스텔</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="크레용" aria-pressed="false">크레용</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="크레파스" aria-pressed="false">크레파스</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="목탄 드로잉" aria-pressed="false">목탄 드로잉</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="연필 스케치" aria-pressed="false">연필 스케치</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="샤프 세밀화" aria-pressed="false">샤프 세밀화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="펜화" aria-pressed="false">펜화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="어반 스케치" aria-pressed="false">어반 스케치</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="잉크 드로잉" aria-pressed="false">잉크 드로잉</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="동양화" aria-pressed="false">동양화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="수묵화" aria-pressed="false">수묵화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="수묵담채화" aria-pressed="false">수묵담채화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="한국 민화" aria-pressed="false">한국 민화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="진채화" aria-pressed="false">진채화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="공필화" aria-pressed="false">공필화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="목판화" aria-pressed="false">목판화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="리노컷" aria-pressed="false">리노컷</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="에칭" aria-pressed="false">에칭</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="동판화" aria-pressed="false">동판화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="석판화" aria-pressed="false">석판화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="아르누보" aria-pressed="false">아르누보</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="아르데코" aria-pressed="false">아르데코</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="인상파(모네풍)" aria-pressed="false">인상파(모네풍)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="후기인상파(고흐풍)" aria-pressed="false">후기인상파(고흐풍)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="점묘법" aria-pressed="false">점묘법</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="입체파" aria-pressed="false">입체파</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="초현실주의" aria-pressed="false">초현실주의</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="보태니컬 아트" aria-pressed="false">보태니컬 아트</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="캘리그라피" aria-pressed="false">캘리그라피</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="낙서풍(두들)" aria-pressed="false">낙서풍(두들)</button>
             </div>
-            <div class="wbank">
-              <div class="wb-head">
-                <span class="wb-num">②</span>
-                <h4>거리·구도</h4>
-                <span class="wb-q">카메라를 어디에 두고 찍을까?</span>
-              </div>
-              <div class="wb-body">
-                <div class="wb-subhead">얼마나 가까이? · 거리 5단계</div>
-                <div class="wb-row two">
-                  <div class="wb-term">익스트림 클로즈업</div>
-                  <div class="wb-desc">눈동자나 물방울처럼 아주 작은 부분을 화면 가득 담기</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">클로즈업 / 바스트 샷</div>
-                  <div class="wb-desc">얼굴 표정이나 상반신(가슴 위)에 집중 — 프로필 사진에 좋아요</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">미디엄 샷</div>
-                  <div class="wb-desc">허리 위쪽까지 담아 대화하거나 행동하는 모습 표현</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">풀 샷 (전신)</div>
-                  <div class="wb-desc">머리부터 발끝까지 다 나오게 — 패션·코디를 보여 줄 때</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">와이드 샷 (롱 샷)</div>
-                  <div class="wb-desc">인물은 작게, 뒤의 넓은 풍경을 웅장하게 강조</div>
-                </div>
-                <div class="wb-subhead">어느 각도에서 볼까? · 각도 5단계</div>
-                <div class="wb-row two">
-                  <div class="wb-term">아이 레벨 (눈높이)</div>
-                  <div class="wb-desc">가장 편안하고 자연스러운 기본 시선</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">하이 앵글 (부감)</div>
-                  <div class="wb-desc">위에서 아래로 내려다보는 각도 — 아기자기하고 귀여운 느낌</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">로우 앵글 (앙각)</div>
-                  <div class="wb-desc">아래에서 위로 올려다보는 각도 — 웅장하고 당당한 느낌</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">탑 샷 (플랫 레이)</div>
-                  <div class="wb-desc">수직으로 90도 내려다보는 각도 — 음식·책상 위 소품 정리샷</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">항공 샷 (드론 샷)</div>
-                  <div class="wb-desc">하늘 높이에서 넓은 지형이나 마을 전체를 조망</div>
-                </div>
-              </div>
+          </div>
+          <div class="bsub">
+            <div class="bsub-t">만화·일러스트</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip" data-cat="1" data-val="한국 웹툰" aria-pressed="false">한국 웹툰</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="순정만화" aria-pressed="false">순정만화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="명랑만화" aria-pressed="false">명랑만화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="4컷 만화" aria-pressed="false">4컷 만화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="일본 애니메이션" aria-pressed="false">일본 애니메이션</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="지브리풍" aria-pressed="false">지브리풍</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="디즈니 3D" aria-pressed="false">디즈니 3D</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="픽사 3D" aria-pressed="false">픽사 3D</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="드림웍스풍" aria-pressed="false">드림웍스풍</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="미국 코믹스" aria-pressed="false">미국 코믹스</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="그래픽 노블" aria-pressed="false">그래픽 노블</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="빈티지 동화책" aria-pressed="false">빈티지 동화책</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="그림책 삽화" aria-pressed="false">그림책 삽화</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="SD 캐릭터" aria-pressed="false">SD 캐릭터</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="치비 캐릭터" aria-pressed="false">치비 캐릭터</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="플랫 일러스트" aria-pressed="false">플랫 일러스트</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="벡터 아트" aria-pressed="false">벡터 아트</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="픽셀 아트(도트)" aria-pressed="false">픽셀 아트(도트)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="스티커 일러스트" aria-pressed="false">스티커 일러스트</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="카툰 드로잉" aria-pressed="false">카툰 드로잉</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="라인 아트(선화)" aria-pressed="false">라인 아트(선화)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="컬러링 도안" aria-pressed="false">컬러링 도안</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="실루엣 아트" aria-pressed="false">실루엣 아트</button>
             </div>
-            <div class="wbank">
-              <div class="wb-head">
-                <span class="wb-num">③</span>
-                <h4>빛·시간대</h4>
-                <span class="wb-q">조명은 언제, 어떻게 비출까?</span>
-              </div>
-              <div class="wb-body">
-                <div class="wb-row two">
-                  <div class="wb-term">골든 아워 (노을빛)</div>
-                  <div class="wb-desc">해 뜨기 직후나 지기 직전, 따뜻하고 황금빛이 감도는 감성적인 시간대</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">블루 아워 (남색+가로등)</div>
-                  <div class="wb-desc">해가 진 직후 하늘이 짙은 남색으로 물들고 가로등이 켜지는 몽환적인 시간대</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">역광 (림 라이트)</div>
-                  <div class="wb-desc">피사체 뒤에서 빛이 비쳐 머리카락이나 윤곽선이 반짝이게 빛나는 효과</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">부드러운 자연광 (확산광)</div>
-                  <div class="wb-desc">흐린 날이나 창가 커튼을 통과한 것처럼 그림자가 진하지 않고 화사한 빛</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">스포트라이트 / 극적인 조명</div>
-                  <div class="wb-desc">어두운 배경 속에서 주인공에게만 강한 빛을 비춰 집중시키는 연출</div>
-                </div>
-              </div>
+          </div>
+          <div class="bsub">
+            <div class="bsub-t">입체·공예</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip" data-cat="1" data-val="클레이 아트(점토)" aria-pressed="false">클레이 아트(점토)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="폴리머 클레이" aria-pressed="false">폴리머 클레이</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="스톱모션 인형풍" aria-pressed="false">스톱모션 인형풍</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="양모 펠트 인형" aria-pressed="false">양모 펠트 인형</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="니들 펠트" aria-pressed="false">니들 펠트</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="페이퍼 컷(종이 공예)" aria-pressed="false">페이퍼 컷(종이 공예)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="팝업북 디오라마" aria-pressed="false">팝업북 디오라마</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="미니어처 모형" aria-pressed="false">미니어처 모형</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="레고(브릭)" aria-pressed="false">레고(브릭)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="3D 피규어" aria-pressed="false">3D 피규어</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="블라인드 박스 토이" aria-pressed="false">블라인드 박스 토이</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="구체관절인형" aria-pressed="false">구체관절인형</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="유리 공예" aria-pressed="false">유리 공예</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="스테인드글라스" aria-pressed="false">스테인드글라스</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="도자기 질감" aria-pressed="false">도자기 질감</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="테라코타" aria-pressed="false">테라코타</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="자수" aria-pressed="false">자수</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="프랑스 자수" aria-pressed="false">프랑스 자수</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="십자수" aria-pressed="false">십자수</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="퀼트" aria-pressed="false">퀼트</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="패브릭 콜라주" aria-pressed="false">패브릭 콜라주</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="뜨개질(코바늘)" aria-pressed="false">뜨개질(코바늘)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="오리가미(종이접기)" aria-pressed="false">오리가미(종이접기)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="우드 카빙(나무 조각)" aria-pressed="false">우드 카빙(나무 조각)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="비즈 공예" aria-pressed="false">비즈 공예</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="레진 아트" aria-pressed="false">레진 아트</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="자개 공예" aria-pressed="false">자개 공예</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="금속 공예" aria-pressed="false">금속 공예</button>
             </div>
-            <div class="wbank">
-              <div class="wb-head">
-                <span class="wb-num">④</span>
-                <h4>분위기·색감</h4>
-                <span class="wb-q">전체적인 공기는 어떤가?</span>
-              </div>
-              <div class="wb-body">
-                <div class="wb-row two">
-                  <div class="wb-term">따뜻하고 아늑한</div>
-                  <div class="wb-desc">포근한 휴식, 카페, 겨울 실내, 가족사진에 어울림</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">파스텔 톤 / 화사한</div>
-                  <div class="wb-desc">부드럽고 밝은 봄날, 유아·교육용 일러스트, 친근한 카드뉴스</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">시네마틱 (영화 같은)</div>
-                  <div class="wb-desc">색감 대비가 깊고 드라마틱해서 한 편의 영화 스틸컷 같은 느낌</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">미니멀한 / 깔끔한 여백</div>
-                  <div class="wb-desc">배경을 복잡하게 채우지 않고 비워 두어, 나중에 글씨를 넣기 좋은 상태</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">몽환적인 / 신비로운 (보케)</div>
-                  <div class="wb-desc">안개, 반짝이는 빛 입자(보케), 부드러운 빛 번짐이 들어간 환상적인 분위기</div>
-                </div>
-              </div>
+          </div>
+          <div class="bsub">
+            <div class="bsub-t">사진·실사·영화</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip" data-cat="1" data-val="실제 DSLR 사진" aria-pressed="false">실제 DSLR 사진</button>
+              <button type="button" class="wchip bchip selected" data-cat="1" data-val="35mm 영화 스틸컷" aria-pressed="true">35mm 영화 스틸컷</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="시네마틱 실사" aria-pressed="false">시네마틱 실사</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="필름 카메라" aria-pressed="false">필름 카메라</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="코닥 포트라" aria-pressed="false">코닥 포트라</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="후지필름" aria-pressed="false">후지필름</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="폴라로이드" aria-pressed="false">폴라로이드</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="일회용 카메라" aria-pressed="false">일회용 카메라</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="흑백 사진" aria-pressed="false">흑백 사진</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="세피아" aria-pressed="false">세피아</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="빛바랜 옛 사진" aria-pressed="false">빛바랜 옛 사진</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="스튜디오 프로필" aria-pressed="false">스튜디오 프로필</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="패션 매거진 화보" aria-pressed="false">패션 매거진 화보</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="에디토리얼 포토" aria-pressed="false">에디토리얼 포토</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="다큐멘터리 스트릿" aria-pressed="false">다큐멘터리 스트릿</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="푸드 포토(음식 광고)" aria-pressed="false">푸드 포토(음식 광고)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="제품 스튜디오" aria-pressed="false">제품 스튜디오</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="건축 사진" aria-pressed="false">건축 사진</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="항공 드론 사진" aria-pressed="false">항공 드론 사진</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="수중 사진" aria-pressed="false">수중 사진</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="타임랩스" aria-pressed="false">타임랩스</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="장노출 빛 궤적" aria-pressed="false">장노출 빛 궤적</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="보케 인물 사진" aria-pressed="false">보케 인물 사진</button>
             </div>
-            <div class="wbank">
-              <div class="wb-head">
-                <span class="wb-num">⑤</span>
-                <h4>비율 (어디에 올릴까?)</h4>
-                <span class="wb-q">어디에 올릴 그림인지 먼저 정해요</span>
-              </div>
-              <div class="wb-body">
-                <div class="wb-row two">
-                  <div class="wb-term">1:1 (정사각형)</div>
-                  <div class="wb-desc">카톡 프사 · 인스타 피드 · 스티커 · 카드뉴스</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">16:9 (가로 긴)</div>
-                  <div class="wb-desc">블로그 대표 · 유튜브 썸네일 · PPT/줌 화면</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">4:3 (가로 일반)</div>
-                  <div class="wb-desc">엽서 · 일반 인쇄 사진 · 앨범용</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">3:4 (세로 일반)</div>
-                  <div class="wb-desc">포스터 · 초대장 · 메뉴판 · 인쇄 카드</div>
-                </div>
-                <div class="wb-row two">
-                  <div class="wb-term">9:16 (세로 긴)</div>
-                  <div class="wb-desc">스마트폰 배경화면 · 릴스 · 쇼츠 · 틱톡</div>
-                </div>
-                <p class="wb-tip">※ 같은 시리즈를 만들거나 이어서 고칠 땐 “아까랑 같은 16:9 가로 비율로”처럼 비율을 한 번 더 적어 줘야 크기가 안 바뀌어요!</p>
-              </div>
+          </div>
+          <div class="bsub">
+            <div class="bsub-t">디자인·그래픽</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip" data-cat="1" data-val="포스터 디자인" aria-pressed="false">포스터 디자인</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="전시회 포스터" aria-pressed="false">전시회 포스터</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="영화 포스터" aria-pressed="false">영화 포스터</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="잡지 표지" aria-pressed="false">잡지 표지</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="북커버" aria-pressed="false">북커버</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="LP 앨범 재킷" aria-pressed="false">LP 앨범 재킷</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="인포그래픽" aria-pressed="false">인포그래픽</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="아이소메트릭" aria-pressed="false">아이소메트릭</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="미니멀 포스터" aria-pressed="false">미니멀 포스터</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="바우하우스풍" aria-pressed="false">바우하우스풍</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="팝아트" aria-pressed="false">팝아트</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="옵아트" aria-pressed="false">옵아트</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="레트로" aria-pressed="false">레트로</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="빈티지(70~90년대)" aria-pressed="false">빈티지(70~90년대)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="Y2K" aria-pressed="false">Y2K</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="시티팝풍" aria-pressed="false">시티팝풍</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="네온" aria-pressed="false">네온</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="사이버펑크" aria-pressed="false">사이버펑크</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="스팀펑크" aria-pressed="false">스팀펑크</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="신스웨이브" aria-pressed="false">신스웨이브</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="베이퍼웨이브" aria-pressed="false">베이퍼웨이브</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="콜라주" aria-pressed="false">콜라주</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="리소그래프 인쇄" aria-pressed="false">리소그래프 인쇄</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="스크린 프린트" aria-pressed="false">스크린 프린트</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="수채화 엽서" aria-pressed="false">수채화 엽서</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="타로 카드풍" aria-pressed="false">타로 카드풍</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="청사진(블루프린트)" aria-pressed="false">청사진(블루프린트)</button>
+              <button type="button" class="wchip bchip" data-cat="1" data-val="신문 스크랩" aria-pressed="false">신문 스크랩</button>
             </div>
+          </div>
+          </div>
+        </details>
+        <details class="bcat" data-cat="2">
+          <summary class="bcat-head">
+            <span class="wb-num">②</span>
+            <span class="bcat-ttl"><b>거리·구도·카메라·렌즈</b><small>어디서, 얼마나 가까이, 어떤 렌즈로 찍을까?</small></span>
+            <span class="bcat-cur" data-cur="2">클로즈업</span>
+            <span class="bcat-x" aria-hidden="true"></span>
+          </summary>
+          <div class="bcat-body">
+          <div class="bsub">
+            <div class="bsub-t">거리</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip" data-cat="2" data-val="익스트림 클로즈업" aria-pressed="false">익스트림 클로즈업</button>
+              <button type="button" class="wchip bchip selected" data-cat="2" data-val="클로즈업" aria-pressed="true">클로즈업</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="바스트 샷" aria-pressed="false">바스트 샷</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="미디엄 샷" aria-pressed="false">미디엄 샷</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="카우보이 샷" aria-pressed="false">카우보이 샷</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="풀 샷(전신)" aria-pressed="false">풀 샷(전신)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="롱 샷" aria-pressed="false">롱 샷</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="와이드 샷" aria-pressed="false">와이드 샷</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="익스트림 와이드 샷" aria-pressed="false">익스트림 와이드 샷</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="매크로 샷(초접사)" aria-pressed="false">매크로 샷(초접사)</button>
+            </div>
+          </div>
+          <div class="bsub">
+            <div class="bsub-t">각도</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip" data-cat="2" data-val="아이 레벨(눈높이)" aria-pressed="false">아이 레벨(눈높이)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="하이 앵글(부감)" aria-pressed="false">하이 앵글(부감)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="로우 앵글(앙각)" aria-pressed="false">로우 앵글(앙각)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="탑 샷(플랫 레이)" aria-pressed="false">탑 샷(플랫 레이)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="버드 아이 뷰(조감도)" aria-pressed="false">버드 아이 뷰(조감도)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="드론 샷" aria-pressed="false">드론 샷</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="항공 샷" aria-pressed="false">항공 샷</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="웜스 아이 뷰(바닥 시선)" aria-pressed="false">웜스 아이 뷰(바닥 시선)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="더치 앵글(기울기)" aria-pressed="false">더치 앵글(기울기)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="오버 더 숄더(어깨 너머)" aria-pressed="false">오버 더 숄더(어깨 너머)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="1인칭 시점(POV)" aria-pressed="false">1인칭 시점(POV)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="뒷모습 샷" aria-pressed="false">뒷모습 샷</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="측면(프로필) 샷" aria-pressed="false">측면(프로필) 샷</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="3/4 앵글" aria-pressed="false">3/4 앵글</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="정면 대칭 샷" aria-pressed="false">정면 대칭 샷</button>
+            </div>
+          </div>
+          <div class="bsub">
+            <div class="bsub-t">구도·렌즈</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip" data-cat="2" data-val="삼분할 구도" aria-pressed="false">삼분할 구도</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="황금비율" aria-pressed="false">황금비율</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="정중앙 대칭" aria-pressed="false">정중앙 대칭</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="여백 많은 구도" aria-pressed="false">여백 많은 구도</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="액자 속 액자(창틀·문틀)" aria-pressed="false">액자 속 액자(창틀·문틀)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="대각선 구도" aria-pressed="false">대각선 구도</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="원근감 강조" aria-pressed="false">원근감 강조</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="소실점" aria-pressed="false">소실점</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="광각 렌즈" aria-pressed="false">광각 렌즈</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="초광각" aria-pressed="false">초광각</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="망원 렌즈" aria-pressed="false">망원 렌즈</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="어안 렌즈" aria-pressed="false">어안 렌즈</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="틸트 시프트(미니어처 효과)" aria-pressed="false">틸트 시프트(미니어처 효과)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="아웃포커싱(얕은 심도)" aria-pressed="false">아웃포커싱(얕은 심도)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="팬포커스" aria-pressed="false">팬포커스</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="보케(배경 빛 방울)" aria-pressed="false">보케(배경 빛 방울)</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="실루엣" aria-pressed="false">실루엣</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="물 반영" aria-pressed="false">물 반영</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="거울 반영" aria-pressed="false">거울 반영</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="단면도" aria-pressed="false">단면도</button>
+              <button type="button" class="wchip bchip" data-cat="2" data-val="투시도" aria-pressed="false">투시도</button>
+            </div>
+          </div>
+          </div>
+        </details>
+        <details class="bcat" data-cat="3">
+          <summary class="bcat-head">
+            <span class="wb-num">③</span>
+            <span class="bcat-ttl"><b>빛·시간대·날씨</b><small>언제, 어떤 빛이 비칠까?</small></span>
+            <span class="bcat-cur" data-cur="3">비 오는 밤 창가 네온사인 보케</span>
+            <span class="bcat-x" aria-hidden="true"></span>
+          </summary>
+          <div class="bcat-body">
+          <div class="bsub">
+            <div class="bsub-t">시간대</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip" data-cat="3" data-val="동틀 녘" aria-pressed="false">동틀 녘</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="일출 여명" aria-pressed="false">일출 여명</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="맑은 아침 햇살" aria-pressed="false">맑은 아침 햇살</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="오전 햇살" aria-pressed="false">오전 햇살</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="한낮 자연광" aria-pressed="false">한낮 자연광</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="오후 늦은 햇살" aria-pressed="false">오후 늦은 햇살</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="골든 아워" aria-pressed="false">골든 아워</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="노을빛" aria-pressed="false">노을빛</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="보랏빛 해질녘" aria-pressed="false">보랏빛 해질녘</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="블루 아워" aria-pressed="false">블루 아워</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="초저녁" aria-pressed="false">초저녁</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="한밤중" aria-pressed="false">한밤중</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="새벽 달빛" aria-pressed="false">새벽 달빛</button>
+            </div>
+          </div>
+          <div class="bsub">
+            <div class="bsub-t">빛 종류</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip selected" data-cat="3" data-val="비 오는 밤 창가 네온사인 보케" aria-pressed="true">비 오는 밤 창가 네온사인 보케</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="역광(림 라이트)" aria-pressed="false">역광(림 라이트)</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="순광" aria-pressed="false">순광</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="측광" aria-pressed="false">측광</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="부드러운 자연광(확산광)" aria-pressed="false">부드러운 자연광(확산광)</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="창가 커튼 빛" aria-pressed="false">창가 커튼 빛</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="나무 사이 햇살(코모레비)" aria-pressed="false">나무 사이 햇살(코모레비)</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="스포트라이트" aria-pressed="false">스포트라이트</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="무대 조명" aria-pressed="false">무대 조명</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="키아로스쿠로(극적 명암)" aria-pressed="false">키아로스쿠로(극적 명암)</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="따뜻한 스탠드 조명" aria-pressed="false">따뜻한 스탠드 조명</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="백열등" aria-pressed="false">백열등</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="형광등" aria-pressed="false">형광등</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="촛불" aria-pressed="false">촛불</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="등불" aria-pressed="false">등불</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="모닥불" aria-pressed="false">모닥불</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="가로등 불빛" aria-pressed="false">가로등 불빛</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="네온사인" aria-pressed="false">네온사인</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="반사광" aria-pressed="false">반사광</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="무지개 빛 번짐" aria-pressed="false">무지개 빛 번짐</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="렌즈 플레어" aria-pressed="false">렌즈 플레어</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="윤슬(물결 반짝임)" aria-pressed="false">윤슬(물결 반짝임)</button>
+            </div>
+          </div>
+          <div class="bsub">
+            <div class="bsub-t">날씨·계절</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip" data-cat="3" data-val="맑고 화창한" aria-pressed="false">맑고 화창한</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="구름 낀 흐린 날" aria-pressed="false">구름 낀 흐린 날</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="비 오는 날" aria-pressed="false">비 오는 날</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="보슬비" aria-pressed="false">보슬비</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="소나기 뒤 갬" aria-pressed="false">소나기 뒤 갬</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="눈 내리는 날" aria-pressed="false">눈 내리는 날</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="함박눈" aria-pressed="false">함박눈</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="안개 낀 새벽" aria-pressed="false">안개 낀 새벽</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="물안개" aria-pressed="false">물안개</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="서리" aria-pressed="false">서리</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="노을 구름" aria-pressed="false">노을 구름</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="별빛 밤하늘" aria-pressed="false">별빛 밤하늘</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="은하수" aria-pressed="false">은하수</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="오로라" aria-pressed="false">오로라</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="봄 벚꽃" aria-pressed="false">봄 벚꽃</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="여름 녹음" aria-pressed="false">여름 녹음</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="가을 단풍" aria-pressed="false">가을 단풍</button>
+              <button type="button" class="wchip bchip" data-cat="3" data-val="겨울 설경" aria-pressed="false">겨울 설경</button>
+            </div>
+          </div>
+          </div>
+        </details>
+        <details class="bcat" data-cat="4">
+          <summary class="bcat-head">
+            <span class="wb-num">④</span>
+            <span class="bcat-ttl"><b>분위기·색감·질감</b><small>전체적인 공기와 색감은?</small></span>
+            <span class="bcat-cur" data-cur="4">시네마틱 깊은 색감 대비</span>
+            <span class="bcat-x" aria-hidden="true"></span>
+          </summary>
+          <div class="bcat-body">
+          <div class="bsub">
+            <div class="bsub-t">분위기</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip selected" data-cat="4" data-val="시네마틱 깊은 색감 대비" aria-pressed="true">시네마틱 깊은 색감 대비</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="따뜻하고 아늑한" aria-pressed="false">따뜻하고 아늑한</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="포근한" aria-pressed="false">포근한</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="상쾌한" aria-pressed="false">상쾌한</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="싱그러운" aria-pressed="false">싱그러운</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="화사한" aria-pressed="false">화사한</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="밝고 경쾌한" aria-pressed="false">밝고 경쾌한</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="유쾌한" aria-pressed="false">유쾌한</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="사랑스러운" aria-pressed="false">사랑스러운</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="동화 같은" aria-pressed="false">동화 같은</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="시네마틱" aria-pressed="false">시네마틱</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="웅장한" aria-pressed="false">웅장한</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="장엄한" aria-pressed="false">장엄한</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="극적인" aria-pressed="false">극적인</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="고요한" aria-pressed="false">고요한</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="평화로운" aria-pressed="false">평화로운</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="차분한" aria-pressed="false">차분한</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="쓸쓸한" aria-pressed="false">쓸쓸한</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="노스탤지어(향수)" aria-pressed="false">노스탤지어(향수)</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="몽환적인" aria-pressed="false">몽환적인</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="신비로운" aria-pressed="false">신비로운</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="환상적인" aria-pressed="false">환상적인</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="세련된" aria-pressed="false">세련된</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="고급스러운" aria-pressed="false">고급스러운</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="미니멀한" aria-pressed="false">미니멀한</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="깔끔한 여백" aria-pressed="false">깔끔한 여백</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="빈티지" aria-pressed="false">빈티지</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="레트로" aria-pressed="false">레트로</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="에스닉" aria-pressed="false">에스닉</button>
+            </div>
+          </div>
+          <div class="bsub">
+            <div class="bsub-t">색감</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip" data-cat="4" data-val="파스텔 톤" aria-pressed="false">파스텔 톤</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="비비드(톡톡 튀는)" aria-pressed="false">비비드(톡톡 튀는)</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="네온 컬러" aria-pressed="false">네온 컬러</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="모노톤" aria-pressed="false">모노톤</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="흑백" aria-pressed="false">흑백</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="세피아" aria-pressed="false">세피아</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="뮤트 톤(차분한)" aria-pressed="false">뮤트 톤(차분한)</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="더스티(먼지 낀 듯 부드러운)" aria-pressed="false">더스티(먼지 낀 듯 부드러운)</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="웜 톤" aria-pressed="false">웜 톤</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="쿨 톤" aria-pressed="false">쿨 톤</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="어스 톤(베이지·브라운·올리브)" aria-pressed="false">어스 톤(베이지·브라운·올리브)</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="뉴트럴 톤" aria-pressed="false">뉴트럴 톤</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="보색 대비" aria-pressed="false">보색 대비</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="고대비" aria-pressed="false">고대비</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="저채도" aria-pressed="false">저채도</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="고채도" aria-pressed="false">고채도</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="네이비·골드" aria-pressed="false">네이비·골드</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="크림·베이지" aria-pressed="false">크림·베이지</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="흑백+한 가지 포인트 컬러" aria-pressed="false">흑백+한 가지 포인트 컬러</button>
+            </div>
+          </div>
+          <div class="bsub">
+            <div class="bsub-t">질감</div>
+            <div class="bchips">
+              <button type="button" class="wchip bchip" data-cat="4" data-val="한지 질감" aria-pressed="false">한지 질감</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="수채화지 질감" aria-pressed="false">수채화지 질감</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="거친 캔버스" aria-pressed="false">거친 캔버스</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="크라프트지" aria-pressed="false">크라프트지</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="신문지 질감" aria-pressed="false">신문지 질감</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="필름 그레인" aria-pressed="false">필름 그레인</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="VHS 노이즈" aria-pressed="false">VHS 노이즈</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="글로시(유광)" aria-pressed="false">글로시(유광)</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="매트(무광)" aria-pressed="false">매트(무광)</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="보송보송한" aria-pressed="false">보송보송한</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="반짝이는 글리터" aria-pressed="false">반짝이는 글리터</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="금속성" aria-pressed="false">금속성</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="대리석" aria-pressed="false">대리석</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="원목" aria-pressed="false">원목</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="패브릭" aria-pressed="false">패브릭</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="유리" aria-pressed="false">유리</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="물방울" aria-pressed="false">물방울</button>
+              <button type="button" class="wchip bchip" data-cat="4" data-val="김 모락모락" aria-pressed="false">김 모락모락</button>
+            </div>
+          </div>
+          </div>
+        </details>
+        <details class="bcat" data-cat="5">
+          <summary class="bcat-head">
+            <span class="wb-num">⑤</span>
+            <span class="bcat-ttl"><b>비율 (용도별 8종)</b><small>어디에 올릴 그림인지 먼저 정해요</small></span>
+            <span class="bcat-cur" data-cur="5">16:9 가로 긴</span>
+            <span class="bcat-x" aria-hidden="true"></span>
+          </summary>
+          <div class="bcat-body">
+            <div class="bsub">
+              <div class="bchips">
+                <button type="button" class="wchip bchip" data-cat="5" data-val="1:1 정사각형" aria-pressed="false">1:1 정사각형<span class="bchip-sub">카톡 프사·인스타·스티커·카드뉴스</span></button>
+                <button type="button" class="wchip bchip" data-cat="5" data-val="4:5 세로 인스타 피드" aria-pressed="false">4:5 세로 인스타 피드</button>
+                <button type="button" class="wchip bchip" data-cat="5" data-val="3:4 세로 일반" aria-pressed="false">3:4 세로 일반<span class="bchip-sub">포스터·초대장·메뉴판·인쇄 카드</span></button>
+                <button type="button" class="wchip bchip" data-cat="5" data-val="2:3 세로 사진" aria-pressed="false">2:3 세로 사진<span class="bchip-sub">엽서·포토북</span></button>
+                <button type="button" class="wchip bchip" data-cat="5" data-val="9:16 세로 긴" aria-pressed="false">9:16 세로 긴<span class="bchip-sub">스마트폰 배경·릴스·쇼츠·틱톡</span></button>
+                <button type="button" class="wchip bchip" data-cat="5" data-val="4:3 가로 일반" aria-pressed="false">4:3 가로 일반<span class="bchip-sub">엽서·일반 사진·앨범</span></button>
+                <button type="button" class="wchip bchip" data-cat="5" data-val="3:2 가로 DSLR 표준" aria-pressed="false">3:2 가로 DSLR 표준</button>
+                <button type="button" class="wchip bchip selected" data-cat="5" data-val="16:9 가로 긴" aria-pressed="true">16:9 가로 긴<span class="bchip-sub">블로그 대표·유튜브 썸네일·PPT·줌 화면</span></button>
+              </div>
+              <p class="wb-tip">※ 이어 고치거나 시리즈를 만들 땐 “아까랑 같은 비율로”라고 한 번 더 적기!</p>
+            </div>
+          </div>
+        </details>
             </div>
             <h4 class="wb-title">기초 실습 5개 — 말 한 마디로 달라지는 그림</h4>
             <div class="qlist">
             <article class="qcard cmp-b multiq" data-q="img-p0-1" data-check="img-p0-1" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
-              <span class="qtag">실습 0-1 · 짧게 → 자세하게 → 감성까지</span>
+              <span class="qtag">실습 0-1 · 짧게 → 밝은 정물 → 코닥 포트라 빈티지</span>
               <p class="slead">같은 주제를 <b>1단계 → 2단계 → 3단계</b>로 바꿔 보여 달라고 해 보세요. 단계마다 따로 복사할 수 있어요.</p>
               <div class="subq">
                 <span class="subq-label">1단계 · 짧게</span>
@@ -3015,16 +3431,16 @@
                 </button>
               </div>
               <div class="subq">
-                <span class="subq-label">2단계 · 자세하게</span>
-                <p class="qtext" id="img-p0-1-t2" contenteditable="true" spellcheck="false">아침 햇살이 드는 나무 테이블 위에 흰 머그컵에 담긴 커피와 갓 구운 크루아상 하나, 그 옆에 접힌 신문을 가로 16:9 비율로 그려 줘.</p>
+                <span class="subq-label">2단계 · 밝은 정물</span>
+                <p class="qtext" id="img-p0-1-t2" contenteditable="true" spellcheck="false">밝고 화사한 아침 자연광이 드는 나무 테이블 위에, 흰 머그컵에 담긴 커피와 갓 구운 크루아상 하나, 그 옆에 접힌 신문을 밝은 정물 사진처럼 가로 16:9 비율로 그려 줘.</p>
                 <button class="copy-btn" type="button" data-copy="img-p0-1-2" data-target="#img-p0-1-t2">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                   질문 복사
                 </button>
               </div>
               <div class="subq">
-                <span class="subq-label">3단계 · 감성까지</span>
-                <p class="qtext" id="img-p0-1-t3" contenteditable="true" spellcheck="false">1980년대 아날로그 필름 사진 느낌으로, 아침 햇살이 길게 비치는 나무 테이블 위의 커피와 크루아상, 김이 살짝 피어오르는 따뜻한 동네 빵집 풍경을 그려 줘. 가로 16:9 비율로, 글자 없이 깔끔하게.</p>
+                <span class="subq-label">3단계 · 코닥 포트라 빈티지 필름</span>
+                <p class="qtext" id="img-p0-1-t3" contenteditable="true" spellcheck="false">1980년대 코닥 포트라 빈티지 필름 사진 스타일로, 아침 햇살이 길게 비치는 나무 테이블 위의 커피와 크루아상, 김이 살짝 피어오르는 따뜻한 동네 빵집 풍경을 그려 줘. 가로 16:9 비율로, 글자 없이 깔끔하게.</p>
                 <button class="copy-btn" type="button" data-copy="img-p0-1-3" data-target="#img-p0-1-t3">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                   질문 복사
@@ -3033,18 +3449,18 @@
             </article>
             <div class="note">
               <span class="nt">1단계와 3단계를 나란히 놓고 비교해 보세요</span>
-              같은 ‘커피와 크루아상’인데도 1단계는 뭐가 그려질지 AI가 마음대로 정하고, 3단계는 재질·빛·시간대·분위기까지 정해 주니 훨씬 원하는 그림에 가까워져요. 세 단계 모두 끝에 <b>‘가로 16:9 비율로’</b>를 붙여서, 그림이 세로로 나오지 않고 크기가 늘 같게 나와요.
+              같은 ‘커피와 크루아상’인데도 1단계는 뭐가 그려질지 AI가 마음대로 정하고, 2단계는 밝은 자연광 정물, 3단계는 <b>1980년대 코닥 포트라 빈티지 필름 사진</b>까지 정해 주니 훨씬 원하는 그림에 가까워져요. 세 단계 모두 끝에 <b>‘가로 16:9 비율로’</b>를 붙여서, 그림이 세로로 나오지 않고 크기가 늘 같게 나와요.
             </div>
             <article class="qcard cmp-b" data-q="img-p0-2" data-check="img-p0-2" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
               <span class="qtag">실습 0-2 · 카메라 거리·구도(샷) 바꿔 보기</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">가을 단풍길 위에 앉아 있는 노란 고양이를 [클로즈업]으로 그려 줘. 고양이의 동그란 눈과 수염, 빨간 단풍잎의 질감이 화면 가득 크게 보이게 해 줘. 부드러운 오후 자연광과 포근한 가을 분위기로, 가로 16:9 비율로, 글자 없이 그려 줘.</p>
+              <p class="qtext" contenteditable="true" spellcheck="false">디즈니·픽사 3D 영화 스타일로, 가을 단풍길 위에 앉아 있는 노란 고양이를 [클로즈업]으로 그려 줘. 고양이의 동그란 눈과 수염, 빨간 단풍잎의 질감이 화면 가득 크게 보이게 해 줘. 부드러운 오후 자연광과 포근한 가을 분위기로, 가로 16:9 비율로, 글자 없이 그려 줘.</p>
               <button class="copy-btn" type="button" data-copy="img-p0-2">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-                질문 복사
-              </button>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                  질문 복사
+                </button>
             </article>
             <div class="note">
-              <span class="nt">[클로즈업] 자리에 이 말을 바꿔 넣어 보세요 — 끝의 ‘가로 16:9 비율로’는 그대로 둬요</span>
+              <span class="nt">[클로즈업] 자리에 이 말을 바꿔 넣어 보세요 — 스타일과 끝의 ‘가로 16:9 비율로’는 그대로 둬요</span>
               <ul class="swap">
                 <li><b>[전신샷]</b> — 빨간 단풍잎 위에 앉아 있는 노란 고양이 온몸이 귀부터 꼬리 끝까지 다 보이게 그려 줘.</li>
                 <li><b>[와이드샷]</b> — 길게 뻗은 가을 단풍 공원 길 한가운데 작게 앉은 노란 고양이를 멀리서 넓게 담아 줘.</li>
@@ -3053,50 +3469,51 @@
               </ul>
             </div>
             <article class="qcard cmp-b" data-q="img-p0-3" data-check="img-p0-3" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
-              <span class="qtag">실습 0-3 · 그림 스타일(화풍) 바꿔 보기</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">비 오는 저녁 동네 골목의 작은 서점을 [투명 수채화] 스타일로 그려 줘. 젖은 도로에 비치는 따뜻한 가게 불빛과 우산을 쓴 사람들, 창가에 쌓인 책들을 잔잔하게 담아 줘. 화면 안에 글씨는 또렷하게 넣지 말고, 가로 16:9 비율로 그려 줘.</p>
+              <span class="qtag">실습 0-3 · 그림 스타일(화풍) 6종 바꿔 보기</span>
+              <p class="qtext" contenteditable="true" spellcheck="false">비 오는 저녁 동네 골목의 작은 서점을 [점토 클레이] 스타일로 그려 줘. 젖은 도로에 비치는 따뜻한 가게 불빛과 우산을 쓴 사람들, 창가에 쌓인 책들을 잔잔하게 담아 줘. 화면 안에 글씨는 또렷하게 넣지 말고, 가로 16:9 비율로 그려 줘.</p>
               <button class="copy-btn" type="button" data-copy="img-p0-3">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-                질문 복사
-              </button>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                  질문 복사
+                </button>
             </article>
             <div class="note">
-              <span class="nt">[투명 수채화] 자리에 이 말을 바꿔 넣어 보세요 — 끝의 ‘가로 16:9 비율로’는 그대로 둬요</span>
+              <span class="nt">[점토 클레이] 자리에 이 말을 바꿔 넣어 보세요 — 6가지 화풍을 같은 장면으로 나란히 비교해요</span>
               <ul class="swap">
-                <li><b>[유화]</b> — 두꺼운 붓터치가 살아 있는 유화 느낌으로 바꿔서 그려 줘.</li>
+                <li><b>[두꺼운 유화(임파스토)]</b> — 두꺼운 붓터치가 살아 있는 유화 느낌으로 바꿔서 그려 줘.</li>
                 <li><b>[한국 민화]</b> — 장식적인 색감과 구도가 살아 있는 한국 민화풍으로 바꿔서 그려 줘.</li>
-                <li><b>[색연필 삽화]</b> — 따뜻한 그림책 색연필 삽화 느낌으로 바꿔서 그려 줘.</li>
-                <li><b>[점토 클레이]</b> — 말랑한 점토로 만든 미니어처 클레이 아트로 바꿔서 그려 줘.</li>
-                <li><b>[실제 사진]</b> — 진짜 카메라로 찍은 실제 사진처럼 바꿔서 그려 줘.</li>
+                <li><b>[한국 웹툰]</b> — 깔끔한 선과 생생한 표정이 살아 있는 한국 웹툰 스타일로 바꿔서 그려 줘.</li>
+                <li><b>[양모 펠트 인형]</b> — 보송보송한 양모 펠트 인형으로 만든 세상처럼 바꿔서 그려 줘.</li>
+                <li><b>[실제 DSLR 사진]</b> — 진짜 DSLR 카메라로 찍은 실제 사진처럼 바꿔서 그려 줘.</li>
               </ul>
             </div>
             <article class="qcard cmp-b" data-q="img-p0-4" data-check="img-p0-4" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
               <span class="qtag">실습 0-4 · 빛·시간대 분위기 바꿔 보기</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">바다가 보이는 창가에 놓인 나무 의자를 [골든 아워 노을빛] 속에서 그려 줘. 의자 등받이와 창틀 끝에 따뜻한 금빛이 비치고, 창밖 바다가 주황빛으로 물들어 보이게 해 줘. 잔잔하고 아늑한 분위기로, 가로 16:9 비율로, 글자 없이 그려 줘.</p>
+              <p class="qtext" contenteditable="true" spellcheck="false">선명한 시네마틱 실사 스타일로, 바다가 보이는 창가에 놓인 나무 의자를 [맑은 아침 햇살] 속에서 그려 줘. 의자 등받이와 창틀에 밝은 햇살이 비치고, 창밖 바다가 눈부신 파란빛으로 반짝이게 해 줘. 상쾌하고 깨끗한 분위기로, 가로 16:9 비율로, 글자 없이 그려 줘.</p>
               <button class="copy-btn" type="button" data-copy="img-p0-4">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-                질문 복사
-              </button>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                  질문 복사
+                </button>
             </article>
             <div class="note">
-              <span class="nt">[골든 아워 노을빛] 자리에 이 말을 바꿔 넣어 보세요 — 끝의 ‘가로 16:9 비율로’는 그대로 둬요</span>
+              <span class="nt">[맑은 아침 햇살] 자리에 이 말을 바꿔 넣어 보세요 — 맑은 아침 햇살 → 골든 아워 → 블루 아워 → 밤 스포트라이트 순서로 바꿔 봐요</span>
               <ul class="swap">
-                <li><b>[상쾌한 아침 햇살]</b> — 맑고 상쾌한 아침 햇살이 창가로 길게 들어오는 장면으로 바꿔서 그려 줘.</li>
-                <li><b>[아늑한 밤 스탠드 조명]</b> — 창밖은 어두운 밤, 실내 스탠드의 따뜻한 조명만 의자를 비추는 장면으로 바꿔서 그려 줘.</li>
+                <li><b>[골든 아워]</b> — 해 질 무렵 따뜻한 주황빛 노을이 창가와 의자를 감싸는 장면으로 바꿔서 그려 줘.</li>
                 <li><b>[블루 아워]</b> — 해가 막 진 뒤 짙은 남색 하늘과 가로등 불빛이 어우러지는 시간으로 바꿔서 그려 줘.</li>
+                <li><b>[밤 스포트라이트]</b> — 창밖은 까만 밤, 의자 위에만 따뜻한 스포트라이트가 떨어지는 장면으로 바꿔서 그려 줘.</li>
               </ul>
             </div>
             <article class="qcard cmp-b" data-q="img-p0-5" data-check="img-p0-5" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
               <span class="qtag">실습 0-5 · 새로 만들지 말고 ‘이어서 고치기’</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">방금 만든 그림은 그대로 두고, 아까랑 같은 16:9 가로 비율로, 시간대만 황금 노을빛으로 바꾸고 의자 옆에 작은 빨간 찻주전자 하나만 추가해 줘.</p>
+              <p class="qtext" contenteditable="true" spellcheck="false">방금 만든 그림은 그대로 두고, 아까랑 같은 16:9 가로 비율로, 시간대만 밤 스포트라이트로 바꾸고 의자 옆에 작은 빨간 찻주전자 하나만 추가해 줘.</p>
               <button class="copy-btn" type="button" data-copy="img-p0-5">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-                질문 복사
-              </button>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                  질문 복사
+                </button>
             </article>
             <div class="note info">
               <span class="nt">같은 대화창에서 이어서 물어요</span>
               새 대화창을 열면 앞 그림을 기억하지 못해요. 방금 만든 그 대화창에서 <b>“그림은 그대로 두고 ○○만 바꿔 줘”</b>라고 이어서 부탁하세요. 비율도 <b>“아까랑 같은 16:9 가로 비율로”</b>처럼 한 번 더 적어 주면 크기가 갑자기 세로로 바뀌지 않아요.
+            </div>
             </div>
             </div>
         </div>
@@ -3496,6 +3913,20 @@
                 <li><b>초상권·AI 생성 표기 예의:</b> 남의 얼굴 사진은 함부로 바꾸지 않기, 만든 이미지는 AI로 만들었다고 밝히기가 기본 예의예요.</li>
               </ul>
             </section>
+    </div>
+  </section>
+
+  <!-- ============================================================ TAB 3 -->
+  <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+    <div class="wrap">
+      <div class="phead">
+        <span class="pnum">탭 3 · 음악·동영상 (음악 5종 · 동영상 1종)</span>
+        <h2>노래와 영상을 말로 만들어요</h2>
+        <p>작곡가 <b>Lyria 3.5</b>로 노래 5종(질문 6~10), 영상 감독 <b>Gemini Omni Flash · Veo 3.1</b>로 짧은 영상 1종(질문 11)을 만들어 봐요. 음악은 무료 계정도 그대로 쓸 수 있고, 동영상은 유료 전용이에요.</p>
+        <p>복사 버튼을 누르면 질문이 복사돼요. 제미나이 입력창에 길게 눌러 붙여넣기만 하면 됩니다.</p>
+        <p class="edithint">✎ <b>질문을 눌러 내 상황에 맞게 고친 뒤 복사할 수 있어요.</b> 고친 카드에는 <b>원문 되돌리기</b>가 나타나요.</p>
+        <div class="summary-strip">음악 <b>5종</b> · 동영상 <b>1종</b></div>
+      </div>
 
             <!-- 06 질문 6 음악 ① -->
       <section class="block" id="w2-06" data-jump="음악" aria-labelledby="h-16">
@@ -3630,11 +4061,11 @@
     </div>
   </section>
 
-  <!-- ============================================================ TAB 3 -->
-  <section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+  <!-- ============================================================ TAB 4 -->
+  <section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
     <div class="wrap">
       <div class="phead">
-        <span class="pnum">탭 3 · Canvas · 태스크 · 에이전트 (질문 12~16 + 꿀팁 &amp; 복습)</span>
+        <span class="pnum">탭 4 · Canvas · 태스크 · 에이전트 (질문 12~16 + 꿀팁 &amp; 복습)</span>
         <h2>종이 한 장에 다듬고, 비서에게 맡겨요</h2>
         <p>복사 버튼을 누르면 질문이 복사돼요. 제미나이 입력창에 길게 눌러 붙여넣기만 하면 됩니다.</p>
         <p class="edithint">✎ <b>질문을 눌러 내 상황에 맞게 고친 뒤 복사할 수 있어요.</b> 고친 카드에는 <b>원문 되돌리기</b>가 나타나요.</p>
@@ -3884,8 +4315,10 @@
   });
   var startTab = 0;
   var hash = (location.hash || "").toLowerCase();
-  if (hash === "#tab2") startTab = 1;
+  if (hash === "#tab1") startTab = 0;
+  else if (hash === "#tab2") startTab = 1;
   else if (hash === "#tab3") startTab = 2;
+  else if (hash === "#tab4") startTab = 3;
   else {
     try {
       var saved = parseInt(sessionStorage.getItem(TAB_KEY), 10);
@@ -4378,6 +4811,172 @@
   });
 
   buildJumps();
+})();
+</script>
+
+
+<script>
+/* ================= v13: 톡톡 눌러 완성하는 마법 프롬프트 조립기 ================= */
+(function () {
+  "use strict";
+  var builder = document.getElementById("bpBuilder");
+  if (!builder) return;
+  var root = document.getElementById("w2-part0-bank") || builder;
+  var DEFAULT_SUBJECT = "창가에서 커피 마시는 노란 고양이";
+  var DEFAULTS = { "1": "35mm 영화 스틸컷", "2": "클로즈업", "3": "비 오는 밤 창가 네온사인 보케", "4": "시네마틱 깊은 색감 대비", "5": "16:9 가로 긴" };
+  var SLOT_IDS = { "1": "bpSlotStyle", "2": "bpSlotFrame", "3": "bpSlotLight", "4": "bpSlotMood", "5": "bpSlotRatio" };
+  var SIMPLE_TEXT = "창가에서 커피 마시는 고양이 그려줘, 가로 16:9 비율로";
+  var current = { "1": DEFAULTS["1"], "2": DEFAULTS["2"], "3": DEFAULTS["3"], "4": DEFAULTS["4"], "5": DEFAULTS["5"] };
+  var subjectEl = document.getElementById("bpSubject");
+
+  function slotEl(cat) { return document.getElementById(SLOT_IDS[cat]); }
+  function toast(msg) { if (window.__w3Toast) window.__w3Toast(msg); }
+  function announce(msg) {
+    var live = document.getElementById("live");
+    if (!live) return;
+    live.textContent = "";
+    setTimeout(function () { live.textContent = msg; }, 30);
+  }
+  function hasBatchim(word) {
+    var w = String(word || "").replace(/[\s\.\,\)\]\”\"]+$/g, "");
+    if (!w) return false;
+    var code = w.charCodeAt(w.length - 1);
+    if (code < 0xAC00 || code > 0xD7A3) return false;
+    return (code - 0xAC00) % 28 !== 0;
+  }
+  function josaRo(word) { return hasBatchim(word) ? "으로" : "로"; }
+  function josaIga(word) { return hasBatchim(word) ? "이" : "가"; }
+
+  function subjectText() {
+    var t = (subjectEl.innerText || subjectEl.textContent || "").replace(/\s+/g, " ").trim();
+    return t || DEFAULT_SUBJECT;
+  }
+  function buildSentence() {
+    return current["1"] + " 스타일로, " + subjectText() + " " + current["2"] + josaRo(current["2"]) + " 그려 줘. " +
+      current["3"] + josaIga(current["3"]) + " 비치고, " + current["4"] + " 분위기로, " + current["5"] + " 비율로, 글자 없이 깔끔하게.";
+  }
+  function flash(el) {
+    if (!el) return;
+    el.classList.remove("is-flash");
+    void el.offsetWidth;
+    el.classList.add("is-flash");
+  }
+  function paintSelection() {
+    Object.keys(SLOT_IDS).forEach(function (cat) {
+      var slot = slotEl(cat);
+      if (slot) slot.textContent = current[cat];
+      var cur = root.querySelector('.bcat-cur[data-cur="' + cat + '"]');
+      if (cur) cur.textContent = current[cat];
+      var chips = root.querySelectorAll('.bchip[data-cat="' + cat + '"]');
+      Array.prototype.forEach.call(chips, function (ch) {
+        var val = ch.getAttribute("data-val") || ch.textContent.replace(/\s+/g, " ").trim();
+        var on = val === current[cat];
+        ch.classList.toggle("selected", on);
+        ch.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+    var f = document.getElementById("bpFrameJosa"), l = document.getElementById("bpLightJosa");
+    if (f) f.textContent = josaRo(current["2"]);
+    if (l) l.textContent = josaIga(current["3"]);
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyText(text, cb) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(function () { cb(true); }, function () { cb(fallbackCopy(text)); });
+    } else {
+      cb(fallbackCopy(text));
+    }
+  }
+
+  root.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || typeof t.closest !== "function") return;
+    var chip = t.closest(".bchip");
+    if (chip) {
+      var cat = chip.getAttribute("data-cat");
+      var val = chip.getAttribute("data-val") || chip.textContent.replace(/\s+/g, " ").trim();
+      if (!cat || !val) return;
+      current[cat] = val;
+      paintSelection();
+      flash(slotEl(cat));
+      return;
+    }
+    var slot = t.closest(".bp-slot");
+    if (slot) {
+      var c = slot.getAttribute("data-cat");
+      var det = root.querySelector('.bcat[data-cat="' + c + '"]');
+      if (det) {
+        det.open = true;
+        try { det.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (err) { det.scrollIntoView(); }
+        det.classList.remove("is-callout");
+        void det.offsetWidth;
+        det.classList.add("is-callout");
+      }
+      return;
+    }
+    var act = t.closest("#bpCopy, #bpCopySimple, #bpReset");
+    if (!act) return;
+    if (act.id === "bpReset") {
+      Object.keys(DEFAULTS).forEach(function (k) { current[k] = DEFAULTS[k]; });
+      subjectEl.textContent = DEFAULT_SUBJECT;
+      paintSelection();
+      Object.keys(SLOT_IDS).forEach(function (k) { flash(slotEl(k)); });
+      toast("처음 문장으로 되돌렸어요.");
+      return;
+    }
+    var isFull = act.id === "bpCopy";
+    var text = isFull ? buildSentence() : SIMPLE_TEXT;
+    copyText(text, function (ok) {
+      if (!ok) { toast("복사가 막혔어요. 문장을 길게 눌러 직접 복사해 주세요."); return; }
+      window.__lastBuilderCopy = text;
+      act.classList.add("is-copied");
+      if (!act._label) act._label = act.textContent;
+      act.textContent = "복사 완료!";
+      clearTimeout(act._t);
+      act._t = setTimeout(function () { act.classList.remove("is-copied"); act.textContent = act._label; }, 1800);
+      var msg = isFull ? "완성 문장을 복사했어요! 제미나이 입력창에 붙여넣어 보세요." : "단순 비교 문장을 복사했어요! 같은 16:9 비율로 나란히 비교해 보세요.";
+      toast(msg);
+      announce(msg);
+    });
+  });
+
+  if (subjectEl) {
+    subjectEl.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); subjectEl.blur(); }
+    });
+    subjectEl.addEventListener("paste", function (e) {
+      if (!e.clipboardData) return;
+      e.preventDefault();
+      var txt = (e.clipboardData.getData("text/plain") || "").replace(/\s+/g, " ");
+      try { document.execCommand("insertText", false, txt); } catch (err) {}
+    });
+    subjectEl.addEventListener("blur", function () {
+      if (!subjectText().trim()) subjectEl.textContent = DEFAULT_SUBJECT;
+    });
+  }
+
+  paintSelection();
+  window.__bpState = function () {
+    return { current: { "1": current["1"], "2": current["2"], "3": current["3"], "4": current["4"], "5": current["5"] }, subject: subjectText(), sentence: buildSentence(), simple: SIMPLE_TEXT };
+  };
 })();
 </script>
 
