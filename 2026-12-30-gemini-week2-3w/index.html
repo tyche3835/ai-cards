@@ -1955,6 +1955,60 @@
     .wb-lead{font-size:16px;}
     .savebox-h{font-size:18.5px;}
   }
+
+  /* ================= v9: 01-1 전속 화가 — 나노바나나 탄생 비화 · 화가 2명 2열 카드 ================= */
+  .v9pair{align-items:stretch;}
+  .v9pair > .mcard{display:flex; flex-direction:column; height:100%; margin-top:0;}
+  .v9pair > .mcard + .mcard{margin-top:0;}
+  .v9num{
+    flex:none; width:28px; height:28px; border-radius:50%;
+    background:var(--navy); color:var(--gold-2);
+    font-size:15px; font-weight:800; line-height:1;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  /* 제목·배지 위치를 좌우 동일하게: 번호 + 제목 1행, 배지 2행 */
+  .v9pair .mtop.v9mtop{
+    display:grid; grid-template-columns:auto minmax(0,1fr);
+    column-gap:9px; row-gap:3px; align-items:center;
+  }
+  .v9mtop .v9num{grid-row:1 / span 2; align-self:start; margin-top:1px;}
+  .v9mtop h4{grid-column:2; grid-row:1; min-width:0;}
+  .v9mtop .mtag{grid-column:2; grid-row:2; justify-self:start;}
+  .v9foot{
+    margin-top:auto; padding-top:11px;
+    font-size:14.5px; line-height:1.55; color:var(--muted);
+  }
+  .v9subs{
+    margin-top:10px; flex:1 1 auto;
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .v9sub{
+    background:#FAF6EE; border:1px solid #EADFC4; border-left:4px solid var(--gold);
+    border-radius:14px; padding:12px 14px 13px; min-width:0;
+  }
+  .v9sub:last-child{flex:1 1 auto;}
+  .v9sub h5{
+    margin:0; font-size:18px; font-weight:800; letter-spacing:-.02em;
+    color:var(--navy); line-height:1.4;
+  }
+  .v9sub h5 .v9subrole{font-size:14.5px; font-weight:700; color:var(--gold-deep); letter-spacing:0;}
+  .v9sub p{margin-top:6px; font-size:17.5px; line-height:1.6; color:var(--body);}
+  .v9sub p b{color:var(--navy); font-weight:800;}
+  .v9sum{
+    margin-top:10px; padding:11px 14px;
+    background:var(--gold-soft); border:1.6px solid #D9BE7E; border-radius:12px;
+    font-size:17px; font-weight:700; line-height:1.55; color:#584513;
+  }
+  .v9sum b{color:var(--navy); font-weight:800;}
+  @media (min-width:900px){
+    .v9num{width:26px; height:26px; font-size:14px;}
+    .v9foot{font-size:13.5px;}
+    .v9sub{padding:11px 13px 12px;}
+    .v9sub h5{font-size:17px;}
+    .v9sub h5 .v9subrole{font-size:13.5px;}
+    .v9sub p{font-size:16.5px;}
+    .v9sum{font-size:16px;}
+  }
 </style>
 </head>
 <body>
@@ -2130,18 +2184,41 @@
         <div class="bhead"><span class="bnum">01-1</span><h3 id="h-01">이미지 만들기 — 전속 화가 나노 바나나 3 (Nano Banana 3)</h3></div>
         <p class="bdesc">제미나이 안에서 그림을 그려 주는 <b>전속 화가</b>가 있어요. 이름부터 알고 쓰면 훨씬 재미있어요!</p>
 
-        <article class="mcard engine">
-          <div class="mtop">
-            <h4>전속 화가 — Nano Banana 3</h4>
-            <span class="mtag">무료·유료 모두</span>
-          </div>
-          <p class="mlead">구글이 처음 <b>비밀 테스트 때 붙였던 별명</b>이 워낙 유명해져서, 그대로 <b>공식 이름</b>이 된 제미나이의 전속 화가예요. “나노 바나나 3” 하고 읽어요.</p>
-          <ul class="bullets">
-            <li><b>지금 쓰는 화가:</b> 2026년 12월 지금은 무료·유료 모두 <b>Nano Banana 3</b>가 중심이에요.</li>
-            <li><b>옛 화가:</b> <b>Pro</b>는 2026년 12월 22일에 종료됐어요. 예전 글에서 Pro 얘기를 봐도 놀라지 마세요.</li>
-            <li><b>여는 곳:</b> 입력창 <b>＋ → 이미지 만들기</b>. 무료도 가능하지만 하루 횟수 한도가 있어요.</li>
-          </ul>
-        </article>
+        <div class="grid grid-2 v9pair">
+          <article class="mcard engine">
+            <div class="mtop v9mtop">
+              <span class="v9num" aria-hidden="true">1</span>
+              <h4>이름이 왜 하필 ‘나노바나나’예요?</h4>
+              <span class="mtag">탄생 비화</span>
+            </div>
+            <p class="mlead">거창한 기술 이름이 아니라 <b>유쾌한 별명</b>에서 시작됐어요.</p>
+            <ul class="bullets">
+              <li>구글은 원래 가볍고 빠른 모델에 <b>‘나노(Nano)’</b>라는 이름을 붙여 왔어요.</li>
+              <li>새 이미지 모델을 공개하기 전에 <b>‘LM 아레나’</b> — AI들이 이름표를 떼고 블라인드 대결하는 AI계의 복면가왕 무대에 정체를 숨긴 채 올려야 했는데, 급하게 지은 가명이 ‘나노’와 담당자 별명 ‘니나 바나나(Nina Banana)’를 합친 <b>‘나노바나나(Nano Banana)’</b>였어요.</li>
+              <li>그런데 실력이 너무 좋아서 가면도 벗기 전에 전 세계 입소문을 탔고, 결국 정식 이름보다 이 귀여운 별명이 더 유명해져 <b>공식 이름</b>이 됐답니다!</li>
+            </ul>
+            <p class="v9foot">※ 옛 Pro는 2026년 12월 22일에 종료됐고, 지금은 무료·유료 모두 Nano Banana 3가 중심이에요.</p>
+          </article>
+          <article class="mcard engine">
+            <div class="mtop v9mtop">
+              <span class="v9num" aria-hidden="true">2</span>
+              <h4>제미나이는 화가 두 명을 데리고 있어요</h4>
+              <span class="mtag">디렉터 + 화가 2명</span>
+            </div>
+            <p class="mlead">제미나이가 전체를 맡는 <b>똑똑한 기획자(디렉터)</b>라면, 실제로 그림을 그리는 화가는 역할에 따라 <b>두 명</b>이에요.</p>
+            <div class="v9subs">
+              <div class="v9sub">
+                <h5>나노바나나 <span class="v9subrole">(만능 일러스트레이터 · 현재 Nano Banana 3)</span></h5>
+                <p>내 얼굴은 그대로 두고 옷·배경만 바꾸거나, 그림 안에 <b>한글 글씨</b>를 깔끔하게 넣을 때 최고예요. “저기 있는 컵을 파란색으로 바꿔 줘”처럼 <b>채팅하듯 고치기</b> 딱 좋아요.</p>
+              </div>
+              <div class="v9sub">
+                <h5>이마젠 <span class="v9subrole">(전문 사진가 겸 화가)</span></h5>
+                <p>처음부터 <b>진짜 사진처럼 빛과 질감이 살아 있는 고화질 작품</b>을 새로 빚어낼 때 써요.</p>
+              </div>
+            </div>
+            <p class="v9sum"><b>한 줄 정리:</b> 복잡하게 고를 필요 없이 기획자(제미나이)한테 시키기만 하면, 상황에 딱 맞는 화가를 <b>알아서 불러와요!</b></p>
+          </article>
+        </div>
 
         <div class="subhead"><h4>AI 이미지, 어떤 걸 부탁해 볼 수 있을까요?</h4></div>
         <p class="wowlead">“한옥 그려 줘”에서 한 단계 더! 보는 순간 <b>“어, 이런 것도 돼?”</b> 하고 놀랄 만한 부탁 5가지를 모았어요. 오늘은 구경만 해도 좋고, 마음에 드는 건 탭 2에서 바로 따라 해 봐요.</p>
