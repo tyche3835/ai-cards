@@ -1824,6 +1824,137 @@
     .cv-tip{font-size:13px;}
     .vsfoot{font-size:13px;}
   }
+  /* ================= v8: 00 펼침 박스 · ＋ 카드 크게 · AI 이미지 활용 5종 ================= */
+
+  /* 1) 00 — 1주차 30초 복습 ↔ 최신 업데이트 1분 체크: 좌우 높이 맞춤 + 항상 펼쳐진 안내 박스 */
+  #w1-00 .grid{align-items:stretch;}
+  #w1-00 .mcard{display:flex; flex-direction:column;}
+  #w1-00 .mcard + .mcard{margin-top:0;}
+  #w1-00 .updbox{
+    margin-top:10px; flex:1 1 auto; display:flex; flex-direction:column; min-width:0;
+    background:#FAF6EE; border:1px solid #EADFC4; border-left:4px solid var(--gold);
+    border-radius:14px; padding:12px 15px 13px;
+  }
+  #w1-00 .updbox-h{
+    padding:0 0 9px; border-bottom:1px solid #EADFC4;
+    font-size:19px; font-weight:800; letter-spacing:-.02em; color:var(--navy); line-height:1.4;
+  }
+  #w1-00 .updlist{margin-top:8px; flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-evenly; gap:8px;}
+  #w1-00 .updlist li{position:relative; padding-left:15px; font-size:17.5px; line-height:1.6; color:var(--body);}
+  #w1-00 .updlist li::before{content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--gold);}
+  #w1-00 .updlist b{color:var(--navy); font-weight:800;}
+  @media (min-width:900px){
+    #w1-00 .updbox-h{font-size:18px;}
+    #w1-00 .updlist li{font-size:16.8px; line-height:1.58;}
+  }
+
+  /* 2) ＋ 메뉴 오른쪽 카드 — 4칸 박스를 크게·촘촘하게 (빈 여백 없이 카드를 채워요) */
+  .plusduo .cvlist{flex:0 0 auto; align-content:start; gap:12px;}
+  .plusduo .cvlist > li{padding:16px 15px 14px;}
+  .cv-top{gap:8px;}
+  .cv-top .n{width:26px; height:26px; font-size:15px;}
+  .cv-name{font-size:21px;}
+  .cv-badge{font-size:15px; padding:3px 11px;}
+  .cv-use, .cv-how{margin-top:7px; font-size:18.5px; line-height:1.58;}
+  .cv-k{font-size:14px; padding:2px 7px;}
+  .cv-how .cv-k{min-width:72px;}
+  .cv-ex{margin-top:9px; font-size:16px;}
+  .cv-route{font-size:16.5px; padding:9px 12px;}
+  .cv-tip{font-size:17px;}
+  .vsfoot{font-size:15.5px;}
+  @media (min-width:900px){
+    .plusduo .shothead{font-size:21px;}
+    .plusduo .vslead{font-size:18px; line-height:1.6;}
+    .plusduo .cvlist{gap:12px;}
+    .plusduo .cvlist > li{padding:18px 18px 16px;}
+    .cv-top{gap:8px;}
+    .cv-top .n{width:25px; height:25px; font-size:14.5px;}
+    .cv-name{font-size:19.5px;}
+    .cv-badge{font-size:14.5px; padding:2px 10px;}
+    .cv-use, .cv-how{margin-top:7px; font-size:17px; line-height:1.56;}
+    .cv-k{font-size:13px;}
+    .cv-how .cv-k{min-width:68px;}
+    .cv-ex{font-size:15px;}
+    .cv-route{font-size:15.5px; padding:8px 12px;}
+    .cv-tip{font-size:15.5px;}
+    .vsfoot{font-size:14px;}
+  }
+
+  /* 3) 01-1 이미지 — AI 이미지, 어떤 걸 부탁해 볼 수 있을까요? (5가지 활용 카드) */
+  .wowlead{margin:8px 2px 0; font-size:17.5px; line-height:1.62; color:var(--body);}
+  .wowlead b{color:var(--navy); font-weight:800;}
+  .wowgrid{margin-top:12px; display:grid; gap:10px; grid-template-columns:minmax(0,1fr);}
+  @media (min-width:760px){
+    .wowgrid{grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch;}
+    .wowcard.wide{grid-column:1 / -1;}
+  }
+  .wowcard{
+    background:var(--card); border:1px solid var(--line); border-top:4px solid var(--gold);
+    border-radius:16px; padding:15px 16px 14px; box-shadow:var(--shadow); min-width:0;
+  }
+  .wow-top{display:flex; align-items:center; gap:9px; flex-wrap:wrap;}
+  .wownum{
+    flex:none; width:30px; height:30px; border-radius:50%; background:var(--navy); color:var(--gold-2);
+    font-size:16px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; line-height:1;
+  }
+  .wow-top h5{margin:0; font-size:20px; font-weight:800; letter-spacing:-.02em; color:var(--navy); line-height:1.35;}
+  .wow-sub{margin:9px 0 0; font-size:17px; line-height:1.62; color:var(--body);}
+  .wow-sub b{color:var(--navy); font-weight:800;}
+  .wow-exs{margin-top:10px; display:grid; gap:7px;}
+  .wow-ex{
+    position:relative; padding:9px 11px 9px 26px; background:#FAF6EE; border:1px solid #EADFC4;
+    border-radius:11px; font-size:16.5px; line-height:1.55; color:var(--body);
+  }
+  .wow-ex::before{
+    content:""; position:absolute; left:12px; top:1.02em; width:7px; height:7px;
+    border-radius:2px; background:var(--gold); transform:rotate(45deg);
+  }
+  .wow-ex b{color:var(--navy); font-weight:800;}
+  .wownote{margin:10px 2px 0; font-size:15.5px; line-height:1.6; color:var(--muted);}
+  .wownote b{color:var(--navy); font-weight:800;}
+  @media (min-width:900px){
+    .wowlead{font-size:17px;}
+    .wow-top h5{font-size:19.5px;}
+    .wow-sub{font-size:16.5px;}
+    .wow-ex{font-size:16px;}
+    .wownote{font-size:15px;}
+  }
+  @media (min-width:1060px){
+    .wowcard.wide .wow-exs{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
+  }
+
+  /* 4) 탭 2 이미지 ③ — 보너스 WOW 프롬프트 박스(항상 펼침) */
+  .wowbonus{
+    margin-top:12px; padding:15px 15px 14px; border-radius:16px;
+    background:linear-gradient(168deg,#FFFBF0 0%,#FFFFFF 70%);
+    border:1.6px solid #D9BE7E; box-shadow:0 2px 10px rgba(168,130,42,.10);
+  }
+  .wb-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .wb-tag{
+    display:inline-block; padding:3px 11px; border-radius:999px; line-height:1.5; letter-spacing:.01em;
+    background:linear-gradient(120deg,#D4AF37 0%,#A8822A 100%); color:#fff; font-size:13.5px; font-weight:800;
+  }
+  .wb-top h5{margin:0; font-size:19.5px; font-weight:800; letter-spacing:-.02em; color:var(--navy); line-height:1.4;}
+  .wb-lead{margin:8px 0 0; font-size:16.5px; line-height:1.6; color:var(--body);}
+  .wowbonus .bonusq{margin-top:10px; box-shadow:none; border-left:4px solid var(--gold);}
+  .wowbonus .bonusq .qtag{background:#fff;}
+
+  /* 5) 탭 2 이미지 ⑤ — 저장·보내기 3단계 팁 박스 */
+  .savebox{
+    margin-top:12px; padding:15px 15px 13px; border-radius:16px;
+    background:#F3F6FB; border:1px solid #CFDBEB;
+  }
+  .savebox-h{display:flex; align-items:center; gap:8px; margin:0; font-size:19.5px; font-weight:800; letter-spacing:-.02em; color:var(--navy); line-height:1.4;}
+  .savebox-h::before{
+    content:"↓"; flex:none; width:27px; height:27px; border-radius:50%; background:var(--navy);
+    color:var(--gold-2); font-size:16px; font-weight:800; display:inline-flex; align-items:center; justify-content:center;
+  }
+  .savebox .steps{margin-top:4px;}
+  @media (min-width:900px){
+    .wb-top h5{font-size:18.5px;}
+    .wb-lead{font-size:16px;}
+    .savebox-h{font-size:18.5px;}
+  }
 </style>
 </head>
 <body>
@@ -1921,14 +2052,14 @@
               <span class="mtag">2026년 12월</span>
             </div>
             <p class="mlead"><b>Gems(젬스) → 무료 스킬(Skills)로 전환 중</b> · 순차 적용</p>
-            <details class="cmpnote upd">
-              <summary>자세히 — 어디에 있고, 어떻게 쓰나요?</summary>
-              <ul>
+            <div class="updbox">
+              <h5 class="updbox-h">어디에 있고 어떻게 쓰나요?</h5>
+              <ul class="updlist">
                 <li><b>어디에 두나요:</b> 왼쪽 메뉴 ≡ → 맞춤설정 → 스킬. 예전에 만든 내 Gem은 <b>검토 → 저장 및 설치</b>로 옮겨 둬요.</li>
                 <li><b>어떻게 쓰나요:</b> 대화창에서 명령어로 불러오거나, 제미나이가 대화 맥락을 보고 알맞은 스킬을 자동으로 실행해 줘요. 한 대화에서 여러 스킬을 겹쳐 쓸 수 있어요.</li>
-                <li><b>화면 표기 차이:</b> 순차 적용 중이라 앱 화면마다 '스킬' 또는 'Gems'로 다를 수 있어요. 안 보이면 맞춤설정 안의 <b>스킬(구 Gems)</b>을 찾아보세요.</li>
+                <li><b>화면 표기 차이:</b> 순차 적용 중이라 앱 화면마다 ‘스킬’ 또는 ‘Gems’로 다를 수 있어요. 안 보이면 맞춤설정 안의 <b>스킬(구 Gems)</b>을 찾아보세요.</li>
               </ul>
-            </details>
+            </div>
           </article>
         </div>
       </section>
@@ -2012,35 +2143,66 @@
           </ul>
         </article>
 
-        <div class="subhead"><h4>휴대폰 갤러리 편집 vs AI 이미지 — 뭐가 다를까요?</h4></div>
-        <div class="grid grid-2">
-          <article class="opt">
-            <h4>휴대폰 갤러리 편집 <span class="obadge">원본 그대로</span></h4>
-            <p><b>원본 사진은 그대로 두고</b> 밝기·자르기·지우개로 살짝 손만 봐요. 사진 속 얼굴과 모습은 바뀌지 않아요.</p>
-            <div class="planlines">
-              <div class="planline"><span>하는 일</span><span>밝기·자르기·살짝 지우기</span></div>
-              <div class="planline"><span>원본 사진</span><span>그대로 유지</span></div>
-            </div>
+        <div class="subhead"><h4>AI 이미지, 어떤 걸 부탁해 볼 수 있을까요?</h4></div>
+        <p class="wowlead">“한옥 그려 줘”에서 한 단계 더! 보는 순간 <b>“어, 이런 것도 돼?”</b> 하고 놀랄 만한 부탁 5가지를 모았어요. 오늘은 구경만 해도 좋고, 마음에 드는 건 탭 2에서 바로 따라 해 봐요.</p>
+        <div class="wowgrid">
+          <article class="wowcard">
+            <div class="wow-top"><span class="wownum">1</span><h5>평면 그림 말고 — 입체 공예·디오라마</h5></div>
+            <p class="wow-sub">종이를 겹겹이 세운 팝업북, 유리 속 미니어처처럼 <b>만질 수 있을 것 같은 입체 그림</b>이 나와요.</p>
+            <ul class="wow-exs">
+              <li class="wow-ex"><b>종이 팝업북 새해 카드</b> — 펼치면 눈 내린 한옥 마을이 톡 튀어나오는 입체 카드</li>
+              <li class="wow-ex"><b>유리 스노우볼 속 우리 가족</b> — 흔들면 눈이 내리는 스노우볼 미니어처</li>
+              <li class="wow-ex"><b>우리 동네 미니어처</b> — 단골 빵집과 골목을 손바닥 크기로 재현</li>
+            </ul>
           </article>
-          <article class="opt highlight">
-            <h4>AI 이미지 (Nano Banana 3) <span class="obadge gold">새로 다시 그려요</span></h4>
-            <p>원본을 보고 <b>새로 다시 그려 냄</b>. 배경 바꾸기·합성·스타일 변환이 자유로워요. 대신 얼굴·디테일은 원본과 <b>조금 달라질 수 있어요</b>.</p>
-            <div class="planlines">
-              <div class="planline"><span>하는 일</span><span>배경·스타일·합성 자유롭게</span></div>
-              <div class="planline"><span>원본 사진</span><span>조금 달라질 수 있음</span></div>
-            </div>
+          <article class="wowcard">
+            <div class="wow-top"><span class="wownum">2</span><h5>고급 포스터·잡지 표지 레이아웃</h5></div>
+            <p class="wow-sub">글자를 얹을 <b>빈 여백까지 계산</b>해서, 잡지 표지처럼 ‘디자인된 그림’을 만들어 줘요. 제목만 얹으면 끝!</p>
+            <ul class="wow-exs">
+              <li class="wow-ex"><b>전시회 초대 포스터</b> — 위아래 빈 여백을 남긴 갤러리 느낌 포스터</li>
+              <li class="wow-ex"><b>독서모임 북커버</b> — 서점에 놓여도 어울릴 책 표지 시안</li>
+              <li class="wow-ex"><b>동창회 모임 포스터</b> — 네이비·골드로 격이 있게</li>
+            </ul>
+          </article>
+          <article class="wowcard">
+            <div class="wow-top"><span class="wownum">3</span><h5>마법 같은 사진 복원 &amp; 화보 변신</h5></div>
+            <p class="wow-sub">빛바랜 옛 사진이 살아나고, 흐린 여행 사진이 <b>잡지 화보</b>로 바뀌어요.</p>
+            <ul class="wow-exs">
+              <li class="wow-ex"><b>30년 전 흑백 가족사진</b> — 흠집을 지우고 선명한 컬러로 복원</li>
+              <li class="wow-ex"><b>흐린 여행 사진</b> — 황금 노을이 감도는 영화 같은 화보로 변신</li>
+              <li class="wow-ex"><b>잡동사니 지우기</b> — 지나가는 사람·물건을 지우고 배경만 화사하게</li>
+            </ul>
+          </article>
+          <article class="wowcard">
+            <div class="wow-top"><span class="wownum">4</span><h5>내 사진으로 ‘6칸 이모티콘 시트’·굿즈</h5></div>
+            <p class="wow-sub">사진 한 장만 올리면 표정이 다른 <b>카톡 스티커 6종</b>과 굿즈 시안이 뚝딱 나와요.</p>
+            <ul class="wow-exs">
+              <li class="wow-ex"><b>6칸 카톡 스티커 시트</b> — 웃기·감사·최고·응원·휴식·인사 표정 6종</li>
+              <li class="wow-ex"><b>반려동물·손주 이모티콘</b> — 우리 강아지·손주 얼굴로 만든 스티커</li>
+              <li class="wow-ex"><b>에코백·머그컵 시안</b> — 내 그림을 굿즈에 얹은 미리 보기</li>
+            </ul>
+          </article>
+          <article class="wowcard wide">
+            <div class="wow-top"><span class="wownum">5</span><h5>생활에 바로 쓰는 인포그래픽·4컷 만화</h5></div>
+            <p class="wow-sub">글씨가 크고 보기 쉬운 생활 표와, 하루를 웃음으로 남기는 <b>4컷 만화</b>까지.</p>
+            <ul class="wow-exs">
+              <li class="wow-ex"><b>큰 글씨 여행 준비물표</b> — 한눈에 챙기는 계절 여행 인포그래픽</li>
+              <li class="wow-ex"><b>오늘의 4컷 만화 일기</b> — 비 오는 날 친구와 칼국수 먹고 수다 떤 하루</li>
+              <li class="wow-ex"><b>건강·요리 레시피 카드</b> — 어르신도 읽기 쉬운 큰 글씨 요리 순서</li>
+            </ul>
           </article>
         </div>
+        <p class="wownote">※ 사람 얼굴이 나오는 사진은 <b>“원본 얼굴·표정 그대로 유지해 줘”</b>를 꼭 넣고, 그림 속 작은 글씨는 오타가 나기 쉬우니 꼭 확인해요.</p>
 
-        <div class="subhead"><h4>잘하는 것 vs 힘들어하는 것</h4></div>
+        <div class="subhead"><h4>잘하는 것 vs 힘들거나 확인이 필요해요</h4></div>
         <div class="grid grid-2">
           <article class="opt good">
             <h4>잘해요 <span class="obadge good">이런 건 척척</span></h4>
             <ul class="bullets">
-              <li>분위기·배경 바꾸기</li>
-              <li>그림체·삽화 만들기</li>
-              <li>사진 속 불필요한 물건 지우기</li>
-              <li>스티커·카드뉴스 배경</li>
+              <li>입체 팝업·미니어처 같은 공예풍 그림</li>
+              <li>포스터·잡지 표지처럼 여백을 남긴 디자인</li>
+              <li>옛 사진 복원·배경과 분위기 바꾸기</li>
+              <li>그림체·삽화·6칸 스티커 만들기</li>
             </ul>
           </article>
           <article class="opt hard">
@@ -2049,6 +2211,7 @@
               <li>아주 작은 한글·영어 글씨 — 오타가 날 수 있어 꼭 확인해요</li>
               <li>손가락·복잡한 글자 배치</li>
               <li>실물 상품·로고를 100% 똑같이 재현</li>
+              <li>사진 속 인물 얼굴 — ‘원본 그대로’를 꼭 적어요</li>
             </ul>
           </article>
         </div>
@@ -2288,48 +2451,48 @@
       </div>
 
       <!-- 01 질문 1 이미지 ① -->
-      <section class="block" id="w2-01" data-jump="이미지 ① 글로 만들기" aria-labelledby="h-11">
-        <div class="bhead"><span class="bnum">01</span><h3 id="h-11">이미지 ① · 글로 만들기 — 새해 인사 그림</h3></div>
-        <p class="bdesc">＋ → 이미지 만들기에서 질문을 보내면 그림이 나와요. 무료도 가능하지만 하루 횟수 한도가 있어요.</p>
+      <section class="block" id="w2-01" data-jump="이미지 ① 3D 팝업북" aria-labelledby="h-11">
+        <div class="bhead"><span class="bnum">01</span><h3 id="h-11">이미지 ① · 입체 3D 종이공예 — 팝업북 새해 카드</h3></div>
+        <p class="bdesc">＋ → 이미지 만들기에서 질문을 보내면 그림이 나와요. 오늘은 평면 그림 대신, 종이를 겹겹이 세운 <b>입체 팝업북</b>처럼 만질 수 있을 것 같은 그림을 부탁해 봐요. 무료도 가능하지만 하루 횟수 한도가 있어요.</p>
         <article class="qcard cmp-b" data-q="1" data-check="q-1" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
-          <span class="qtag">질문 1 · 이미지 ① 글로 만들기 · 새해 인사 그림</span>
-          <p class="qtext" contenteditable="true" spellcheck="false">새해 인사에 쓸 따뜻한 그림을 만들어 줘. 눈이 소복이 내린 별내동 한옥 마을 풍경이고, 한옥 처마 끝마다 따뜻한 노란 등불이 켜져 있어. 멀리 겨울 산과 눈 덮인 나무가 보이고, 하늘은 저녁 노을이 살짝 섞인 부드러운 남색이야. 그림 안에 글씨나 글자는 넣지 말고, 깔끔한 그림체로 정사각형(1:1)에 그려 줘.</p>
+          <span class="qtag">질문 1 · 이미지 ① 입체 공예 · 팝업북 새해 카드</span>
+          <p class="qtext" contenteditable="true" spellcheck="false">눈 내린 한국의 겨울 마을을 겹겹이 세운 종이 조각으로 만든 입체 팝업북(페이퍼 커팅 디오라마) 카드를 만들어 줘. 펼친 팝업북 안쪽에는 기와집과 소나무, 학 두 마리, 눈 쌓인 담장이 여러 층으로 겹쳐 서 있고, 집 창문마다 따뜻한 호박색 불빛이 새어 나와. 종이의 두께와 잘린 단면, 층과 층 사이에 드리운 그림자가 또렷하게 보이게 해 줘. 밝은 원목 책상 위에 세워 두고, 부드러운 스튜디오 조명을 비스듬히 받는 구도로, 손으로 정성껏 만든 고급 아트 기프트 같은 느낌으로 그려 줘. 그림 안에 글씨나 글자는 넣지 말고, 가로 4:3 비율로 만들어 줘.</p>
           <button class="copy-btn" type="button" data-copy="1">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             질문 복사
           </button>
         </article>
         <div class="note info">
-          <span class="nt">글로 만들기 — 좋은 질문 4요소가 다 들어 있어요</span>
-          장소(별내동 한옥 마을) · 분위기(눈·노란 등불·저녁 노을) · 형식(글씨 없이 그림만) · 조건(정사각형 1:1)을 한 문장에 담았어요.
+          <span class="nt">왜 이 질문이 특별할까요</span>
+          ‘종이 두께·잘린 단면·층별 그림자·스튜디오 조명’처럼 <b>재질과 빛</b>을 말해 주면 AI가 평면 그림이 아니라 진짜 종이 공예처럼 그려 줘요. 질문 끝의 ‘가로 4:3’을 ‘1:1’이나 ‘세로 3:4’로 바꿔도 좋아요.
         </div>
       </section>
 
       <!-- 02 질문 2 이미지 ② -->
-      <section class="block" id="w2-02" data-jump="이미지 ② 템플릿·스타일" aria-labelledby="h-12">
-        <div class="bhead"><span class="bnum">02</span><h3 id="h-12">이미지 ② · 템플릿·스타일 골라 쓰기 — 동창회·모임 초대 카드 삽화</h3></div>
-        <p class="bdesc"><b>＋ → 이미지 만들기</b>를 누르면 마음에 드는 <b>스타일 템플릿</b>(수채화·민화풍 등)을 먼저 고를 수 있어요. 템플릿이 없거나 다른 스타일을 원하면 질문에 '수채화풍으로'처럼 말로 적어도 돼요.</p>
-        <article class="qcard cmp-b" data-q="2" data-check="q-2" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 원하는 스타일 템플릿 고르기(수채화·민화풍 등, 없으면 그냥 넘어가요) <span class='ar'>→</span> <span class='ar'>③</span> 질문 복사 → 붙여넣기 <span class='ar'>→</span> <span class='ar'>④</span> 보내기">
-          <span class="qtag">질문 2 · 이미지 ② 템플릿·스타일 · 모임 초대 삽화</span>
-          <p class="qtext" contenteditable="true" spellcheck="false">동창회 모임 초대 카드에 넣을 삽화를 수채화풍으로 만들어 줘. 50~70대 동문들이 따뜻한 연말 저녁에 둘러앉아 정겹게 이야기꽃을 피우는 모습을 부드러운 그림체로 그려 줘. 분위기는 짙은 네이비 배경에 골드(금색) 포인트가 어우러지게 해 줘. 얼굴은 또렷하게 그리지 말고 은은한 옆모습이나 실루엣처럼 표현해 줘. 그림 안에 글씨는 넣지 말고, 초대 카드 배경으로 쓰기 좋게 가로로 넓게(16:9) 만들어 줘.</p>
+      <section class="block" id="w2-02" data-jump="이미지 ② 포스터·표지" aria-labelledby="h-12">
+        <div class="bhead"><span class="bnum">02</span><h3 id="h-12">이미지 ② · 고급 포스터·잡지 표지 — 여백까지 설계한 겨울 모임 포스터</h3></div>
+        <p class="bdesc">＋ → 이미지 만들기에서 <b>스타일 템플릿</b>을 골라도 좋고, 질문에 그림체를 말로 적어도 돼요. 글자는 직접 넣지 말고 <b>제목을 얹을 빈 여백</b>까지 부탁하는 게 포인트예요!</p>
+        <article class="qcard cmp-b" data-q="2" data-check="q-2" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 원하는 스타일 템플릿 고르기(없으면 그냥 넘어가요) <span class='ar'>→</span> <span class='ar'>③</span> 질문 복사 → 붙여넣기 <span class='ar'>→</span> <span class='ar'>④</span> 보내기">
+          <span class="qtag">질문 2 · 이미지 ② 포스터·표지 · 겨울 모임 전시회 포스터</span>
+          <p class="qtext" contenteditable="true" spellcheck="false">50~70대 동창회·독서모임의 겨울 모임을 알리는 고급 전시회 포스터용 삽화를 만들어 줘. 짙은 네이비 바탕에 크림색과 골드(금색) 포인트로, 따뜻한 차를 사이에 두고 환하게 웃으며 이야기꽃을 피우는 친구들의 은은한 실루엣을 세련된 수채화와 판화가 섞인 느낌으로 표현해 줘. 얼굴은 또렷하게 그리지 말고 실루엣으로만 그려 줘. 포스터 위쪽과 아래쪽에는 제목과 날짜를 크게 넣을 수 있도록 글씨가 없는 깨끗한 빈 여백을 넉넉히 남겨 줘. 그림 안에는 글자나 로고를 넣지 말고, 세로형 포스터 비율(3:4)로 만들어 줘.</p>
           <button class="copy-btn" type="button" data-copy="2">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             질문 복사
           </button>
         </article>
         <div class="note">
-          <span class="nt">스타일 바꿔 보기</span>
-          '수채화풍' 대신 <b>민화풍</b>·<b>동양화풍</b>·<b>그림책 삽화풍</b>처럼 한 단어만 바꿔 보내면 같은 장면도 분위기가 확 달라져요.
+          <span class="nt">스타일 바꿔 보기 — 한 단어만 바꾸면 분위기가 확 달라져요</span>
+          ‘수채화와 판화 느낌’ 대신 <b>민화풍</b> · <b>빈티지 잡지 표지</b> · <b>모던 미니멀 포스터</b> · <b>따뜻한 그림책 삽화풍</b>처럼 바꿔 보내 보세요. 그림을 받으면 캔바나 카톡 사진 편집으로 위 빈 여백에 제목을 크게 얹으면 끝! 작은 글씨는 오타가 나기 쉬워서 그림 속에는 글씨를 아예 안 넣는 게 깔끔해요.
         </div>
       </section>
 
       <!-- 03 질문 3 이미지 ③ -->
-      <section class="block" id="w2-03" data-jump="이미지 ③ 내 사진 고치기" aria-labelledby="h-13">
-        <div class="bhead"><span class="bnum">03</span><h3 id="h-13">이미지 ③ · 내 사진 고치기 — 흐린 배경만 따뜻하게</h3></div>
-        <p class="bdesc">＋ → 사진·카메라로 <b>내 사진</b>을 올리고, 바꾸고 싶은 <b>배경만</b> 부탁해요. 사람 얼굴은 그대로 유지해 달라고 꼭 적어 주세요!</p>
+      <section class="block" id="w2-03" data-jump="이미지 ③ 사진 화보 변신" aria-labelledby="h-13">
+        <div class="bhead"><span class="bnum">03</span><h3 id="h-13">이미지 ③ · 마법 사진 변신 — 흐린 여행 사진이 황금 노을 화보로</h3></div>
+        <p class="bdesc">＋ → 사진·카메라로 <b>내 사진</b>을 올리고, 바꾸고 싶은 것만 부탁해요. 단, 사람(얼굴·표정·머리카락·옷)은 <b>원본 그대로 유지</b>해 달라고 꼭 적어 주세요!</p>
         <article class="qcard cmp-b" data-q="3" data-check="q-3" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 사진·카메라로 내 사진 올리기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
-          <span class="qtag">질문 3 · 이미지 ③ 내 사진 고치기 · 배경만 밝게</span>
-          <p class="qtext" contenteditable="true" spellcheck="false">첨부한 내 사진을 고쳐 줘. 사람(얼굴·표정·머리카락·옷)은 원본 그대로 유지해 주고, 뒤에 있는 흐린 배경만 따뜻하고 밝은 실내 카페 느낌으로 바꿔 줘. 사진 안에 글씨나 워터마크는 넣지 말아 줘.</p>
+          <span class="qtag">질문 3 · 이미지 ③ 사진 변신 · 황금 노을 화보</span>
+          <p class="qtext" contenteditable="true" spellcheck="false">첨부한 여행 사진을 잡지 화보처럼 고쳐 줘. 사진 속 사람(얼굴·표정·머리카락·옷·자세)은 원본 그대로 유지해 줘. 뒤에 지나가는 사람들과 어수선한 물건은 깔끔하게 지워 주고, 하늘과 배경은 해 질 무렵 황금빛 노을이 감도는 따뜻하고 영화 같은 분위기로 바꿔 줘. 역광이어서 머리카락 가장자리에 황금빛 테두리가 살짝 비치는 느낌으로, 부드러운 필름 카메라 색감으로 마무리해 줘. 사진 안에 글씨나 워터마크는 넣지 말아 줘.</p>
           <button class="copy-btn" type="button" data-copy="3">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             질문 복사
@@ -2339,55 +2502,75 @@
           <span class="nt">꼭 넣는 한 줄 — “사람은 원본 그대로 유지해 줘”</span>
           AI 이미지는 원본을 보고 <b>새로 다시 그려요</b>. 그냥 “배경 바꿔 줘”만 하면 얼굴이 조금 달라질 수 있어요. <b>얼굴·표정·머리카락·옷은 그대로</b>라고 적어 주세요.
         </div>
+        <div class="wowbonus">
+          <div class="wb-top"><span class="wb-tag">보너스 WOW</span><h5>30년 전 빛바랜 흑백 가족사진, 선명한 컬러로 되살리기</h5></div>
+          <p class="wb-lead">앨범 속 옛 가족사진을 꺼내 올려 보세요. 흠집과 바램을 정리하고, 그때의 색을 상상해 컬러로 복원해 줘요.</p>
+          <article class="qcard cmp-b bonusq" data-q="3b">
+            <span class="qtag">보너스 질문 · 흑백 가족사진 컬러 복원</span>
+            <p class="qtext" contenteditable="true" spellcheck="false">첨부한 오래된 가족사진을 컬러로 복원해 줘. 사진 속 사람들의 얼굴 생김새와 표정, 머리 모양, 옷차림은 최대한 원본 그대로 유지해 줘. 긁힘·얼룩·노란 변색을 깨끗하게 정리하고, 옷과 피부는 자연스러운 색으로 살려 줘. 1980~90년대 한국의 따뜻한 기억이 느껴지는 부드러운 색감으로 해 줘.</p>
+            <button class="copy-btn" type="button" data-copy="3b">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              질문 복사
+            </button>
+          </article>
+        </div>
         <details class="cmpnote">
           <summary>같은 창에서 이어 묻기 — 이렇게도 해 봐요</summary>
           <ul>
+            <li>“지나가는 사람은 지우고, 하늘 색은 원래 그대로 둬.”</li>
             <li>“배경은 그대로 두고, 내 옷 색깔만 짙은 남색으로 바꿔 줘.”</li>
             <li>마음에 드는 그림이 나오면 <b>같은 대화창에서</b> 이어 물어 살짝 고쳐요. 새 창을 열면 앞 그림을 기억하지 못해요.</li>
-            <li>바꾸고 싶은 부분이 다르면 '옷 색깔' 대신 그 부분을 적어 보세요.</li>
+            <li>흑백사진은 “내 옷은 하늘색, 할머니 한복은 연두색으로”처럼 색을 직접 알려 주면 더 정확해요.</li>
           </ul>
         </details>
       </section>
 
       <!-- 04 질문 4 이미지 ④ -->
-      <section class="block" id="w2-04" data-jump="이미지 ④ 합치기·스티커" aria-labelledby="h-14">
-        <div class="bhead"><span class="bnum">04</span><h3 id="h-14">이미지 ④ · 합치기·스티커 만들기 — 카톡용 새해 인사 스티커</h3></div>
-        <p class="bdesc">＋ → 사진·카메라로 <b>인물·소품 사진</b>을 올려 배경·문구와 합치거나, 흰 테두리가 깔끔한 <b>카톡용 인사 스티커 그림</b>을 만들어 봐요.</p>
-        <article class="qcard cmp-b" data-q="4" data-check="q-4" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 사진·카메라로 인물·소품 사진 올리기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
-          <span class="qtag">질문 4 · 이미지 ④ 합치기·스티커 · 카톡용 인사 스티커</span>
-          <p class="qtext" contenteditable="true" spellcheck="false">첨부한 사진 속 인물(또는 소품)을 귀엽게 살려서, 카카오톡에 보낼 수 있는 새해 인사 스티커 그림으로 만들어 줘. 흰 테두리를 깔끔하게 둘러 주고, 배경은 밝고 깨끗한 색으로 해 줘. 사진 속 인물의 얼굴 표정과 특징은 원본 그대로 유지해 줘. 그림 안에 글씨는 넣지 말아 줘.</p>
+      <section class="block" id="w2-04" data-jump="이미지 ④ 6칸 이모티콘" aria-labelledby="h-14">
+        <div class="bhead"><span class="bnum">04</span><h3 id="h-14">이미지 ④ · 6칸 카톡 이모티콘 시트 — 내 사진 1장으로 스티커 6종</h3></div>
+        <p class="bdesc">＋ → 사진·카메라로 <b>나·반려동물·손주 사진</b> 한 장을 올려 보세요. 표정이 다른 <b>6칸 스티커 시트</b>가 한 번에 나와요!</p>
+        <article class="qcard cmp-b" data-q="4" data-check="q-4" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 사진·카메라로 인물·반려동물 사진 올리기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
+          <span class="qtag">질문 4 · 이미지 ④ 이모티콘 시트 · 6칸 카톡 스티커</span>
+          <p class="qtext" contenteditable="true" spellcheck="false">첨부한 사진 속 인물(또는 반려동물)을 귀엽게 살려 카카오톡 이모티콘용 스티커 시트를 만들어 줘. 밝은 크림색 단색 배경 위에 3열 2행, 총 6칸으로 나누고, 각 칸에는 같은 캐릭터가 표정과 동작을 달리해서 — 1번 활짝 웃으며 손 흔들기, 2번 두 손 모아 감사 인사, 3번 엄지 척 최고, 4번 하트와 함께 따뜻한 응원, 5번 커피 한 잔 들고 여유, 6번 양손 흔들며 안녕 — 이 들어가게 해 줘. 각 캐릭터 둘레에는 굵고 깔끔한 흰색 테두리를 둘러 스티커처럼 잘라 쓸 수 있게 해 주고, 사진 속 얼굴의 특징(머리 모양·안경·웃는 눈매)은 그대로 살려 줘. 그림 안에 글씨는 넣지 말아 줘.</p>
           <button class="copy-btn" type="button" data-copy="4">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             질문 복사
           </button>
         </article>
-        <details class="cmpnote">
-          <summary>사진 없이 배경·문구와 합치고 싶다면 — 이렇게 물어보세요</summary>
-          <ul>
-            <li>“질문 1에서 만든 새해 그림을 배경으로 쓰고, 내가 올린 소품 사진을 오른쪽 아래에 자연스럽게 합쳐 줘. 위쪽에 ‘새해 복 많이 받으세요’ 글씨를 넣을 빈 자리만 비워 줘.”</li>
-            <li>글씨는 그림에 넣지 말고 <b>카톡에서 직접 붙이는 게</b> 오타 걱정이 없어요.</li>
-          </ul>
-        </details>
+        <div class="note">
+          <span class="nt">글씨는 안 넣고 그림만 뽑는 게 최고!</span>
+          6칸 시트를 받으면 갤러리에서 칸별로 잘라 카톡 인사 사진으로 보내거나, 에코백·머그컵·프로필에 그대로 써요. 글씨를 넣고 싶으면 “각 칸 아래에 큰 글씨로 ‘최고!’만 넣어 줘”처럼 부탁하고 오타를 꼭 확인해요.
+        </div>
+        <div class="note info">
+          <span class="nt">표정 6가지를 질문에 다 적어 주세요</span>
+          표정을 적지 않고 “스티커 만들어 줘”만 하면 칸 수가 들쑥날쑥해요. <b>3열 2행 · 6칸</b>과 <b>표정 6가지</b>를 질문에 적어 주면 한 장에 정확히 6종이 나와요.
+        </div>
       </section>
 
       <!-- 05 질문 5 이미지 ⑤ -->
-      <section class="block" id="w2-05" data-jump="이미지 ⑤ 저장·보내기" aria-labelledby="h-15">
-        <div class="bhead"><span class="bnum">05</span><h3 id="h-15">이미지 ⑤ · 생활 작품 — 저장해서 새해 인사로 보내기</h3></div>
-        <p class="bdesc">만든 그림을 <b>저장(다운로드)</b>해서 카톡·문자 새해 인사로 보내는 마무리예요. 그림과 어울리는 인사 문구도 함께 받아 봐요.</p>
-        <article class="qcard cmp-b" data-q="5" data-check="q-5" data-hint="<b>여는 법</b> <span class='ar'>①</span> 방금 그림을 만든 그 대화창에서 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
-          <span class="qtag">질문 5 · 이미지 ⑤ 생활 작품 · 저장·보내기</span>
-          <p class="qtext" contenteditable="true" spellcheck="false">방금 만든 새해 인사 그림을 카톡과 문자로 보내고 싶어. 그림과 잘 어울리는 짧은 새해 인사 문구를 3가지 써 줘. 50~70대 어르신께 보내는 따뜻하고 정중한 말투로, 이모티콘 없이 한두 문장씩 부탁해.</p>
+      <section class="block" id="w2-05" data-jump="이미지 ⑤ 4컷 만화·저장" aria-labelledby="h-15">
+        <div class="bhead"><span class="bnum">05</span><h3 id="h-15">이미지 ⑤ · 오늘의 4컷 만화 — 하루 이야기가 만화가 돼요</h3></div>
+        <p class="bdesc">오늘 있었던 소소한 일을 한 줄로 적어 보내면 <b>따뜻한 4컷 만화</b>가 뚝딱 나와요. 마음에 드는 만화는 저장해서 바로 보내요.</p>
+        <article class="qcard cmp-b" data-q="5" data-check="q-5" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
+          <span class="qtag">질문 5 · 이미지 ⑤ 4컷 만화 일기 · 저장·보내기</span>
+          <p class="qtext" contenteditable="true" spellcheck="false">오늘의 소소한 하루를 따뜻한 4컷 만화로 그려 줘. 이야기는 비 오는 날 친구와 칼국수 한 그릇을 먹고, 카페에서 수다를 떨다가 우산을 들고 집에 오는 하루야. 2행 2열, 총 4칸으로 나눠서 1번 부슬비 내리는 골목에서 친구를 만나는 장면, 2번 김이 모락모락 나는 칼국수를 맛있게 먹는 장면, 3번 카페 창가에서 웃으며 이야기하는 장면, 4번 우산을 들고 손 흔들며 헤어지는 장면으로 이어지게 해 줘. 한국 웹툰 같은 부드러운 수채화 느낌의 따뜻한 색감으로 그리고, 말풍선 글씨는 ‘맛있어!’ ‘또 보자!’처럼 짧은 한 마디만 크게 넣어 줘. 정사각형(1:1) 비율로 만들어 줘.</p>
           <button class="copy-btn" type="button" data-copy="5">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
             질문 복사
           </button>
         </article>
-        <div class="subhead"><h4>저장·보내기 3단계</h4></div>
-        <ol class="steps">
-          <li><b>저장(다운로드):</b> 마음에 든 그림 아래의 <b>다운로드</b> 버튼을 누르거나, 그림을 길게 눌러 <b>이미지 저장</b>을 골라요. 폰 갤러리에 저장돼요.</li>
-          <li><b>카톡·문자에서 보내기:</b> 대화방에서 <b>＋ → 사진</b>을 눌러 방금 저장한 그림을 고르고 보내요.</li>
-          <li><b>인사 문구 붙여넣기:</b> 받은 문구 3가지 중 하나를 골라 그림 위에 길게 눌러 붙여넣고 보내면 끝!</li>
-        </ol>
+        <div class="note info">
+          <span class="nt">이야기만 바꾸면 나만의 4컷 만화</span>
+          ‘비 오는 날 칼국수’ 대신 ‘손주와 공원 산책’, ‘김장하는 날’처럼 오늘 있었던 일을 한 줄로 바꿔 보세요. 인물은 ‘짧은 머리 할머니와 안경 쓴 친구’처럼 말로 설명하면 내 이야기로 변해요.
+        </div>
+        <div class="savebox">
+          <h5 class="savebox-h">저장·보내기 3단계</h5>
+          <ol class="steps">
+            <li><b>저장(다운로드):</b> 마음에 든 만화 아래의 <b>다운로드</b> 버튼을 누르거나, 그림을 길게 눌러 <b>이미지 저장</b>을 골라요. 폰 갤러리에 저장돼요.</li>
+            <li><b>카톡·문자에서 보내기:</b> 대화방에서 <b>＋ → 사진</b>을 눌러 방금 저장한 만화를 고르고 보내요.</li>
+            <li><b>한 줄 덧붙이기:</b> 오늘 하루를 담은 짧은 한 줄을 만화와 함께 보내면 더 정겹고요.</li>
+          </ol>
+        </div>
       </section>
 
       <!-- 06 질문 6 음악 ① -->
