@@ -1923,6 +1923,48 @@
     .wowcard.wide .wow-exs{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
   }
 
+  /* 3-b) 01-1 이미지 — 실제 폰 화면: 템플릿 고르기 & 빈칸만 바꾸기 (3장) */
+  .tpllead{margin:8px 2px 0; font-size:17.5px; line-height:1.62; color:var(--body);}
+  .tpllead b{color:var(--navy); font-weight:800;}
+  .tplgrid{margin-top:12px; display:grid; gap:12px; grid-template-columns:minmax(0,1fr); justify-items:center;}
+  .tplcard{
+    margin:0; width:100%; max-width:360px; min-width:0;
+    display:flex; flex-direction:column; align-items:center;
+    background:linear-gradient(168deg,#FFFDF7 0%,#FFFFFF 62%);
+    border:1px solid var(--line); border-top:4px solid var(--gold);
+    border-radius:16px; padding:14px 14px 13px; box-shadow:var(--shadow);
+  }
+  .tplshot{
+    display:block; width:100%; max-width:230px; text-decoration:none;
+    border-radius:18px; overflow:hidden;
+    box-shadow:0 12px 26px rgba(15,33,59,.24), 0 0 0 1px rgba(15,33,59,.10);
+  }
+  .tplshot img{display:block; width:100%; height:auto; border:0;}
+  .tplcap{margin-top:10px; width:100%; flex:1; font-size:15.5px; line-height:1.58; color:var(--body);}
+  .tplcap b{display:block; margin-bottom:3px; font-size:16px; font-weight:800; color:var(--navy); letter-spacing:-.02em; line-height:1.42;}
+  .tpltip{margin:12px 2px 0; padding:10px 12px; border-radius:12px; background:var(--gold-soft); border:1px solid #E4CF9B; color:#584513; font-size:15px; line-height:1.6;}
+  @media (max-width:899.98px){
+    .tpllead{font-size:18px; line-height:1.64;}
+    .tplcard{padding:16px 15px 15px;}
+    .tplshot{max-width:250px;}
+    .tplcap{margin-top:12px; font-size:17.5px; line-height:1.6;}
+    .tplcap b{font-size:19px; margin-bottom:4px;}
+    .tpltip{font-size:16.5px; line-height:1.62; padding:11px 13px;}
+  }
+  @media (max-width:420px){
+    .tplshot{max-width:230px;}
+  }
+  @media (min-width:900px){
+    .tplgrid{grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; justify-items:stretch;}
+    .tplcard{max-width:none; padding:14px 13px 13px;}
+    .tplshot{max-width:min(100%,220px);}
+    .tplcap{font-size:15px;}
+    .tplcap b{font-size:15.5px;}
+  }
+  @media (min-width:1060px){
+    .tplshot{max-width:min(100%,236px);}
+  }
+
   /* 4) 탭 2 이미지 ③ — 보너스 WOW 프롬프트 박스(항상 펼침) */
   .wowbonus{
     margin-top:12px; padding:15px 15px 14px; border-radius:16px;
@@ -3199,6 +3241,24 @@
             </ol>
           </article>
         </div>
+
+        <div class="subhead"><h4>실제 폰 화면 — 템플릿 고르기 &amp; 빈칸만 바꾸기</h4></div>
+        <p class="tpllead"><b>입력창 ＋ → 이미지 만들기</b>를 켜면 스마트폰 화면에 미리 준비된 스타일 템플릿이 떠요. 프롬프트를 길게 쓰지 않아도 <b>점선 빈칸과 드롭다운</b>만 눌러 바로 바꿀 수 있어요.</p>
+        <div class="tplgrid">
+          <figure class="tplcard">
+            <a class="tplshot" href="./assets/img-tpl-1-style.jpg" target="_blank" rel="noopener" aria-label="제미나이 앱 이미지 템플릿 화면 — 위쪽 메뉴 주요 스타일·공휴일·스타일 변경·디자인, K팝 메이크업 스타일 카드, 입력창의 사진 추가 빈칸과 @kpopmakeup 스타일로 변경해 줘 (크게 보기)"><img src="./assets/img-tpl-1-style.jpg" width="590" height="1126" loading="lazy" alt="제미나이 앱 이미지 템플릿 화면 — 위쪽 메뉴 주요 스타일·공휴일·스타일 변경·디자인, K팝 메이크업 스타일 카드, 입력창의 사진 추가 빈칸과 @kpopmakeup 스타일로 변경해 줘" /></a>
+            <figcaption class="tplcap"><b>① 내 사진 + 스타일 바꾸기</b>위쪽 메뉴(주요 스타일·공휴일·스타일 변경·디자인)에서 스타일을 고르고, ‘사진 추가’ 빈칸에 내 사진을 넣어 바꿔요.</figcaption>
+          </figure>
+          <figure class="tplcard">
+            <a class="tplshot" href="./assets/img-tpl-2-holiday.jpg" target="_blank" rel="noopener" aria-label="제미나이 앱 이미지 템플릿 화면 — Holiday 에버그린 페이블 스타일 카드, 입력창의 세부정보 추가 빈칸과 @evergreenfable 스타일의 카드 만들기 (크게 보기)"><img src="./assets/img-tpl-2-holiday.jpg" width="590" height="1126" loading="lazy" alt="제미나이 앱 이미지 템플릿 화면 — Holiday 에버그린 페이블 스타일 카드, 입력창의 세부정보 추가 빈칸과 @evergreenfable 스타일의 카드 만들기" /></a>
+            <figcaption class="tplcap"><b>② 세부정보만 적어 카드 만들기</b>‘세부정보 추가’ 빈칸에 원하는 문구·분위기를 적으면 고른 스타일로 바로 만들어 줘요.</figcaption>
+          </figure>
+          <figure class="tplcard">
+            <a class="tplshot" href="./assets/img-tpl-3-dropdown.jpg" target="_blank" rel="noopener" aria-label="제미나이 앱 이미지 템플릿 화면 — 카드 ∨ 드롭다운을 눌러 카드·포스터·전단지·로고 선택 (크게 보기)"><img src="./assets/img-tpl-3-dropdown.jpg" width="590" height="1126" loading="lazy" alt="제미나이 앱 이미지 템플릿 화면 — 카드 ∨ 드롭다운을 눌러 카드·포스터·전단지·로고 선택" /></a>
+            <figcaption class="tplcap"><b>③ 종류 드롭다운 고르기</b>‘카드 ∨’를 누르면 카드 · 포스터 · 전단지 · 로고 중 원하는 형태로 바꿀 수 있어요.</figcaption>
+          </figure>
+        </div>
+        <p class="tpltip">💡 계정에 따라 템플릿 이름과 순서는 조금씩 다를 수 있어요. 화면 맨 위 ‘이미지 ×’가 켜져 있으면 일반 대화 대신 이미지 제작 모드로 바로 작동해요.</p>
 
         <button type="button" class="bridge" data-goto="w2-img-part0">→ 탭 2에서 이미지 실습 6파트 36개 바로 해 보기</button>
       </section>
