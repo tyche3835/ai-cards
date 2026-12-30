@@ -2647,7 +2647,7 @@
   }
   .grc .copy-btn{margin-top:10px; min-height:46px; font-size:16px; border-radius:11px;}
 
-  /* 2-4) 백과 ③ @내스타일 · 저장·전송 */
+  /* 2-4) 백과 ③ @내스타일 저장 · 5칸 안내 */
   .gpath{
     margin:8px 0 0; padding:11px 13px; border-radius:12px;
     background:linear-gradient(120deg,#0F213B 0%,#1A355D 100%);
@@ -2689,6 +2689,37 @@
   }
   .glist li::before{content:""; position:absolute; left:2px; top:.66em; width:6px; height:6px; border-radius:50%; background:var(--gold);}
   .glist li b{color:var(--navy); font-weight:800;}
+
+  /* v32: 백과 ③ 스타일 편집 화면 5가지 칸 안내 박스 */
+  .gfive{
+    margin:12px 0 0; padding:13px 14px 14px; border-radius:14px;
+    border:1.5px solid #E4CF9B; background:linear-gradient(170deg,#FFFCF3 0%,#FFFFFF 80%);
+  }
+  .gfive-h{display:block; font-size:17.5px; font-weight:800; color:var(--navy); letter-spacing:-.02em; line-height:1.45;}
+  .gfive-sub{display:inline-block; margin-left:3px; font-size:15px; font-weight:800; color:var(--gold-deep); letter-spacing:-.01em;}
+  .gfive-list{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:7px;}
+  .gfive-list li{
+    display:flex; align-items:flex-start; gap:9px; min-width:0;
+    padding:9px 11px 9px 9px; border-radius:11px; border:1px solid #EADFC4; background:#FAF6EE;
+  }
+  .gfive-n{
+    flex:none; width:24px; height:24px; margin-top:1px; border-radius:50%; background:var(--navy); color:#FF5A5F;
+    display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:900; line-height:1;
+  }
+  .gfive-t{margin:0; min-width:0; font-size:16.5px; line-height:1.55; color:#1F2A3A; font-weight:600; letter-spacing:-.01em; overflow-wrap:anywhere;}
+  .gfive-t b{color:var(--navy); font-weight:800;}
+  .gfive-tip{
+    margin:10px 0 0; padding:10px 12px; border-radius:11px;
+    background:var(--gold-soft); border:1px dashed #D9BE7E;
+    font-size:16px; font-weight:700; line-height:1.58; color:#584513;
+  }
+  .gfive-tip b{color:var(--navy); font-weight:800;}
+  @media (max-width:899.98px){
+    .gfive-h{font-size:19px;}
+    .gfive-sub{font-size:15.5px;}
+    .gfive-t{font-size:17.5px;}
+    .gfive-tip{font-size:16.5px;}
+  }
 
   /* 2-5) 백과 ④ 안전 약속 · SynthID */
   .grules li{
@@ -4693,12 +4724,12 @@
             </div>
           </details>
 
-          <!-- 백과 ③ 나만의 스타일 & 카톡 안전 저장·전송 -->
+          <!-- 백과 ③ 나만의 스타일(@내스타일) 저장 -->
           <details class="imgpart gpart" id="w2-guide-3">
             <summary class="ipart-head">
               <span class="ipnum">백과 ③</span>
-              <span class="iptitle">나만의 스타일(@내스타일) 저장 &amp; 카톡 안전 저장·전송<span class="pcbadge">PC 전용</span><span class="ipsub">매번 길게 쓰지 말고, 내 느낌을 저장해 두고 꺼내 써요</span></span>
-              <span class="ipcount">3단계</span>
+              <span class="iptitle">나만의 스타일(@내스타일) 저장<span class="pcbadge">PC 전용</span><span class="ipsub">매번 길게 쓰지 말고, 내 느낌을 저장해 두고 꺼내 써요</span></span>
+              <span class="ipcount">5칸 안내</span>
               <span class="ipx" aria-hidden="true"></span>
             </summary>
             <div class="ipart-body">
@@ -4712,29 +4743,18 @@
                 <li>마음에 드는 그림 <b>2~3장</b>을 참고 이미지로 넣어요.</li>
                 <li>그림을 부탁할 때 <b>@스타일이름</b>을 함께 적어요.</li>
               </ol>
-              <p class="gnote">스타일을 쓰려면 제미나이의 기록(활동 저장) 설정이 켜져 있어야 해요. 남이 만든 그림을 참고 이미지로 쓸 땐 먼저 허락을 받아요.</p>
-
-              <h4 class="gsub-t">2. 카톡으로 보낼 때 — 저장 먼저, 전송은 그다음</h4>
-              <div class="gcmp">
-                <div class="gcmp-card good">
-                  <span class="gcmp-badge">추천</span>
-                  <b class="gcmp-t">휴대폰에 저장 → 카톡 앨범 전송</b>
-                  <p>그림을 <b>길게 눌러 저장</b>한 뒤, 카톡 대화방 <b>＋ → 앨범</b>에서 골라 보내요. 그림 한 장만 전해져요.</p>
-                </div>
-                <div class="gcmp-card caution">
-                  <span class="gcmp-badge">주의</span>
-                  <b class="gcmp-t">제미나이 바로 ‘공유’</b>
-                  <p>누구나 볼 수 있는 <b>공개 링크</b>가 생겨요. 가족에게 보낼 땐 ‘공유’ 말고 <b>‘저장’</b>부터!</p>
-                </div>
+              <div class="gfive" role="group" aria-label="스타일 편집 화면 5가지 칸">
+                <b class="gfive-h">스타일 편집 화면 5가지 칸 <span class="gfive-sub">(다 안 채워도 돼요!)</span></b>
+                <ol class="gfive-list">
+                  <li><span class="gfive-n" aria-hidden="true">1</span><p class="gfive-t"><b>+ 참조 추가 (맨 위):</b> 마음에 드는 분위기·화풍의 그림 2~3장</p></li>
+                  <li><span class="gfive-n" aria-hidden="true">2</span><p class="gfive-t"><b>애셋 (+):</b> 로고, 제품 사진처럼 그림에 꼭 그대로 들어가야 하는 요소</p></li>
+                  <li><span class="gfive-n" aria-hidden="true">3</span><p class="gfive-t"><b>가이드라인 (연필):</b> “깔끔하고 따뜻하게, 제목은 가로 한 줄” 같은 분위기·규칙 메모</p></li>
+                  <li><span class="gfive-n" aria-hidden="true">4</span><p class="gfive-t"><b>색상 (연필):</b> 내가 자주 쓰는 대표 색상 팔레트 저장</p></li>
+                  <li><span class="gfive-n" aria-hidden="true">5</span><p class="gfive-t"><b>글꼴 (연필):</b> 제목·본문·강조 글꼴 지정 (기본 그대로 둬도 OK!)</p></li>
+                </ol>
+                <p class="gfive-tip">참고로 5칸을 다 채우지 않고 <b>‘+ 참조 추가’ 1~2장 + ‘색상’</b>만 넣어도 바로 저장해서 <b>@스타일이름</b>으로 부를 수 있어요!</p>
               </div>
-              <p class="gnote">컴퓨터에서는 그림 위에 마우스를 올려 <b>다운로드</b>를 누르고, 다운로드 폴더에서 찾아요.</p>
-
-              <h4 class="gsub-t">3. 작품을 잃어버리지 않는 정리법</h4>
-              <ul class="glist">
-                <li><b>앨범 만들기</b> — 갤러리에 <b>‘내 AI 작품’</b> 앨범을 만들어 모아요.</li>
-                <li><b>원본은 따로 보관</b> — 고친 그림과 원래 사진을 둘 다 남겨요.</li>
-                <li><b>잘 된 부탁글도 저장</b> — 메모장이나 나와의 채팅에 붙여 둬요.</li>
-              </ul>
+              <p class="gnote">스타일을 쓰려면 제미나이의 기록(활동 저장) 설정이 켜져 있어야 해요. 남이 만든 그림을 참고 이미지로 쓸 땐 먼저 허락을 받아요.</p>
             </div>
           </details>
 
@@ -4769,12 +4789,12 @@
             </div>
           </details>
 
-          <!-- 백과 ⑤ FAQ · 쉬운 낱말 풀이 · OX 4문제 -->
+          <!-- 백과 ⑤ FAQ · 쉬운 낱말 풀이 -->
           <details class="imgpart gpart" id="w2-guide-5">
             <summary class="ipart-head">
               <span class="ipnum">백과 ⑤</span>
-              <span class="iptitle">막힐 때 FAQ &amp; 쉬운 낱말 풀이 + OX 4문제<span class="ipsub">막히면 여기서 찾고, OX로 오늘 배운 것 확인해요</span></span>
-              <span class="ipcount">OX 4</span>
+              <span class="iptitle">막힐 때 FAQ &amp; 쉬운 낱말 풀이<span class="ipsub">막히면 여기서 바로 찾고, 낯선 말은 쉽게 확인해요</span></span>
+              <span class="ipcount">FAQ · 낱말</span>
               <span class="ipx" aria-hidden="true"></span>
             </summary>
             <div class="ipart-body">
@@ -4799,43 +4819,6 @@
                 <div class="gglo"><b>해상도 1K/2K</b><span>그림의 크기와 또렷한 정도. 숫자가 클수록 커요</span></div>
                 <div class="gglo"><b>워터마크 SynthID</b><span>AI가 만들었다는 표시. 눈에는 안 보여요</span></div>
               </div>
-
-              <h4 class="gsub-t">OX 퀴즈 4문제 — 맞으면 O, 틀리면 X를 눌러 보세요</h4>
-              <div class="ox" id="oxQuiz">
-                <div class="ox-q" data-ox="X" data-exp="같은 대화창에서 “○○만 바꿔 줘”라고 이어서 고치면 돼요.">
-                  <p class="ox-t"><span class="ox-n" aria-hidden="true">1</span>그림이 마음에 안 들면 처음부터 다시 써야 한다.</p>
-                  <div class="ox-btns">
-                    <button type="button" class="ox-btn" data-ans="O" aria-label="1번 문제 O">O</button>
-                    <button type="button" class="ox-btn" data-ans="X" aria-label="1번 문제 X">X</button>
-                  </div>
-                  <p class="ox-fb" role="status" hidden></p>
-                </div>
-                <div class="ox-q" data-ox="O" data-exp="바꿀 것과 그대로 둘 것을 함께 적으면 엉뚱한 곳이 덜 바뀌어요.">
-                  <p class="ox-t"><span class="ox-n" aria-hidden="true">2</span>하나만 고칠 때는 “나머지는 그대로 둬”라고 적으면 좋다.</p>
-                  <div class="ox-btns">
-                    <button type="button" class="ox-btn" data-ans="O" aria-label="2번 문제 O">O</button>
-                    <button type="button" class="ox-btn" data-ans="X" aria-label="2번 문제 X">X</button>
-                  </div>
-                  <p class="ox-fb" role="status" hidden></p>
-                </div>
-                <div class="ox-q" data-ox="X" data-exp="받침이 빠지거나 글자가 틀릴 수 있어요. “이 카드에 적힌 글자를 그대로 읽어 줘”로 꼭 확인해요.">
-                  <p class="ox-t"><span class="ox-n" aria-hidden="true">3</span>카드에 적힌 한글 글자는 확인하지 않고 바로 보내도 된다.</p>
-                  <div class="ox-btns">
-                    <button type="button" class="ox-btn" data-ans="O" aria-label="3번 문제 O">O</button>
-                    <button type="button" class="ox-btn" data-ans="X" aria-label="3번 문제 X">X</button>
-                  </div>
-                  <p class="ox-fb" role="status" hidden></p>
-                </div>
-                <div class="ox-q" data-ox="O" data-exp="‘공유’를 누르면 누구나 볼 수 있는 공개 링크가 생겨요. 그래서 보낼 땐 ‘저장’ 먼저!">
-                  <p class="ox-t"><span class="ox-n" aria-hidden="true">4</span>제미나이의 ‘공유’를 누르면 누구나 볼 수 있는 공개 링크가 생긴다.</p>
-                  <div class="ox-btns">
-                    <button type="button" class="ox-btn" data-ans="O" aria-label="4번 문제 O">O</button>
-                    <button type="button" class="ox-btn" data-ans="X" aria-label="4번 문제 X">X</button>
-                  </div>
-                  <p class="ox-fb" role="status" hidden></p>
-                </div>
-              </div>
-              <p class="ox-score" id="oxScore" role="status" aria-live="polite">맞힌 문제 0 / 4</p>
             </div>
           </details>
 
