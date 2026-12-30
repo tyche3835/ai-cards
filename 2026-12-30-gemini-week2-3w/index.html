@@ -2962,6 +2962,14 @@
     #w1-00 .secstep{font-size:14.5px; padding:4px 10px;}
     #w1-00 .secflow li:not(:last-child)::after{font-size:14px; margin-left:5px;}
   }
+  /* v27: 복습 ①~⑤ 하위 줄 · 빨간 원 흰 숫자 · 하위 묶음(왼쪽＋) */
+  .recap .rck{font-size:14.5px; font-weight:900; letter-spacing:-.02em; padding-top:1px;}
+  .recap .rline{margin:5px 0 0; padding:0 0 0 12px; position:relative; font-size:.95em; line-height:1.56; color:var(--body);}
+  .recap .rline::before{content:""; position:absolute; left:2px; top:.66em; width:5px; height:5px; border-radius:50%; background:var(--gold);}
+  .recap .rline b{color:var(--navy); font-weight:800;}
+  .recap .rsub{margin:0; padding:0 0 0 13px;}
+  .recap .rnote{margin:5px 0 0; padding:0 0 0 12px; font-size:.9em; line-height:1.55; color:var(--muted);}
+  .recap .rnote b{color:var(--navy); font-weight:800;}
 </style>
 </head>
 <body>
@@ -3055,16 +3063,37 @@
           <article class="mcard">
             <div class="mtop">
               <h4>1주차 복습</h4>
-              <span class="mtag">첫 화면 네 가지만 기억해요</span>
+              <span class="mtag">첫 화면 다섯 가지만 기억해요</span>
             </div>
-            <a class="homeshot" href="./free-01-home-w2.png" target="_blank" rel="noopener" aria-label="무료 계정 첫 화면 (다크 테마) — ① 왼쪽 메뉴 =, ② 상단 모드 선택 ∨, ③ 임시 채팅 연필, ④ 채팅↔태스크와 아래 입력창 — 크게 보기"><img src="./free-01-home-w2.png" width="1134" height="2227" loading="lazy" alt="무료 계정 첫 화면 (다크 테마) — ① 왼쪽 메뉴 =, ② 상단 모드 선택 ∨, ③ 임시 채팅 연필, ④ 채팅↔태스크와 아래 입력창(＋·마이크·라이브)" /></a>
+            <a class="homeshot" href="./free-01-home-w2.png" target="_blank" rel="noopener" aria-label="무료 계정 첫 화면 (다크 테마) — ① 왼쪽 메뉴 =, ② 상단 모드 선택 ∨, ③ 임시 채팅 연필, ④ 채팅↔태스크, ⑤ 하단 입력창(＋·마이크·라이브) — 크게 보기"><img src="./free-01-home-w2.png" width="1134" height="2227" loading="lazy" alt="무료 계정 첫 화면 (다크 테마) — ① 왼쪽 메뉴 =, ② 상단 모드 선택 ∨, ③ 임시 채팅 연필, ④ 채팅↔태스크, ⑤ 하단 입력창(＋·마이크·라이브)" /></a>
             <p class="homehint">사진을 누르면 <b>크게</b> 열려요</p>
             <p class="homecap">(무료 계정 실제 폰 화면 · 다크 테마)</p>
             <ul class="recap">
-              <li><span class="rck" aria-hidden="true">①</span><div><b>왼쪽 메뉴 =</b> — 새 대화·라이브러리·에이전트·맞춤설정(스킬)·설정(사용량 한도)이 여기 모여 있어요.</div></li>
-              <li><span class="rck" aria-hidden="true">②</span><div><b>상단 모드 선택 (∨)</b> — 무료 기본(자동 모드) / 유료 모델 전환. 상단에 ‘Gemini 헬륨’이 떠도 더 빠르고 가벼워진 정상 업데이트예요!</div></li>
-              <li><span class="rck" aria-hidden="true">③</span><div><b>임시 채팅 (연필 아이콘)</b> — 기록 남기지 않고 잠깐 묻기(72시간)</div></li>
-              <li><span class="rck" aria-hidden="true">④</span><div><b>채팅 ↔ 태스크 &amp; 아래 입력창</b> — 할 말을 적어 보내고, <b>＋</b> 버튼(사진·이미지·음악·동영상·Canvas)·마이크·라이브가 함께 있어요.</div></li>
+              <li><span class="rck" aria-hidden="true">1</span><div><b>왼쪽 메뉴 (=)</b>
+                <p class="rline"><b>메뉴:</b> 에이전트 · 라이브러리 · 이미지 · 예약 · 맞춤설정 · 동영상 · 노트북 · 전체(대화 목록)</p>
+                <p class="rline"><b>톱니바퀴(설정):</b> 계정 관리·사용 한도 · 환경 설정 · 데이터 및 개인정보 보호 · 지원받기</p>
+              </div></li>
+              <li><span class="rck" aria-hidden="true">2</span><div><b>상단 모드 선택 (∨)</b>
+                <p class="rline"><b>무료 기본:</b> 자동 모드</p>
+                <p class="rline"><b>모델:</b> 일상 생활 지원(헬륨·신규) · 심층 분석(네온) · 코드·복잡한 작업(카본)</p>
+                <p class="rline"><b>사고 수준:</b> 낮음 / 보통 / 높음</p>
+              </div></li>
+              <li><span class="rck" aria-hidden="true">3</span><div><b>임시 채팅 (연필 아이콘)</b>
+                <p class="rline">기록 남기지 않고 잠깐 묻기 (72시간)</p>
+              </div></li>
+              <li><span class="rck" aria-hidden="true">4</span><div><b>채팅 ↔ 태스크</b>
+                <p class="rline"><b>채팅:</b> 묻고 답하는 일반 대화</p>
+                <p class="rline"><b>태스크:</b> 여러 단계 일을 한 번에 맡기는 작업 모드</p>
+                <p class="rnote">(<b>=</b> 메뉴의 에이전트와 같은 비서 기능이지만 입구가 달라요. 태스크는 1회성 작업, 에이전트는 반복 브리핑·예약!)</p>
+              </div></li>
+              <li><span class="rck" aria-hidden="true">5</span><div><b>하단 입력창 (+ · 마이크 · 라이브)</b>
+                <p class="rline"><b>왼쪽＋ :</b></p>
+                <div class="rsub">
+                  <p class="rline"><b>가로(첨부):</b> 사진 · 카메라 · 파일 · 드라이브 · 노트북</p>
+                  <p class="rline"><b>세로(도구):</b> 이미지 만들기 · 동영상 만들기 · 음악 만들기 · Canvas · Deep Research · 가이드 학습 · 개인 인텔리전스</p>
+                </div>
+                <p class="rline"><b>오른쪽 :</b> 마이크(음성 입력) · 라이브(실시간 말로 대화)</p>
+              </div></li>
             </ul>
             <p class="recapnote"><b>좋은 질문 4요소</b> — 나(상황) · 원하는 결과 · 형식 · 조건(주의점)을 넣어요.</p>
             <p class="recapnote"><b>개인 인텔리전스</b> — 켜 두면 내 취향을 반영해 답이 달라질 수 있어요. 꺼도 오늘 수업은 똑같이 진행돼요.</p>
@@ -3089,11 +3118,13 @@
               <p class="sec-lead">그래도 소중한 구글 계정을 위해 수업 후 집에서 한 번 ‘2단계 인증’을 켜 두시면 안심이에요.</p>
               <p class="secflow-label">2단계 인증 켜는 순서</p>
               <ol class="secflow" aria-label="2단계 인증 켜는 순서">
-                <li><span class="secstep">구글 계정 열기</span></li>
-                <li><span class="secstep">보안</span></li>
+                <li><span class="secstep">제미나이 앱</span></li>
+                <li><span class="secstep">오른쪽 위 내 프로필 사진</span></li>
+                <li><span class="secstep">Google 계정 관리</span></li>
+                <li><span class="secstep">보안 및 로그인</span></li>
                 <li><span class="secstep">2단계 인증</span></li>
-                <li><span class="secstep">휴대전화 번호·알림 등록</span></li>
                 <li><span class="secstep">켜기</span></li>
+                <li><span class="secstep">휴대전화 번호·알림 등록</span></li>
               </ol>
             </div>
           </article>
