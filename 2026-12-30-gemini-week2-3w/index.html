@@ -2920,6 +2920,46 @@
   @media (min-width:900px){
     #w1-02 .music-quote{font-size:17.5px;}
   }
+
+  /* ================= v25: 00 첫 화면 이미지 · 보안 소식(2단계 인증 흐름) ================= */
+  #w1-00 .homeshot{
+    flex:none; align-self:center; display:block; width:fit-content; max-width:100%;
+    margin:12px auto 0; border-radius:20px; overflow:hidden; text-decoration:none; line-height:0;
+    background:#fff; box-shadow:0 10px 26px rgba(15,33,59,.22), 0 0 0 1px rgba(15,33,59,.10);
+    -webkit-tap-highlight-color:transparent;
+  }
+  #w1-00 .homeshot:focus-visible{outline:3px solid var(--gold); outline-offset:3px;}
+  #w1-00 .homeshot img{display:block; height:320px; width:auto; max-width:100%;}
+  #w1-00 .homehint{margin:8px 0 0; text-align:center; font-size:14px; line-height:1.5; color:var(--muted);}
+  #w1-00 .homehint b{color:var(--gold-deep); font-weight:800;}
+  #w1-00 .recap{margin-top:10px;}
+  #w1-00 .recapnote + .recapnote{margin-top:6px;}
+  #w1-00 .secbox{margin-top:10px;}
+  #w1-00 .sec-lead{margin-top:8px; font-size:17.5px; line-height:1.6; color:var(--body);}
+  #w1-00 .sec-lead + .sec-lead{margin-top:7px;}
+  #w1-00 .sec-lead b{color:var(--navy); font-weight:800;}
+  #w1-00 .sec-sub{display:inline; color:var(--muted); font-size:.93em;}
+  #w1-00 .secflow-label{margin-top:11px; font-size:14px; font-weight:800; letter-spacing:.02em; color:var(--gold-deep); line-height:1.4;}
+  #w1-00 .secflow{list-style:none; margin:7px 0 0; padding:0; display:flex; flex-wrap:wrap; align-items:center; gap:7px 3px;}
+  #w1-00 .secflow li{display:inline-flex; align-items:center; min-width:0; max-width:100%;}
+  #w1-00 .secstep{
+    display:inline-flex; align-items:center; min-height:34px; padding:4px 8px;
+    background:#fff; border:1.5px solid #DCC88F; border-radius:999px;
+    font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.35; color:var(--navy);
+    box-shadow:0 1px 2px rgba(15,33,59,.06); white-space:nowrap;
+  }
+  #w1-00 .secflow li:last-child .secstep{background:var(--navy); border-color:var(--navy); color:var(--gold-2); padding:4px 12px;}
+  #w1-00 .secflow li:not(:last-child)::after{
+    content:"\2192"; flex:none; margin-left:3px; font-size:14px; font-weight:800; color:var(--gold-deep); line-height:1;
+  }
+  @media (min-width:900px){
+    #w1-00 .homeshot img{height:330px;}
+    #w1-00 .homehint{font-size:13px;}
+    #w1-00 .sec-lead{font-size:16.4px; line-height:1.58;}
+    #w1-00 .secflow-label{font-size:12.5px;}
+    #w1-00 .secstep{font-size:14.5px; padding:4px 10px;}
+    #w1-00 .secflow li:not(:last-child)::after{font-size:14px; margin-left:5px;}
+  }
 </style>
 </head>
 <body>
@@ -3005,6 +3045,58 @@
         <p>2026년 12월 제미나이 화면 기준이에요. 이미지 전속 화가·음악 작곡가·영상 감독이 누구인지부터 Canvas·태스크·에이전트까지 차근차근 훑어 봐요.</p>
       </div>
 
+      <!-- 00 1주차 복습 & 최신 업데이트 체크 -->
+      <section class="block" id="w1-00" data-jump="복습·최신 소식" data-check="s-00" aria-labelledby="h-00">
+        <div class="bhead"><span class="bnum">00</span><h3 id="h-00">1주차 복습 &amp; 최신 업데이트 체크</h3></div>
+        <p class="bdesc">지난주에 배운 첫 화면 지도를 떠올리고, 이번 주에 달라진 소식 하나만 짚어요.</p>
+        <div class="grid grid-2">
+          <article class="mcard">
+            <div class="mtop">
+              <h4>1주차 복습</h4>
+              <span class="mtag">첫 화면 네 가지만 기억해요</span>
+            </div>
+            <a class="homeshot" href="./paid-01-home-w2.png" target="_blank" rel="noopener" aria-label="유료 AI Pro 계정 첫 화면 — ① 왼쪽 메뉴 ≡, ② 상단 Gemini 헬륨 모드 선택, ③ 임시 채팅 연필, ④ 채팅↔태스크와 아래 입력창 — 크게 보기"><img src="./paid-01-home-w2.png" width="972" height="1872" loading="lazy" alt="유료 AI Pro 계정 첫 화면 — ① 왼쪽 메뉴 ≡, ② 상단 Gemini 헬륨 ∨ 모드 선택, ③ 임시 채팅 연필, ④ 채팅↔태스크와 아래 입력창(＋·마이크·라이브)" /></a>
+            <p class="homehint">사진을 누르면 <b>크게</b> 열려요</p>
+            <ul class="recap">
+              <li><span class="rck" aria-hidden="true">①</span><div><b>왼쪽 메뉴 ≡</b> — 새 대화·라이브러리·에이전트·맞춤설정(스킬)·설정(사용량 한도)이 여기 모여 있어요.</div></li>
+              <li><span class="rck" aria-hidden="true">②</span><div><b>상단 모드 선택 (Gemini 헬륨 ∨)</b> — 무료 기본(자동 모드) / 유료 모델 전환. 상단에 ‘Gemini 헬륨’이 떠도 더 빠르고 가벼워진 정상 업데이트예요!</div></li>
+              <li><span class="rck" aria-hidden="true">③</span><div><b>임시 채팅 (연필 아이콘)</b> — 기록 남기지 않고 잠깐 묻기(72시간)</div></li>
+              <li><span class="rck" aria-hidden="true">④</span><div><b>채팅 ↔ 태스크 &amp; 아래 입력창</b> — 할 말을 적어 보내고, <b>＋</b> 버튼(사진·이미지·음악·동영상·Canvas)·마이크·라이브가 함께 있어요.</div></li>
+            </ul>
+            <p class="recapnote"><b>좋은 질문 4요소</b> — 나(상황) · 원하는 결과 · 형식 · 조건(주의점)을 넣어요.</p>
+            <p class="recapnote"><b>개인 인텔리전스</b> — 켜 두면 내 취향을 반영해 답이 달라질 수 있어요. 꺼도 오늘 수업은 똑같이 진행돼요.</p>
+          </article>
+          <article class="mcard">
+            <div class="mtop">
+              <h4>최신 업데이트 체크</h4>
+              <span class="mtag">2026년 12월</span>
+            </div>
+            <p class="mlead"><b>Gems(젬스) → 무료 스킬(Skills)로 전환 중</b> · 순차 적용</p>
+            <div class="updbox">
+              <h5 class="updbox-h">어디에 있고 어떻게 쓰나요?</h5>
+              <ul class="updlist">
+                <li><b>어디에 두나요:</b> 왼쪽 메뉴 ≡ → 맞춤설정 → 스킬. 예전에 만든 내 Gem은 <b>검토 → 저장 및 설치</b>로 옮겨 둬요.</li>
+                <li><b>어떻게 쓰나요:</b> 대화창에서 명령어로 불러오거나, 제미나이가 대화 맥락을 보고 알맞은 스킬을 자동으로 실행해 줘요. 한 대화에서 여러 스킬을 겹쳐 쓸 수 있어요.</li>
+                <li><b>화면 표기 차이:</b> 순차 적용 중이라 앱 화면마다 ‘스킬’ 또는 ‘Gems’로 다를 수 있어요. 안 보이면 맞춤설정 안의 <b>스킬(구 Gems)</b>을 찾아보세요.</li>
+              </ul>
+            </div>
+            <div class="updbox secbox">
+              <h5 class="updbox-h">보안 소식 · 제미나이 4 유출 &amp; 2단계 인증</h5>
+              <p class="sec-lead">최근 구글 시험용 서버에서 ‘제미나이 4’ 코드 일부가 유출됐지만, 구글 공식 발표로 <b>일반 이용자 계정·정보 피해는 전혀 없었어요.</b></p>
+              <p class="sec-lead">그래도 소중한 구글 계정을 위해 수업 후 집에서 한 번 ‘2단계 인증’을 켜 두시면 안심이에요. <span class="sec-sub">(오늘은 직접 실습하지 않고 흐름만 짚어요.)</span></p>
+              <p class="secflow-label">2단계 인증 켜는 순서</p>
+              <ol class="secflow" aria-label="2단계 인증 켜는 순서">
+                <li><span class="secstep">구글 계정 열기</span></li>
+                <li><span class="secstep">보안</span></li>
+                <li><span class="secstep">2단계 인증</span></li>
+                <li><span class="secstep">휴대전화 번호·알림 등록</span></li>
+                <li><span class="secstep">켜기</span></li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <!-- 오늘 배울 것 (한눈에 개요 표) -->
       <section class="goalbox" id="goal" data-jump="오늘 한눈에" aria-labelledby="goal-h">
         <span class="gtag">오늘 배울 것 · 한눈에</span>
@@ -3028,42 +3120,6 @@
           </div>
         </div>
         <p class="goalnote">탭 1 → 탭 2 → 탭 3 → 탭 4 순서로 내려가요. 각 칸의 <b>완료</b>·<b>해 봤어요</b>를 누르면 맨 위 진행률이 차올라요.</p>
-      </section>
-
-      <!-- 00 1주차 30초 복습 & 최신 업데이트 1분 체크 -->
-      <section class="block" id="w1-00" data-jump="복습·최신 소식" data-check="s-00" aria-labelledby="h-00">
-        <div class="bhead"><span class="bnum">00</span><h3 id="h-00">1주차 30초 복습 &amp; 최신 업데이트 1분 체크</h3></div>
-        <p class="bdesc">지난주에 배운 화면 지도를 30초 만에 떠올리고, 이번 주에 달라진 소식 하나만 짚어요.</p>
-        <div class="grid grid-2">
-          <article class="mcard">
-            <div class="mtop">
-              <h4>1주차 30초 복습</h4>
-              <span class="mtag">네 가지만 기억해요</span>
-            </div>
-            <ul class="recap">
-              <li><span class="rck" aria-hidden="true">①</span><div><b>입력창 기본</b> — 아래 입력창에 할 말을 적어 보내면 끝. ＋·마이크·채팅↔태스크가 함께 있어요.</div></li>
-              <li><span class="rck" aria-hidden="true">②</span><div><b>왼쪽 메뉴 ≡</b> — 새 대화·라이브러리·에이전트·맞춤설정(스킬)·설정(사용량 한도)이 여기 모여 있어요.</div></li>
-              <li><span class="rck" aria-hidden="true">③</span><div><b>＋ 버튼</b> — 사진·카메라 첨부와 오늘 쓸 도구(이미지·음악·동영상·Canvas)가 여기 있어요.</div></li>
-              <li><span class="rck" aria-hidden="true">④</span><div><b>좋은 질문 4요소</b> — 나(상황) · 원하는 결과 · 형식 · 조건(주의점)을 넣어요.</div></li>
-            </ul>
-            <p class="recapnote"><b>개인 인텔리전스</b> — 켜 두면 내 취향을 반영해 답이 달라질 수 있어요. 꺼도 오늘 수업은 똑같이 진행돼요.</p>
-          </article>
-          <article class="mcard">
-            <div class="mtop">
-              <h4>최신 업데이트 1분 체크</h4>
-              <span class="mtag">2026년 12월</span>
-            </div>
-            <p class="mlead"><b>Gems(젬스) → 무료 스킬(Skills)로 전환 중</b> · 순차 적용</p>
-            <div class="updbox">
-              <h5 class="updbox-h">어디에 있고 어떻게 쓰나요?</h5>
-              <ul class="updlist">
-                <li><b>어디에 두나요:</b> 왼쪽 메뉴 ≡ → 맞춤설정 → 스킬. 예전에 만든 내 Gem은 <b>검토 → 저장 및 설치</b>로 옮겨 둬요.</li>
-                <li><b>어떻게 쓰나요:</b> 대화창에서 명령어로 불러오거나, 제미나이가 대화 맥락을 보고 알맞은 스킬을 자동으로 실행해 줘요. 한 대화에서 여러 스킬을 겹쳐 쓸 수 있어요.</li>
-                <li><b>화면 표기 차이:</b> 순차 적용 중이라 앱 화면마다 ‘스킬’ 또는 ‘Gems’로 다를 수 있어요. 안 보이면 맞춤설정 안의 <b>스킬(구 Gems)</b>을 찾아보세요.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
       </section>
 
       <!-- ＋ 메뉴 (실제 화면 + 비교 카드) -->
