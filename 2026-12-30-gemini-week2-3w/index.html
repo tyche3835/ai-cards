@@ -1728,8 +1728,8 @@
     font-size:17.5px; line-height:1.58; color:var(--body);
   }
   .recap .rck{
-    width:25px; height:25px; border-radius:50%; background:var(--navy); color:var(--gold-2);
-    display:grid; place-items:center; font-size:13.5px; font-weight:800; margin-top:2px; line-height:1;
+    width:25px; height:25px; border-radius:50%; background:#D62828; color:#FFFFFF;
+    display:grid; place-items:center; font-size:13.5px; font-weight:900; margin-top:2px; line-height:1;
   }
   .recap b{color:var(--navy); font-weight:800;}
   .recapnote{
@@ -2931,6 +2931,7 @@
   #w1-00 .homeshot:focus-visible{outline:3px solid var(--gold); outline-offset:3px;}
   #w1-00 .homeshot img{display:block; height:320px; width:auto; max-width:100%;}
   #w1-00 .homehint{margin:8px 0 0; text-align:center; font-size:14px; line-height:1.5; color:var(--muted);}
+  #w1-00 .homecap{margin:2px 0 0; text-align:center; font-size:12.5px; line-height:1.45; color:var(--muted);}
   #w1-00 .homehint b{color:var(--gold-deep); font-weight:800;}
   #w1-00 .recap{margin-top:10px;}
   #w1-00 .recapnote + .recapnote{margin-top:6px;}
@@ -2955,6 +2956,7 @@
   @media (min-width:900px){
     #w1-00 .homeshot img{height:330px;}
     #w1-00 .homehint{font-size:13px;}
+    #w1-00 .homecap{font-size:12px;}
     #w1-00 .sec-lead{font-size:16.4px; line-height:1.58;}
     #w1-00 .secflow-label{font-size:12.5px;}
     #w1-00 .secstep{font-size:14.5px; padding:4px 10px;}
@@ -3055,11 +3057,12 @@
               <h4>1주차 복습</h4>
               <span class="mtag">첫 화면 네 가지만 기억해요</span>
             </div>
-            <a class="homeshot" href="./paid-01-home-w2.png" target="_blank" rel="noopener" aria-label="유료 AI Pro 계정 첫 화면 — ① 왼쪽 메뉴 ≡, ② 상단 Gemini 헬륨 모드 선택, ③ 임시 채팅 연필, ④ 채팅↔태스크와 아래 입력창 — 크게 보기"><img src="./paid-01-home-w2.png" width="972" height="1872" loading="lazy" alt="유료 AI Pro 계정 첫 화면 — ① 왼쪽 메뉴 ≡, ② 상단 Gemini 헬륨 ∨ 모드 선택, ③ 임시 채팅 연필, ④ 채팅↔태스크와 아래 입력창(＋·마이크·라이브)" /></a>
+            <a class="homeshot" href="./free-01-home-w2.png" target="_blank" rel="noopener" aria-label="무료 계정 첫 화면 (다크 테마) — ① 왼쪽 메뉴 =, ② 상단 모드 선택 ∨, ③ 임시 채팅 연필, ④ 채팅↔태스크와 아래 입력창 — 크게 보기"><img src="./free-01-home-w2.png" width="1134" height="2227" loading="lazy" alt="무료 계정 첫 화면 (다크 테마) — ① 왼쪽 메뉴 =, ② 상단 모드 선택 ∨, ③ 임시 채팅 연필, ④ 채팅↔태스크와 아래 입력창(＋·마이크·라이브)" /></a>
             <p class="homehint">사진을 누르면 <b>크게</b> 열려요</p>
+            <p class="homecap">(무료 계정 실제 폰 화면 · 다크 테마)</p>
             <ul class="recap">
-              <li><span class="rck" aria-hidden="true">①</span><div><b>왼쪽 메뉴 ≡</b> — 새 대화·라이브러리·에이전트·맞춤설정(스킬)·설정(사용량 한도)이 여기 모여 있어요.</div></li>
-              <li><span class="rck" aria-hidden="true">②</span><div><b>상단 모드 선택 (Gemini 헬륨 ∨)</b> — 무료 기본(자동 모드) / 유료 모델 전환. 상단에 ‘Gemini 헬륨’이 떠도 더 빠르고 가벼워진 정상 업데이트예요!</div></li>
+              <li><span class="rck" aria-hidden="true">①</span><div><b>왼쪽 메뉴 =</b> — 새 대화·라이브러리·에이전트·맞춤설정(스킬)·설정(사용량 한도)이 여기 모여 있어요.</div></li>
+              <li><span class="rck" aria-hidden="true">②</span><div><b>상단 모드 선택 (∨)</b> — 무료 기본(자동 모드) / 유료 모델 전환. 상단에 ‘Gemini 헬륨’이 떠도 더 빠르고 가벼워진 정상 업데이트예요!</div></li>
               <li><span class="rck" aria-hidden="true">③</span><div><b>임시 채팅 (연필 아이콘)</b> — 기록 남기지 않고 잠깐 묻기(72시간)</div></li>
               <li><span class="rck" aria-hidden="true">④</span><div><b>채팅 ↔ 태스크 &amp; 아래 입력창</b> — 할 말을 적어 보내고, <b>＋</b> 버튼(사진·이미지·음악·동영상·Canvas)·마이크·라이브가 함께 있어요.</div></li>
             </ul>
@@ -3075,7 +3078,7 @@
             <div class="updbox">
               <h5 class="updbox-h">어디에 있고 어떻게 쓰나요?</h5>
               <ul class="updlist">
-                <li><b>어디에 두나요:</b> 왼쪽 메뉴 ≡ → 맞춤설정 → 스킬. 예전에 만든 내 Gem은 <b>검토 → 저장 및 설치</b>로 옮겨 둬요.</li>
+                <li><b>어디에 두나요:</b> 왼쪽 메뉴 = → 맞춤설정 → 스킬. 예전에 만든 내 Gem은 <b>검토 → 저장 및 설치</b>로 옮겨 둬요.</li>
                 <li><b>어떻게 쓰나요:</b> 대화창에서 명령어로 불러오거나, 제미나이가 대화 맥락을 보고 알맞은 스킬을 자동으로 실행해 줘요. 한 대화에서 여러 스킬을 겹쳐 쓸 수 있어요.</li>
                 <li><b>화면 표기 차이:</b> 순차 적용 중이라 앱 화면마다 ‘스킬’ 또는 ‘Gems’로 다를 수 있어요. 안 보이면 맞춤설정 안의 <b>스킬(구 Gems)</b>을 찾아보세요.</li>
               </ul>
@@ -3083,7 +3086,7 @@
             <div class="updbox secbox">
               <h5 class="updbox-h">보안 소식 · 제미나이 4 유출 &amp; 2단계 인증</h5>
               <p class="sec-lead">최근 구글 시험용 서버에서 ‘제미나이 4’ 코드 일부가 유출됐지만, 구글 공식 발표로 <b>일반 이용자 계정·정보 피해는 전혀 없었어요.</b></p>
-              <p class="sec-lead">그래도 소중한 구글 계정을 위해 수업 후 집에서 한 번 ‘2단계 인증’을 켜 두시면 안심이에요. <span class="sec-sub">(오늘은 직접 실습하지 않고 흐름만 짚어요.)</span></p>
+              <p class="sec-lead">그래도 소중한 구글 계정을 위해 수업 후 집에서 한 번 ‘2단계 인증’을 켜 두시면 안심이에요.</p>
               <p class="secflow-label">2단계 인증 켜는 순서</p>
               <ol class="secflow" aria-label="2단계 인증 켜는 순서">
                 <li><span class="secstep">구글 계정 열기</span></li>
@@ -3486,7 +3489,7 @@
           <div class="trow c3" role="row">
             <div class="tc key" role="cell"><span class="sl">구분</span>에이전트 <span style="font-weight:700; color:var(--muted);">Agent</span></div>
             <div class="tc" role="cell"><span class="sl">정의</span>한 대화방에서 아침 브리핑·미리 알림까지 챙기는 <b>전담 비서</b></div>
-            <div class="tc" role="cell"><span class="sl">이럴 때</span>매일 아침 날씨·브리핑, 잊은 일 알림을 한 대화에서 챙길 때.<span class="sub">2026. 12. 14 한국어 출시 · 시작: 왼쪽 메뉴 ≡ → 에이전트</span></div>
+            <div class="tc" role="cell"><span class="sl">이럴 때</span>매일 아침 날씨·브리핑, 잊은 일 알림을 한 대화에서 챙길 때.<span class="sub">2026. 12. 14 한국어 출시 · 시작: 왼쪽 메뉴 = → 에이전트</span></div>
             <div class="tc txeg" role="cell">예: "매일 아침 7시 30분에 어제보다 몇 도 차이인지 날씨와 AI 소식 5가지 알려 줘" — 탭 4 질문 15 · "매주 금요일 오후 2시 주말 무료 전시·축제 3곳 알려 줘" — 탭 4 질문 16</div>
           </div>
         </div>
@@ -4594,7 +4597,7 @@
               <p class="gpath">라이브러리 → 스타일 → 이름 저장 → 참고 이미지 2~3장 → @스타일이름</p>
               <ol class="gsteps">
                 <li>컴퓨터에서 <b>gemini.google.com</b>을 열어요.</li>
-                <li>왼쪽 위 <b>메뉴 ≡ → 라이브러리</b>를 눌러요.</li>
+                <li>왼쪽 위 <b>메뉴 = → 라이브러리</b>를 눌러요.</li>
                 <li><b>스타일</b> 아래 빈 칸을 눌러요.</li>
                 <li><b>이름</b>을 적고 저장해요. (예: 내스타일)</li>
                 <li>마음에 드는 그림 <b>2~3장</b>을 참고 이미지로 넣어요.</li>
@@ -4668,12 +4671,12 @@
             <div class="ipart-body">
               <h4 class="gsub-t">막힐 때 FAQ — 6가지</h4>
               <ul class="gqa">
-                <li><p class="gq-q">이미지 메뉴가 안 보여요</p><p class="gq-a">평소 대화창에 “○○ 그림을 그려 줘”라고 적어도 돼요. 왼쪽 위 메뉴 ≡ → 이미지에서도 열 수 있어요.</p></li>
+                <li><p class="gq-q">이미지 메뉴가 안 보여요</p><p class="gq-a">평소 대화창에 “○○ 그림을 그려 줘”라고 적어도 돼요. 왼쪽 위 메뉴 = → 이미지에서도 열 수 있어요.</p></li>
                 <li><p class="gq-q">글로만 답해요</p><p class="gq-a">＋ → 이미지 만들기로 들어가서 부탁해요. 그냥 채팅창에만 적으면 글만 줄 때가 있어요.</p></li>
                 <li><p class="gq-q">한도가 찼대요</p><p class="gq-a">무료 한도는 몇 시간 뒤 자동으로 다시 채워져요. 오늘은 여기까지, 내일 다시 해요.</p></li>
                 <li><p class="gq-q">한글이 이상해요</p><p class="gq-a">같은 대화창에서 “그림은 그대로 두고 ‘바른 글자’로 고쳐 줘”라고 이어서 부탁해요.</p></li>
                 <li><p class="gq-q">얼굴이 달라졌어요</p><p class="gq-a">얼굴이 크고 밝게 나온 사진으로 바꿔 보세요. 재미로만 보고 증명사진으로는 쓰지 않아요.</p></li>
-                <li><p class="gq-q">앞 그림이 섞여요</p><p class="gq-a">새 주제를 시작할 땐 왼쪽 위 ≡ → <b>새 채팅</b>을 눌러요.</p></li>
+                <li><p class="gq-q">앞 그림이 섞여요</p><p class="gq-a">새 주제를 시작할 땐 왼쪽 위 = → <b>새 채팅</b>을 눌러요.</p></li>
               </ul>
 
               <h4 class="gsub-t">쉬운 낱말 풀이 — 8개</h4>
@@ -4986,8 +4989,8 @@
         <p class="bdesc">태스크는 일 하나를 통째로 맡기는 <b>단독 심부름꾼</b>이에요. 검색 한 번이 아니라 <b>위치·이동시간·가격대·계단 유무·근처 맛집까지</b> 여러 곳을 뒤져 표로 정리하는 <b>심층 조사</b>를 맡겨 두고 다른 일을 할 수 있어요.</p>
         <div class="ta-callout" role="note" aria-label="태스크와 에이전트 한 줄 비교">
           <p><span class="ta-k">질문 14 (태스크)</span> = 여러 곳 뒤져 끝나는 1회성 심층 조사 → <b>채팅↔태스크 전환</b></p>
-          <p><span class="ta-k">질문 15 (에이전트 ①)</span> = 매일 아침 날씨+AI → <b>왼쪽 메뉴 ≡ → 에이전트</b></p>
-          <p><span class="ta-k">질문 16 (에이전트 ②)</span> = 매주 금요일 주말 무료 행사 추적 → <b>왼쪽 메뉴 ≡ → 에이전트</b></p>
+          <p><span class="ta-k">질문 15 (에이전트 ①)</span> = 매일 아침 날씨+AI → <b>왼쪽 메뉴 = → 에이전트</b></p>
+          <p><span class="ta-k">질문 16 (에이전트 ②)</span> = 매주 금요일 주말 무료 행사 추적 → <b>왼쪽 메뉴 = → 에이전트</b></p>
         </div>
         <article class="qcard cmp-b" data-q="14" data-check="q-14" data-hint="<b>여는 법</b> <span class='ar'>①</span> 화면의 채팅↔태스크 전환에서 태스크 선택 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내고 다른 일 하다가 결과 확인">
           <span class="qtag">질문 14 · 태스크 · 온천·스파 리조트 3곳 심층 비교</span>
@@ -5006,8 +5009,8 @@
       <!-- 04 질문 15 -->
       <section class="block" id="w3-04" data-jump="질문 15 에이전트" aria-labelledby="h-24">
         <div class="bhead"><span class="bnum">04</span><h3 id="h-24">에이전트(전담 비서 · 예약) · 매일 아침 날씨·AI 소식 브리핑</h3></div>
-        <p class="bdesc">에이전트는 한 대화방에서 아침 브리핑·미리 알림까지 챙기는 <b>전담 비서</b>예요. 왼쪽 메뉴 ≡ → 에이전트에서 맡겨요. 날씨는 어제와 비교해 체감되게, AI 소식은 쉬운 말로 5가지 받아 봐요.</p>
-        <article class="qcard cmp-b" data-q="15" data-check="q-15" data-hint="<b>여는 법</b> <span class='ar'>①</span> 왼쪽 메뉴 ≡ → 에이전트 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내고 예약·알림 확인하기">
+        <p class="bdesc">에이전트는 한 대화방에서 아침 브리핑·미리 알림까지 챙기는 <b>전담 비서</b>예요. 왼쪽 메뉴 = → 에이전트에서 맡겨요. 날씨는 어제와 비교해 체감되게, AI 소식은 쉬운 말로 5가지 받아 봐요.</p>
+        <article class="qcard cmp-b" data-q="15" data-check="q-15" data-hint="<b>여는 법</b> <span class='ar'>①</span> 왼쪽 메뉴 = → 에이전트 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내고 예약·알림 확인하기">
           <span class="qtag">질문 15 · 에이전트 · 전담 비서 예약 (날씨 + AI 소식)</span>
           <p class="qtext" contenteditable="true" spellcheck="false">매일 아침 7시 30분에 오늘 날씨를 어제 날씨와 꼭 비교해서 체감되게 알려 줘. '어제보다 3℃ 내려가 훨씬 춥다'처럼 어제와 견줘 말해 주고, 걷기 좋은 날인지도 한 줄 덧붙여 줘. 그리고 오늘의 AI 주요 소식 5가지를 쉬운 말로 하나씩 짧게 요약해 줘. 어려운 용어는 풀어서 한 줄씩 덧붙여 줘.</p>
           <button class="copy-btn" type="button" data-copy="15">
@@ -5025,7 +5028,7 @@
       <section class="block" id="w3-05" data-jump="질문 16 주말 무료 행사 추적" aria-labelledby="h-25">
         <div class="bhead"><span class="bnum">05</span><h3 id="h-25">에이전트 ② · 매주 금요일 오후 2시 주말 무료 전시·축제 3곳 맞춤 추적</h3></div>
         <p class="bdesc">매주 금요일 오후 2시, 주말에 어디 갈까 고민 끝! <b>서울·경기 무료 전시회·축제·문화 행사</b> 가운데 50~60대가 가기 좋은 곳 3곳을 장소·입장료·사전 예약 여부까지 골라 알려 줘요.</p>
-        <article class="qcard cmp-b" data-q="16" data-check="q-16" data-hint="<b>여는 법</b> <span class='ar'>①</span> 왼쪽 메뉴 ≡ → 에이전트 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내고 매주 금요일 오후 2시 결과 확인하기">
+        <article class="qcard cmp-b" data-q="16" data-check="q-16" data-hint="<b>여는 법</b> <span class='ar'>①</span> 왼쪽 메뉴 = → 에이전트 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내고 매주 금요일 오후 2시 결과 확인하기">
           <span class="qtag">질문 16 · 에이전트 ② · 매주 금요일 주말 무료 행사 추적</span>
           <p class="qtext" contenteditable="true" spellcheck="false">매주 금요일 오후 2시에 주말 서울·경기 지역에서 열리는 무료 전시회, 축제, 문화 행사 중 50~60대가 가기 좋은 곳 3가지를 골라 알려 줘. 각 행사의 장소, 입장료, 사전 예약 필요 여부를 함께 적어 줘.</p>
           <button class="copy-btn" type="button" data-copy="16">
@@ -5102,7 +5105,7 @@
           <article class="tipcard">
             <span class="tipno" aria-hidden="true">3</span>
             <h4>만든 그림·영상 다시 보기</h4>
-            <p class="tlead">어제 만든 그림과 영상은 왼쪽 메뉴 <b>≡ → 라이브러리·이미지</b>에 모여 있어요. 다시 찾을 때 새로 만들지 말고 거기서 골라 보여 주세요.</p>
+            <p class="tlead">어제 만든 그림과 영상은 왼쪽 메뉴 <b>= → 라이브러리·이미지</b>에 모여 있어요. 다시 찾을 때 새로 만들지 말고 거기서 골라 보여 주세요.</p>
             <p class="tfoot">다시 만들기 전에 라이브러리부터 확인해요</p>
           </article>
         </div>
