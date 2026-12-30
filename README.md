@@ -45,8 +45,9 @@ git push origin main:gh-pages
 
 ## 디지털 함께해요 (by 정주쌤) 공통 자산
 
-- `gemini-map/` — 제미나이 전체 기능 지도 · 6회차 커리큘럼 로드맵 (모든 회차 공용 허브)
-- `2026-12-23-gemini-week1/` — 1주차 수강생 실습 노트 (3탭 · 복사용 질문 16개 · 완료 체크)
+- `gemini-map-3w/` — 제미나이 전체 기능 지도 · 3주 총정리 로드맵 (3주 과정 공용 허브)
+- `2026-12-23-gemini-week1-3w/` — 1주차 3주 정리형 수강생 실습 노트 (3탭)
+- `2026-12-30-gemini-week2-3w/` — 2주차 3주 정리형 수강생 실습 노트 (4탭 · 이미지·음악·동영상 창작 3종 · Canvas·태스크·에이전트)
 - `assets/withssaem-logo.png` — 위드쌤 디지털 클래스 바람개비 로고 (투명 PNG, 640×640)
 - `assets/withssaem-mark-gold.png` — 골드 워터마크용 마크
 - `assets/gemini-screens/` — 무료(다크)·유료 AI Pro(라이트) 실제 폰 캡처 + 빨간 번호 콜아웃 (free-0N / paid-0N)
