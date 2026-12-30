@@ -2691,32 +2691,51 @@
   .glist li b{color:var(--navy); font-weight:800;}
 
   /* v32: 백과 ③ 스타일 편집 화면 5가지 칸 안내 박스 */
+  /* v34: 왼쪽 번호 스크린샷 + 오른쪽 1~5 설명·팁 박스 — 데스크톱 2열, 모바일 1열 세로 */
   .gfive{
     margin:12px 0 0; padding:13px 14px 14px; border-radius:14px;
     border:1.5px solid #E4CF9B; background:linear-gradient(170deg,#FFFCF3 0%,#FFFFFF 80%);
   }
   .gfive-h{display:block; font-size:17.5px; font-weight:800; color:var(--navy); letter-spacing:-.02em; line-height:1.45;}
   .gfive-sub{display:inline-block; margin-left:3px; font-size:15px; font-weight:800; color:var(--gold-deep); letter-spacing:-.01em;}
-  .gfive-list{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:7px;}
+  .gfive-body{display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1fr); gap:16px; align-items:start; margin-top:10px;}
+  .gfive-shot{
+    display:block; width:100%; max-width:430px; justify-self:center; text-decoration:none;
+    border-radius:12px; overflow:hidden; background:#0F0F0F;
+    box-shadow:0 8px 18px rgba(15,33,59,.22), 0 0 0 1px rgba(15,33,59,.14);
+  }
+  .gfive-shot:focus-visible{outline:3px solid var(--gold); outline-offset:3px;}
+  .gfive-shot img{display:block; width:100%; height:auto; border:0;}
+  .gfive-side{min-width:0;}
+  .gfive-list{list-style:none; margin:0; padding:0; display:grid; gap:7px;}
   .gfive-list li{
     display:flex; align-items:flex-start; gap:9px; min-width:0;
-    padding:9px 11px 9px 9px; border-radius:11px; border:1px solid #EADFC4; background:#FAF6EE;
+    padding:10px 11px 10px 9px; border-radius:11px; border:1px solid #EADFC4; background:#FAF6EE;
   }
   .gfive-n{
     flex:none; width:24px; height:24px; margin-top:1px; border-radius:50%; background:var(--navy); color:#FF5A5F;
     display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:900; line-height:1;
   }
-  .gfive-t{margin:0; min-width:0; font-size:16.5px; line-height:1.55; color:#1F2A3A; font-weight:600; letter-spacing:-.01em; overflow-wrap:anywhere;}
+  .gfive-t{margin:0; min-width:0; font-size:17.5px; line-height:1.55; color:#1F2A3A; font-weight:600; letter-spacing:-.01em; overflow-wrap:anywhere;}
   .gfive-t b{color:var(--navy); font-weight:800;}
   .gfive-tip{
     margin:10px 0 0; padding:10px 12px; border-radius:11px;
     background:var(--gold-soft); border:1px dashed #D9BE7E;
-    font-size:16px; font-weight:700; line-height:1.58; color:#584513;
+    font-size:16.5px; font-weight:700; line-height:1.58; color:#584513;
   }
   .gfive-tip b{color:var(--navy); font-weight:800;}
+  @media (min-width:900px){
+    .gfive-body{align-items:stretch;}
+    .gfive-shot{align-self:start;}
+    .gfive-side{display:flex; flex-direction:column;}
+    .gfive-list{flex:1 1 auto; align-content:stretch;}
+    .gfive-list li{align-items:center;}
+  }
   @media (max-width:899.98px){
     .gfive-h{font-size:19px;}
     .gfive-sub{font-size:15.5px;}
+    .gfive-body{grid-template-columns:minmax(0,1fr); gap:12px;}
+    .gfive-shot{max-width:min(100%,360px);}
     .gfive-t{font-size:17.5px;}
     .gfive-tip{font-size:16.5px;}
   }
@@ -4745,14 +4764,19 @@
               </ol>
               <div class="gfive" role="group" aria-label="스타일 편집 화면 5가지 칸">
                 <b class="gfive-h">스타일 편집 화면 5가지 칸 <span class="gfive-sub">(다 안 채워도 돼요!)</span></b>
-                <ol class="gfive-list">
-                  <li><span class="gfive-n" aria-hidden="true">1</span><p class="gfive-t"><b>+ 참조 추가 (맨 위):</b> 마음에 드는 분위기·화풍의 그림 2~3장</p></li>
-                  <li><span class="gfive-n" aria-hidden="true">2</span><p class="gfive-t"><b>애셋 (+):</b> 로고, 제품 사진처럼 그림에 꼭 그대로 들어가야 하는 요소</p></li>
-                  <li><span class="gfive-n" aria-hidden="true">3</span><p class="gfive-t"><b>가이드라인 (연필):</b> “깔끔하고 따뜻하게, 제목은 가로 한 줄” 같은 분위기·규칙 메모</p></li>
-                  <li><span class="gfive-n" aria-hidden="true">4</span><p class="gfive-t"><b>색상 (연필):</b> 내가 자주 쓰는 대표 색상 팔레트 저장</p></li>
-                  <li><span class="gfive-n" aria-hidden="true">5</span><p class="gfive-t"><b>글꼴 (연필):</b> 제목·본문·강조 글꼴 지정 (기본 그대로 둬도 OK!)</p></li>
-                </ol>
-                <p class="gfive-tip">참고로 5칸을 다 채우지 않고 <b>‘+ 참조 추가’ 1~2장 + ‘색상’</b>만 넣어도 바로 저장해서 <b>@스타일이름</b>으로 부를 수 있어요!</p>
+                <div class="gfive-body">
+                  <a class="gfive-shot" href="./assets/pc-style-5fields-numbered.jpg" target="_blank" rel="noopener" aria-label="PC 스타일 편집 화면 — ① 맨 위 + 참조 추가, ② 애셋, ③ 가이드라인, ④ 색상, ⑤ 글꼴 (크게 보기)"><img src="./assets/pc-style-5fields-numbered.jpg" width="875" height="1131" loading="lazy" alt="PC 스타일 편집 화면 — ① 맨 위 + 참조 추가, ② 애셋 카드, ③ 가이드라인 카드, ④ 색상 카드, ⑤ 글꼴 카드" /></a>
+                  <div class="gfive-side">
+                    <ol class="gfive-list">
+                      <li><span class="gfive-n" aria-hidden="true">1</span><p class="gfive-t"><b>+ 참조 추가 (맨 위):</b> 마음에 드는 분위기·화풍의 그림 2~3장</p></li>
+                      <li><span class="gfive-n" aria-hidden="true">2</span><p class="gfive-t"><b>애셋 (+):</b> 로고, 제품 사진처럼 그림에 꼭 그대로 들어가야 하는 요소</p></li>
+                      <li><span class="gfive-n" aria-hidden="true">3</span><p class="gfive-t"><b>가이드라인 (연필):</b> “깔끔하고 따뜻하게, 제목은 가로 한 줄” 같은 분위기·규칙 메모</p></li>
+                      <li><span class="gfive-n" aria-hidden="true">4</span><p class="gfive-t"><b>색상 (연필):</b> 내가 자주 쓰는 대표 색상 팔레트 저장</p></li>
+                      <li><span class="gfive-n" aria-hidden="true">5</span><p class="gfive-t"><b>글꼴 (연필):</b> 제목·본문·강조 글꼴 지정 (기본 그대로 둬도 OK!)</p></li>
+                    </ol>
+                    <p class="gfive-tip">참고로 5칸을 다 채우지 않고 <b>‘+ 참조 추가’ 1~2장 + ‘색상’</b>만 넣어도 바로 저장해서 <b>@스타일이름</b>으로 부를 수 있어요!</p>
+                  </div>
+                </div>
               </div>
               <p class="gnote">스타일을 쓰려면 제미나이의 기록(활동 저장) 설정이 켜져 있어야 해요. 남이 만든 그림을 참고 이미지로 쓸 땐 먼저 허락을 받아요.</p>
             </div>
