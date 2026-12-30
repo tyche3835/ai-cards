@@ -701,8 +701,8 @@
   .fnum{
     width:30px; height:30px; border-radius:50%;
     display:grid; place-items:center;
-    background:var(--navy); color:var(--gold-2);
-    font-size:15px; font-weight:800; line-height:1;
+    background:var(--navy); color:#FF5A5F;
+    font-size:15px; font-weight:900; line-height:1;
   }
   .fitem h4{font-size:15.8px; font-weight:800; color:var(--navy); letter-spacing:-0.02em; line-height:1.4;}
   .fitem p{margin-top:3px; font-size:13.6px; line-height:1.6; color:var(--body);}
@@ -762,8 +762,8 @@
     position:absolute; left:0; top:0.08em;
     width:24px; height:24px; border-radius:50%;
     display:grid; place-items:center;
-    background:var(--navy); color:var(--gold-2);
-    font-size:12.5px; font-weight:800; line-height:1;
+    background:var(--navy); color:#FF5A5F;
+    font-size:12.5px; font-weight:900; line-height:1;
   }
 
   .warnbox{
@@ -1239,7 +1239,7 @@
   .shothead{display:block; margin-top:2px; font-size:15.5px; color:var(--navy); font-weight:800; line-height:1.42; letter-spacing:-0.02em;}
   .shotlist{margin-top:8px; display:grid; gap:5px;}
   .shotlist li{display:flex; gap:8px; align-items:flex-start; font-size:13.8px; line-height:1.55; color:var(--body);}
-  .shotlist .n{flex:none; width:20px; height:20px; border-radius:50%; background:#E11D2E; color:#fff; font-size:11.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; margin-top:2px;}
+  .shotlist .n{flex:none; width:20px; height:20px; border-radius:50%; background:var(--navy); color:#FF5A5F; font-size:11.5px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; margin-top:2px;}
   .shotlist b{color:var(--navy); font-weight:800;}
   .shotfoot{margin-top:9px; font-size:12.6px; line-height:1.55; color:var(--muted);}
   .shotfoot b{color:var(--navy);}
@@ -1684,8 +1684,8 @@
     position:absolute; left:12px; top:12px;
     width:28px; height:28px; border-radius:50%;
     display:grid; place-items:center;
-    background:var(--navy); color:var(--gold-2);
-    font-size:14px; font-weight:800; line-height:1;
+    background:var(--navy); color:#FF5A5F;
+    font-size:14px; font-weight:900; line-height:1;
   }
   .reflectbox .rfoot{margin-top:11px; font-size:16.5px; line-height:1.6; color:#6B5520; font-weight:600;}
 
@@ -1728,7 +1728,7 @@
     font-size:17.5px; line-height:1.58; color:var(--body);
   }
   .recap .rck{
-    width:25px; height:25px; border-radius:50%; background:#D62828; color:#FFFFFF;
+    width:25px; height:25px; border-radius:50%; background:var(--navy); color:#FF5A5F;
     display:grid; place-items:center; font-size:13.5px; font-weight:900; margin-top:2px; line-height:1;
   }
   .recap b{color:var(--navy); font-weight:800;}
@@ -1785,7 +1785,7 @@
     box-shadow:0 1px 2px rgba(15,33,59,.04);
   }
   .cv-top{display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
-  .cv-top .n{flex:none; width:22px; height:22px; border-radius:50%; background:#E11D2E; color:#fff; font-size:12.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center;}
+  .cv-top .n{flex:none; width:22px; height:22px; border-radius:50%; background:var(--navy); color:#FF5A5F; font-size:12.5px; font-weight:900; display:inline-flex; align-items:center; justify-content:center;}
   .cv-name{font-size:16.5px; font-weight:800; color:var(--navy); letter-spacing:-.01em; line-height:1.35;}
   .cv-badge{font-size:12.5px; font-weight:800; border-radius:999px; padding:2px 9px; line-height:1.5; letter-spacing:.01em; white-space:nowrap;}
   .cv-badge.free{background:#1B7F4B; color:#fff;}
@@ -1826,26 +1826,34 @@
   }
   /* ================= v8: 00 펼침 박스 · ＋ 카드 크게 · AI 이미지 활용 5종 ================= */
 
-  /* 1) 00 — 1주차 30초 복습 ↔ 최신 업데이트 1분 체크: 좌우 높이 맞춤 + 항상 펼쳐진 안내 박스 */
+  /* 1) 00 / 00-2 — v28: 복습(00)과 최신·보안 소식(00-2)을 두 블록으로 분리.
+        안내 박스(updbox·secbox)는 00-2(#w1-news) 전용. flex:1 로 늘어나던 빈 여백은 flex:0 0 auto 로 억제 */
   #w1-00 .grid{align-items:stretch;}
   #w1-00 .mcard{display:flex; flex-direction:column;}
   #w1-00 .mcard + .mcard{margin-top:0;}
-  #w1-00 .updbox{
-    margin-top:10px; flex:1 1 auto; display:flex; flex-direction:column; min-width:0;
+  #w1-news .grid{align-items:stretch;}
+  #w1-news .mcard{display:flex; flex-direction:column;}
+  #w1-news .mcard + .mcard{margin-top:0;}
+  #w1-news .updbox{
+    margin-top:10px; flex:0 0 auto; display:flex; flex-direction:column; min-width:0;
     background:#FAF6EE; border:1px solid #EADFC4; border-left:4px solid var(--gold);
     border-radius:14px; padding:12px 15px 13px;
   }
-  #w1-00 .updbox-h{
+  #w1-news .mcard > .updbox:first-child{margin-top:0;}
+  #w1-news .mcard > .mlead:first-child{margin-top:0;}
+  #w1-news .updbox-h{
     padding:0 0 9px; border-bottom:1px solid #EADFC4;
     font-size:19px; font-weight:800; letter-spacing:-.02em; color:var(--navy); line-height:1.4;
   }
-  #w1-00 .updlist{margin-top:8px; flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-evenly; gap:8px;}
-  #w1-00 .updlist li{position:relative; padding-left:15px; font-size:17.5px; line-height:1.6; color:var(--body);}
-  #w1-00 .updlist li::before{content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--gold);}
-  #w1-00 .updlist b{color:var(--navy); font-weight:800;}
+  #w1-news .updlist{margin-top:8px; flex:0 0 auto; display:flex; flex-direction:column; gap:8px;}
+  #w1-news .updlist li{position:relative; padding-left:15px; font-size:17.5px; line-height:1.6; color:var(--body);}
+  #w1-news .updlist li::before{content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--gold);}
+  #w1-news .updlist b{color:var(--navy); font-weight:800;}
   @media (min-width:900px){
     #w1-00 .updbox-h{font-size:18px;}
     #w1-00 .updlist li{font-size:16.8px; line-height:1.58;}
+    #w1-news .updbox-h{font-size:18px;}
+    #w1-news .updlist li{font-size:16.8px; line-height:1.58;}
   }
 
   /* 2) ＋ 메뉴 오른쪽 카드 — 4칸 박스를 크게·촘촘하게 (빈 여백 없이 카드를 채워요) */
@@ -1894,8 +1902,8 @@
   }
   .wow-top{display:flex; align-items:center; gap:9px; flex-wrap:wrap;}
   .wownum{
-    flex:none; width:30px; height:30px; border-radius:50%; background:var(--navy); color:var(--gold-2);
-    font-size:16px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; line-height:1;
+    flex:none; width:30px; height:30px; border-radius:50%; background:var(--navy); color:#FF5A5F;
+    font-size:16px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; line-height:1;
   }
   .wow-top h5{margin:0; font-size:20px; font-weight:800; letter-spacing:-.02em; color:var(--navy); line-height:1.35;}
   .wow-sub{margin:9px 0 0; font-size:17px; line-height:1.62; color:var(--body);}
@@ -2004,8 +2012,8 @@
   .v9pair > .mcard + .mcard{margin-top:0;}
   .v9num{
     flex:none; width:28px; height:28px; border-radius:50%;
-    background:var(--navy); color:var(--gold-2);
-    font-size:15px; font-weight:800; line-height:1;
+    background:var(--navy); color:#FF5A5F;
+    font-size:15px; font-weight:900; line-height:1;
     display:inline-flex; align-items:center; justify-content:center;
   }
   /* 제목·배지 위치를 좌우 동일하게: 번호 + 제목 1행, 배지 2행 */
@@ -2180,8 +2188,8 @@
   }
   .wb-num{
     flex:none; width:28px; height:28px; border-radius:50%;
-    background:var(--navy); color:var(--gold-2);
-    font-size:14.5px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; line-height:1;
+    background:var(--navy); color:#FF5A5F;
+    font-size:14.5px; font-weight:900; display:inline-flex; align-items:center; justify-content:center; line-height:1;
   }
   .wb-head h4{margin:0; font-size:17.5px; font-weight:800; color:var(--navy); letter-spacing:-.02em; line-height:1.4;}
   .wb-q{font-size:13.5px; font-weight:700; color:var(--gold-deep); line-height:1.45;}
@@ -2655,8 +2663,8 @@
   .gsteps li::before{
     content:"1";
     position:absolute; left:11px; top:50%; transform:translateY(-50%);
-    width:24px; height:24px; border-radius:50%; background:var(--navy); color:var(--gold-2);
-    display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800;
+    width:24px; height:24px; border-radius:50%; background:var(--navy); color:#FF5A5F;
+    display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:900;
   }
   .gsteps li:nth-child(2)::before{content:"2";}
   .gsteps li:nth-child(3)::before{content:"3";}
@@ -2921,10 +2929,10 @@
     #w1-02 .music-quote{font-size:17.5px;}
   }
 
-  /* ================= v25: 00 첫 화면 이미지 · 보안 소식(2단계 인증 흐름) ================= */
+  /* ================= v25 / v28: 00 첫 화면 이미지 · 00-2 보안 소식(2단계 인증 흐름) ================= */
   #w1-00 .homeshot{
     flex:none; align-self:center; display:block; width:fit-content; max-width:100%;
-    margin:12px auto 0; border-radius:20px; overflow:hidden; text-decoration:none; line-height:0;
+    margin:0 auto; border-radius:20px; overflow:hidden; text-decoration:none; line-height:0;
     background:#fff; box-shadow:0 10px 26px rgba(15,33,59,.22), 0 0 0 1px rgba(15,33,59,.10);
     -webkit-tap-highlight-color:transparent;
   }
@@ -2934,35 +2942,37 @@
   #w1-00 .homecap{margin:2px 0 0; text-align:center; font-size:12.5px; line-height:1.45; color:var(--muted);}
   #w1-00 .homehint b{color:var(--gold-deep); font-weight:800;}
   #w1-00 .recap{margin-top:10px;}
+  #w1-00 .mcard > .recap:first-child{margin-top:0;}
+  #w1-00 .recapnote{margin-top:12px;}
   #w1-00 .recapnote + .recapnote{margin-top:6px;}
-  #w1-00 .secbox{margin-top:10px;}
-  #w1-00 .sec-lead{margin-top:8px; font-size:17.5px; line-height:1.6; color:var(--body);}
-  #w1-00 .sec-lead + .sec-lead{margin-top:7px;}
-  #w1-00 .sec-lead b{color:var(--navy); font-weight:800;}
-  #w1-00 .sec-sub{display:inline; color:var(--muted); font-size:.93em;}
-  #w1-00 .secflow-label{margin-top:11px; font-size:14px; font-weight:800; letter-spacing:.02em; color:var(--gold-deep); line-height:1.4;}
-  #w1-00 .secflow{list-style:none; margin:7px 0 0; padding:0; display:flex; flex-wrap:wrap; align-items:center; gap:7px 3px;}
-  #w1-00 .secflow li{display:inline-flex; align-items:center; min-width:0; max-width:100%;}
-  #w1-00 .secstep{
+  #w1-news .secbox{margin-top:10px;}
+  #w1-news .sec-lead{margin-top:8px; font-size:17.5px; line-height:1.6; color:var(--body);}
+  #w1-news .sec-lead + .sec-lead{margin-top:7px;}
+  #w1-news .sec-lead b{color:var(--navy); font-weight:800;}
+  #w1-news .sec-sub{display:inline; color:var(--muted); font-size:.93em;}
+  #w1-news .secflow-label{margin-top:11px; font-size:14px; font-weight:800; letter-spacing:.02em; color:var(--gold-deep); line-height:1.4;}
+  #w1-news .secflow{list-style:none; margin:7px 0 0; padding:0; display:flex; flex-wrap:wrap; align-items:center; gap:7px 3px;}
+  #w1-news .secflow li{display:inline-flex; align-items:center; min-width:0; max-width:100%;}
+  #w1-news .secstep{
     display:inline-flex; align-items:center; min-height:34px; padding:4px 8px;
     background:#fff; border:1.5px solid #DCC88F; border-radius:999px;
     font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.35; color:var(--navy);
     box-shadow:0 1px 2px rgba(15,33,59,.06); white-space:nowrap;
   }
-  #w1-00 .secflow li:last-child .secstep{background:var(--navy); border-color:var(--navy); color:var(--gold-2); padding:4px 12px;}
-  #w1-00 .secflow li:not(:last-child)::after{
+  #w1-news .secflow li:last-child .secstep{background:var(--navy); border-color:var(--navy); color:var(--gold-2); padding:4px 12px;}
+  #w1-news .secflow li:not(:last-child)::after{
     content:"\2192"; flex:none; margin-left:3px; font-size:14px; font-weight:800; color:var(--gold-deep); line-height:1;
   }
   @media (min-width:900px){
-    #w1-00 .homeshot img{height:330px;}
+    #w1-00 .homeshot img{height:auto; max-height:480px; width:auto; max-width:100%;}
     #w1-00 .homehint{font-size:13px;}
     #w1-00 .homecap{font-size:12px;}
-    #w1-00 .sec-lead{font-size:16.4px; line-height:1.58;}
-    #w1-00 .secflow-label{font-size:12.5px;}
-    #w1-00 .secstep{font-size:14.5px; padding:4px 10px;}
-    #w1-00 .secflow li:not(:last-child)::after{font-size:14px; margin-left:5px;}
+    #w1-news .sec-lead{font-size:16.4px; line-height:1.58;}
+    #w1-news .secflow-label{font-size:12.5px;}
+    #w1-news .secstep{font-size:14.5px; padding:4px 10px;}
+    #w1-news .secflow li:not(:last-child)::after{font-size:14px; margin-left:5px;}
   }
-  /* v27: 복습 ①~⑤ 하위 줄 · 빨간 원 흰 숫자 · 하위 묶음(왼쪽＋) */
+  /* v27/v28: 복습 ①~⑤ 하위 줄 · 남색 원 + 빨간 숫자(#FF5A5F) · 하위 묶음(왼쪽＋) */
   .recap .rck{font-size:14.5px; font-weight:900; letter-spacing:-.02em; padding-top:1px;}
   .recap .rline{margin:5px 0 0; padding:0 0 0 12px; position:relative; font-size:.95em; line-height:1.56; color:var(--body);}
   .recap .rline::before{content:""; position:absolute; left:2px; top:.66em; width:5px; height:5px; border-radius:50%; background:var(--gold);}
@@ -2970,6 +2980,16 @@
   .recap .rsub{margin:0; padding:0 0 0 13px;}
   .recap .rnote{margin:5px 0 0; padding:0 0 0 12px; font-size:.9em; line-height:1.55; color:var(--muted);}
   .recap .rnote b{color:var(--navy); font-weight:800;}
+
+  /* ================= v28: 00 블록 2분할 — 왼쪽(사진·요소·인텔리전스) / 오른쪽(복습 1~5) ================= */
+  @media (min-width:740px){
+    #w1-00 .grid.recapgrid{grid-template-columns:minmax(260px, 0.85fr) minmax(0, 1.15fr); align-items:stretch;}
+  }
+  /* 00 왼쪽 카드: 남는 높이는 사진 아래 여백으로 흡수해 좋은 질문·개인 인텔리전스 박스를 카드 하단에 정렬 */
+  #w1-00 .homecap{margin-bottom:12px;}
+  #w1-00 .homecap + .recapnote{margin-top:auto;}
+  /* 00-2 두 카드(업데이트 / 보안) — 같은 높이에 내용은 위부터 꽉 차게 */
+  #w1-news .grid.newsgrid{align-items:stretch;}
 </style>
 </head>
 <body>
@@ -3055,19 +3075,19 @@
         <p>2026년 12월 제미나이 화면 기준이에요. 이미지 전속 화가·음악 작곡가·영상 감독이 누구인지부터 Canvas·태스크·에이전트까지 차근차근 훑어 봐요.</p>
       </div>
 
-      <!-- 00 1주차 복습 & 최신 업데이트 체크 -->
-      <section class="block" id="w1-00" data-jump="복습·최신 소식" data-check="s-00" aria-labelledby="h-00">
-        <div class="bhead"><span class="bnum">00</span><h3 id="h-00">1주차 복습 &amp; 최신 업데이트 체크</h3></div>
-        <p class="bdesc">지난주에 배운 첫 화면 지도를 떠올리고, 이번 주에 달라진 소식 하나만 짚어요.</p>
-        <div class="grid grid-2">
+      <!-- 00 1주차 복습 -->
+      <section class="block" id="w1-00" data-jump="1주차 복습" data-check="s-00" aria-labelledby="h-00">
+        <div class="bhead"><span class="bnum">00</span><h3 id="h-00">1주차 복습</h3></div>
+        <p class="bdesc">지난주에 배운 제미나이 첫 화면 지도를 번호 순서대로 떠올려 봐요.</p>
+        <div class="grid recapgrid">
           <article class="mcard">
-            <div class="mtop">
-              <h4>1주차 복습</h4>
-              <span class="mtag">첫 화면 다섯 가지만 기억해요</span>
-            </div>
             <a class="homeshot" href="./free-01-home-w2.png" target="_blank" rel="noopener" aria-label="무료 계정 첫 화면 (다크 테마) — ① 왼쪽 메뉴 =, ② 상단 모드 선택 ∨, ③ 임시 채팅 연필, ④ 채팅↔태스크, ⑤ 하단 입력창(＋·마이크·라이브) — 크게 보기"><img src="./free-01-home-w2.png" width="1134" height="2227" loading="lazy" alt="무료 계정 첫 화면 (다크 테마) — ① 왼쪽 메뉴 =, ② 상단 모드 선택 ∨, ③ 임시 채팅 연필, ④ 채팅↔태스크, ⑤ 하단 입력창(＋·마이크·라이브)" /></a>
             <p class="homehint">사진을 누르면 <b>크게</b> 열려요</p>
             <p class="homecap">(무료 계정 실제 폰 화면 · 다크 테마)</p>
+            <p class="recapnote"><b>좋은 질문 4요소</b> — 나(상황) · 원하는 결과 · 형식 · 조건(주의점)을 넣어요.</p>
+            <p class="recapnote"><b>개인 인텔리전스</b> — 켜 두면 내 취향을 반영해 답이 달라질 수 있어요.</p>
+          </article>
+          <article class="mcard">
             <ul class="recap">
               <li><span class="rck" aria-hidden="true">1</span><div><b>왼쪽 메뉴 (=)</b>
                 <p class="rline"><b>메뉴:</b> 에이전트 · 라이브러리 · 이미지 · 예약 · 맞춤설정 · 동영상 · 노트북 · 전체(대화 목록)</p>
@@ -3095,14 +3115,16 @@
                 <p class="rline"><b>오른쪽 :</b> 마이크(음성 입력) · 라이브(실시간 말로 대화)</p>
               </div></li>
             </ul>
-            <p class="recapnote"><b>좋은 질문 4요소</b> — 나(상황) · 원하는 결과 · 형식 · 조건(주의점)을 넣어요.</p>
-            <p class="recapnote"><b>개인 인텔리전스</b> — 켜 두면 내 취향을 반영해 답이 달라질 수 있어요. 꺼도 오늘 수업은 똑같이 진행돼요.</p>
           </article>
+        </div>
+      </section>
+
+      <!-- 00-2 최신 업데이트 & 보안 소식 -->
+      <section class="block" id="w1-news" data-jump="최신·보안 소식" aria-labelledby="h-news">
+        <div class="bhead"><span class="bnum">00-2</span><h3 id="h-news">최신 업데이트 &amp; 보안 소식</h3></div>
+        <p class="bdesc">2026년 12월에 달라진 기능과 계정 보안 소식을 가볍게 짚고 넘어가요.</p>
+        <div class="grid grid-2 newsgrid">
           <article class="mcard">
-            <div class="mtop">
-              <h4>최신 업데이트 체크</h4>
-              <span class="mtag">2026년 12월</span>
-            </div>
             <p class="mlead"><b>Gems(젬스) → 무료 스킬(Skills)로 전환 중</b> · 순차 적용</p>
             <div class="updbox">
               <h5 class="updbox-h">어디에 있고 어떻게 쓰나요?</h5>
@@ -3112,6 +3134,8 @@
                 <li><b>화면 표기 차이:</b> 순차 적용 중이라 앱 화면마다 ‘스킬’ 또는 ‘Gems’로 다를 수 있어요. 안 보이면 맞춤설정 안의 <b>스킬(구 Gems)</b>을 찾아보세요.</li>
               </ul>
             </div>
+          </article>
+          <article class="mcard">
             <div class="updbox secbox">
               <h5 class="updbox-h">보안 소식 · 제미나이 4 유출 &amp; 2단계 인증</h5>
               <p class="sec-lead">최근 구글 시험용 서버에서 ‘제미나이 4’ 코드 일부가 유출됐지만, 구글 공식 발표로 <b>일반 이용자 계정·정보 피해는 전혀 없었어요.</b></p>
