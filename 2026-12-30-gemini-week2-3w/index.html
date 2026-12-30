@@ -2990,6 +2990,31 @@
   #w1-00 .homecap + .recapnote{margin-top:auto;}
   /* 00-2 두 카드(업데이트 / 보안) — 같은 높이에 내용은 위부터 꽉 차게 */
   #w1-news .grid.newsgrid{align-items:stretch;}
+
+  /* ================= v31: 01-1 GIF 무료 · 한계 & 우회법 ================= */
+  .gifbox{margin-top:16px;}
+  .gifbox .subhead{margin-top:0;}
+  .gifcallout{
+    margin:8px 0 10px; padding:11px 13px; border-radius:13px;
+    background:linear-gradient(170deg,#FFFDF6 0%,#FFF7E3 100%);
+    border:1.5px solid var(--gold);
+    display:grid; gap:5px;
+  }
+  .gifcallout p{margin:0; font-size:16.5px; line-height:1.55; color:var(--navy); font-weight:700; letter-spacing:-.01em;}
+  .gifcallout b{color:var(--navy); font-weight:800;}
+  .gifcallout .gifsub{color:#6B5A2A; font-weight:600;}
+  .gifcallout .obadge.gold{font-size:13.5px; padding:4px 10px;}
+  .gifbox .grid{align-items:stretch;}
+  .gifbox .opt{margin-top:0;}
+  .opt.highlight .cap-list li{border-color:#E8D9AE; background:#FFFDF6;}
+  .opt.highlight .cap-list li::before{background:var(--gold); color:var(--navy);}
+  @media (min-width:900px){
+    .gifcallout p{font-size:16px;}
+  }
+  @media (max-width:899.98px){
+    .gifcallout p{font-size:17px;}
+    .gifcallout .obadge.gold{font-size:14px;}
+  }
 </style>
 </head>
 <body>
@@ -3373,6 +3398,35 @@
           </figure>
         </div>
         <p class="tpltip">💡 계정에 따라 템플릿 이름과 순서는 조금씩 다를 수 있어요. 화면 맨 위 ‘이미지 ×’가 켜져 있으면 일반 대화 대신 이미지 제작 모드로 바로 작동해요.</p>
+
+        <div class="gifbox" id="gif-limits">
+          <div class="subhead"><h4>GIF 무료 · 한계 &amp; 우회법</h4></div>
+          <div class="gifcallout" role="note" aria-label="GIF 무료 & 비율 안내">
+            <p><span class="obadge gold">무료 &amp; 비율 안내</span></p>
+            <p>무료 계정에서도 GIF를 만들 수 있어요. <span class="gifsub">(하루 몇 장까지 되는지는 공식 미공개 — 과거 100장, 최근 20장 안팎 등 기록만 있고 시기마다 변동돼요.)</span></p>
+            <p><b>GIF 비율은 가로(16:9) · 세로(9:16) 두 가지만 지원</b>해요.</p>
+          </div>
+          <div class="grid grid-2">
+            <article class="opt hard">
+              <h4>흔히 부딪히는 한계 <span class="obadge hard">한계 4가지</span></h4>
+              <ol class="cap-list">
+                <li data-n="1"><b>동작 우선순위</b>움직임 계산에 힘이 먼저 쓰여, 재질 묘사가 약하면 평범한 기본 그림으로 돌아가기 쉬워요.</li>
+                <li data-n="2"><b>압축·색상 손실</b>256색 팔레트와 압축 때문에 잔털·양모 결·미세 하이라이트가 뭉개질 수 있어요.</li>
+                <li data-n="3"><b>해석 편차</b>정지 이미지와 GIF 모드가 같은 스타일 단어를 다르게 받아들여요.</li>
+                <li data-n="4"><b>루프 변형</b>동작이 크고 길수록 처음 스타일을 끝까지 유지하기 어려워요.</li>
+              </ol>
+            </article>
+            <article class="opt highlight">
+              <h4>잘 안 풀릴 때 우회법 <span class="obadge gold">우회법 4가지</span></h4>
+              <ol class="cap-list">
+                <li data-n="1"><b>이미지 먼저 → GIF (2단계)</b>정지 그림으로 스타일·구도를 확정한 뒤 첨부해 움직임만 주세요.</li>
+                <li data-n="2"><b>동작 쪼개기</b>큰 동작 대신 눈 깜빡임, 김 모락모락처럼 작은 반복 움직임만 요청하세요.</li>
+                <li data-n="3"><b>재질 단어 구체화</b>‘펠트 스타일’ 대신 ‘바늘펠트 인형, 보풀·양모 섬유 결, 스톱모션’처럼 만져지는 단어를 쓰세요.</li>
+                <li data-n="4"><b>후반 편집 활용</b>짧은 클립을 만든 뒤 Canva · Kapwing · VEED · Clipchamp 등에서 GIF로 내보내 화질 손실을 줄이세요.</li>
+              </ol>
+            </article>
+          </div>
+        </div>
 
         <button type="button" class="bridge" data-goto="w2-img-part0">→ 탭 2에서 이미지 실습 6파트 36개 바로 해 보기</button>
       </section>
@@ -4142,7 +4196,7 @@
             <div class="qlist">
             <article class="qcard cmp-b" data-q="img-p1-1" data-check="img-p1-1" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
               <span class="qtag">파트 1-1 · 3D 페이퍼컷 팝업북 새해 카드</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">겨울 한옥 마을과 소나무, 학 두 마리, 호박색 창불이 겹겹이 층을 이룬 입체 페이퍼컷 팝업북 카드를 만들어 줘. 펼친 카드가 원목 책상 위에 세워져 있고, 종이의 두께와 잘린 단면, 층 사이의 그림자가 또렷하게 보이게 해 줘. 부드러운 스튜디오 조명을 비스듬히 받는 구도로, 손으로 만든 고급 아트 기프트 같은 느낌으로 그려 줘. 글자 없이 4:3 가로 비율로.</p>
+              <p class="qtext" contenteditable="true" spellcheck="false">겨울 한옥 마을과 소나무, 학 두 마리, 호박색 창불이 겹겹이 층을 이룬 입체 페이퍼컷 팝업북 카드를 만들어 줘. 펼친 카드가 짙은 남색 벨벳 천 위에 세워져 있고, 종이의 두께와 잘린 단면, 층 사이의 그림자가 또렷하게 보이게 해 줘. 부드러운 스튜디오 조명을 비스듬히 받는 구도로, 손으로 만든 고급 아트 기프트 같은 느낌으로 그려 줘. 글자 없이 4:3 가로 비율로.</p>
               <button class="copy-btn" type="button" data-copy="img-p1-1">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                 질문 복사
@@ -4150,7 +4204,7 @@
             </article>
             <article class="qcard cmp-b" data-q="img-p1-2" data-check="img-p1-2" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
               <span class="qtag">파트 1-2 · 유리 스노우볼 속 겨울 카페 미니어처</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">투명한 유리 스노우볼 안에 겨울 햇살이 드는 한옥 카페와 눈 쌓인 소나무 마당을 정교한 미니어처 디오라마로 담아 줘. 유리구슬이 나무 테이블 위에 놓여 있고, 구슬 안에서 은은한 빛이 퍼지는 따뜻한 분위기로. 글자 없이 깔끔하게, 정사각형(1:1) 비율로 그려 줘.</p>
+              <p class="qtext" contenteditable="true" spellcheck="false">투명한 유리 스노우볼 안에 겨울 햇살이 드는 한옥 카페와 눈 쌓인 소나무 마당을 정교한 미니어처 디오라마로 담아 줘. 유리구슬이 새하얀 눈송이와 보랏빛·하늘빛 오로라 보케가 번지는 짙은 겨울 밤하늘 창가 대리석 선반 위에 놓여 있고, 구슬 안에서 은은한 빛이 퍼지는 따뜻한 분위기로. 글자 없이 깔끔하게, 정사각형(1:1) 비율로 그려 줘.</p>
               <button class="copy-btn" type="button" data-copy="img-p1-2">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                 질문 복사
@@ -4165,16 +4219,16 @@
               </button>
             </article>
             <article class="qcard cmp-b" data-q="img-p1-4" data-check="img-p1-4" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
-              <span class="qtag">파트 1-4 · 겨울 안부 수채화 엽서 — 별내 카페거리</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">눈 내리는 별내 카페거리를 따뜻한 수채화 엽서처럼 그려 줘. 따뜻한 조명이 켜진 작은 가게들, 우산을 쓴 사람들이 눈길을 걸어가는 모습을 잔잔하게 담고, 아래쪽 여백에 ‘겨울 안부’라는 글씨를 손글씨처럼 작게 넣어 줘. 포근하고 아늑한 겨울 분위기로, 4:3 가로 비율로 그려 줘.</p>
+              <span class="qtag">파트 1-4 · 2027 붉은 양의 해! 알록달록 3D 새해 카드</span>
+              <p class="qtext" contenteditable="true" spellcheck="false">2027년 붉은 양의 해를 맞아, 반짝이는 픽사 3D 토이 피규어 스타일로 만들어 줘. 빨간 니트 목도리와 금빛 방울을 단 통통하고 복슬복슬한 아기 양 한 마리가 양손으로 커다란 황금색 풍선 숫자 ‘2027’을 번쩍 들고 환하게 웃고 있어. 배경은 짙은 남색 밤하늘에 알록달록 불꽃놀이, 금가루, 복주머니가 팡 터지는 축제 분위기로 화사하게! 정중앙 구도로 생동감 넘치게, 정사각형 1:1 비율로 그려 줘.</p>
               <button class="copy-btn" type="button" data-copy="img-p1-4">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                 질문 복사
               </button>
             </article>
             <article class="qcard cmp-b" data-q="img-p1-5" data-check="img-p1-5" data-hint="<b>여는 법</b> <span class='ar'>①</span> 입력창 ＋ → 이미지 만들기 누르기 <span class='ar'>→</span> <span class='ar'>②</span> 질문 복사 → 입력창에 붙여넣기 <span class='ar'>→</span> <span class='ar'>③</span> 보내기">
-              <span class="qtag">파트 1-5 · 시계 자리 비운 스마트폰 배경화면</span>
-              <p class="qtext" contenteditable="true" spellcheck="false">아침마다 볼 때 기분 좋아지는 세로형 스마트폰 배경화면을 만들어 줘. 싱그러운 초록 잎사귀가 창가에서 바람에 살짝 흔들리고 맑은 햇살이 비치는 수채화 풍경으로, 위쪽 3분의 1은 시계와 날짜가 잘 보이도록 맑고 여백이 많게 비워 줘. 아래쪽에 작은 화분을 살짝 두고, 글자 없이 세로 9:16 비율로 그려 줘.</p>
+              <span class="qtag">파트 1-5 · 스테인드글라스 꽃길 배경화면</span>
+              <p class="qtext" contenteditable="true" spellcheck="false">시계 자리가 또렷하게 보이면서도 한눈에 감탄이 나오는 세로형 스마트폰 배경화면을 만들어 줘. 아래쪽 절반은 보석처럼 알록달록한 스테인드글라스 햇빛이 쏟아지는 만개한 유리 꽃길이고, 무지갯빛 빛방울이 반짝이며 위로 흩어져. 위쪽 3분의 1은 시계와 날짜가 깔끔하게 읽히도록 깊은 남색 밤하늘과 작은 별빛만으로 시원하게 비워 줘. 글자 없이 세로 9:16 비율로 그려 줘.</p>
               <button class="copy-btn" type="button" data-copy="img-p1-5">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                 질문 복사
